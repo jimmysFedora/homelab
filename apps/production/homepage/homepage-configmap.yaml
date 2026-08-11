@@ -15,7 +15,7 @@ data:
             - href: https://cloudflare.com/
               icon: cloudflare
 
-        - Github:
+        - GitHub:
             - abbr: GH
               href: https://github.com/
               icon: github-light
@@ -23,6 +23,10 @@ data:
         - Gnoseed:
             - abbr: GS
               href: https://gnoseed.com/
+
+        - Perplexity
+            - abbr: PX
+              href: https://www.perplexity.ai/
 
         - Reddit:
             - abbr: RE
