@@ -42,7 +42,7 @@ data:
             #     expandOneStreamToTwoRows: false
 
         - Foldergram:
-            icon: foldergram-light
+            icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/foldergram.svg
             href: https://foldergram.mistyfumes.dev
             description: Instagram Gallery
             siteMonitor: https://foldergram.mistyfumes.dev
@@ -54,11 +54,11 @@ data:
             description: Photo Management
             siteMonitor: https://immich.mistyfumes.dev
             statusStyle: dot
-            widget:
-                type: immich
-                url: https://immich.mistyfumes.dev
-                key: {{HOMEPAGE_VAR_IMMICH_API_KEY}}
-                version: 2
+            # widget:
+            #     type: immich
+            #     url: https://immich.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_IMMICH_API_KEY}}
+            #     version: 2
 
         - MeTube:
             icon: metube
@@ -109,13 +109,6 @@ data:
             siteMonitor: https://linkwarden.mistyfumes.dev
             statusStyle: 'dot'
 
-        - LubeLogger:
-            icon: lubelogger
-            href: https://lubelogger.mistyfumes.dev
-            description: Vehicle Maintenance Tracker
-            siteMonitor: https://lubelogger.mistyfumes.dev
-            statusStyle: 'dot'
-
         - Minecraft Server:
             icon: minecraft
             href: minecraft.mistyfumes.dev
@@ -154,23 +147,17 @@ data:
       Media:
         tab: Apps
         style: row
-        columns: 5
+        columns: 3
         useEqualHeights: false
         icon: mdi-shield-lock-#FFFFFF
 
       Tools:
         tab: Apps
         style: row
-        columns: 5
+        columns: 3
         useEqualHeights: false
         icon: mdi-auto-fix-#FFFFFF
 
-      Bookmarks:
-        tab: Apps
-        style: row
-        columns: 4
-        useEqualHeights: false
-        icon: mdi-book-#FFFFFF
   widgets.yaml: |
     - search:
         provider: google
