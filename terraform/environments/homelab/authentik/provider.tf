@@ -1,4 +1,6 @@
 terraform {
+  required_version = ">= v1.15.5"
+
   required_providers {
     authentik = {
       source  = "goauthentik/authentik"
