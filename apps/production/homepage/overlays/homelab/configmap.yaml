@@ -9,7 +9,7 @@ data:
     - Bookmarks:
         - Claude:
             - href: https://claude.ai/
-              icon: https://www.google.com/s2/favicons?domain=claude.ai&sz=128
+              icon: claude-light
 
         - Cloudflare:
             - href: https://cloudflare.com/
@@ -333,7 +333,7 @@ data:
             #     expandOneStreamToTwoRows: false
 
         - Foldergram:
-            icon: foldergram
+            icon: foldergram-light
             href: https://foldergram.mistyfumes.dev
             description: Instagram Gallery
             siteMonitor: https://foldergram.mistyfumes.dev

@@ -42,7 +42,7 @@ data:
             #     expandOneStreamToTwoRows: false
 
         - Foldergram:
-            icon: foldergram
+            icon: foldergram-light
             href: https://foldergram.mistyfumes.dev
             description: Instagram Gallery
             siteMonitor: https://foldergram.mistyfumes.dev
@@ -172,13 +172,6 @@ data:
         useEqualHeights: false
         icon: mdi-book-#FFFFFF
   widgets.yaml: |
-    - resources:
-        cpu: true
-        memory: true
-        disk: /
-        uptime: true
-        network: true
-
     - search:
         provider: google
         target: _blank
