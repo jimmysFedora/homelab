@@ -3,9 +3,6 @@ name: TFLint
 
 on:
   pull_request:
-    paths:
-      - '**/*.tf'
-      - '.tflint.hcl'
 
 jobs:
   tflint:
