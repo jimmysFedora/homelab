@@ -4,7 +4,7 @@ kind: ConfigMap
 metadata:
   name: homepage
 data:
-  HOMEPAGE_ALLOWED_HOSTS: homepage.mistyfumes.dev
+  HOMEPAGE_ALLOWED_HOSTS: home.mistyfumes.dev
   bookmarks.yaml: ""
   custom.css: ""
   custom.js: ""
