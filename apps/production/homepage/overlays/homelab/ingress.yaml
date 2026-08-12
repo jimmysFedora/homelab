@@ -11,7 +11,7 @@ spec:
     - match: Host(`homepage.mistyfumes.dev`)
       kind: Rule
       services:
-        - name: homepage
+        - name: homepage-homelab
           port: 3000
   tls:
     secretName: prod-mistyfumes-tls
