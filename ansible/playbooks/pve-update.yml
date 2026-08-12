@@ -1,0 +1,20 @@
+---
+- name: Update Proxmox VE hosts
+  hosts: proxmox
+  become: true
+  serial: 1
+
+  tasks:
+    - name: Update Proxmox packages
+      ansible.builtin.apt:
+        update_cache: true
+        upgrade: dist
+
+    - name: Check whether reboot is required
+      ansible.builtin.stat:
+        path: /var/run/reboot-required
+      register: reboot_required
+
+    - name: Report reboot requirement
+      ansible.builtin.debug:
+        msg: "Reboot required: {{ reboot_required.stat.exists }}"
