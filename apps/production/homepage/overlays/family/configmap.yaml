@@ -1,0 +1,200 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: homepage
+data:
+  HOMEPAGE_ALLOWED_HOSTS: homepage.mistyfumes.dev
+  bookmarks.yaml: ""
+  custom.css: ""
+  custom.js: ""
+  docker.yaml: ""
+  kubernetes.yaml: ""
+  proxmox.yaml: ""
+  services.yaml: |
+    - Media:
+        - Seerr:
+            icon: seerr
+            href: https://seerr.mistyfumes.dev
+            description: Media Discovery
+            siteMonitor: https://seerr.mistyfumes.dev
+            statusStyle: 'dot'
+            # widget:
+            #     type: seerr
+            #     url: https://seerr.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_JELLYSEERR_KEY}}
+
+        - Jellyfin:
+            icon: jellyfin
+            href: https://jellyfin.mistyfumes.dev
+            description: Media Streaming
+            siteMonitor: https://jellyfin.mistyfumes.dev
+            statusStyle: 'dot'
+            # widget:
+            #     type: jellyfin
+            #     url: https://jellyfin.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_JELLYFIN_KEY}}
+            #     enableBlocks: true
+            #     enableNowPlaying: true
+            #     enableUser: true
+            #     enableMediaControl: false
+            #     showEpisodeNumber: true
+            #     expandOneStreamToTwoRows: false
+
+        - Foldergram:
+            icon: foldergram
+            href: https://foldergram.mistyfumes.dev
+            description: Instagram Gallery
+            siteMonitor: https://foldergram.mistyfumes.dev
+            statusStyle: dot
+
+        - Immich:
+            icon: immich
+            href: https://immich.mistyfumes.dev
+            description: Photo Management
+            siteMonitor: https://immich.mistyfumes.dev
+            statusStyle: dot
+            widget:
+                type: immich
+                url: https://immich.mistyfumes.dev
+                key: {{HOMEPAGE_VAR_IMMICH_API_KEY}}
+                version: 2
+
+        - MeTube:
+            icon: metube
+            href: https://metube.mistyfumes.dev
+            description: YouTube Downloader
+            siteMonitor: https://metube.mistyfumes.dev
+            statusStyle: 'dot'
+
+        - Navidrome:
+            icon: navidrome
+            href: https://navidrome.mistyfumes.dev
+            description: Music Server
+            siteMonitor: https://navidrome.mistyfumes.dev
+            statusStyle: 'dot'
+            # widget:
+            #     type: navidrome
+            #     url: https://navidrome.mistyfumes.dev
+            #     user: username
+            #     token: token
+            #     salt: randomsalt
+
+    - Tools:
+        - Draw.io:
+            icon: draw-io
+            href: https://drawio.mistyfumes.dev
+            description: Diagram Software
+            siteMonitor: https://drawio.mistyfumes.dev
+            statusStyle: 'dot'
+
+        - Kaneo:
+            icon: https://avatars.githubusercontent.com/u/192649426?s=200&v=4
+            href: https://kaneo.mistyfumes.dev
+            description: Project Management
+            siteMonitor: https://kaneo.mistyfumes.dev
+            statusStyle: 'dot'
+
+        - Karakeep:
+            icon: karakeep
+            href: https://karakeep.mistyfumes.dev
+            description: Note Taking
+            siteMonitor: https://karakeep.mistyfumes.dev
+            statusStyle: 'dot'
+
+        - Linkwarden:
+            icon: linkwarden
+            href: https://linkwarden.mistyfumes.dev
+            description: Bookmark Manager
+            siteMonitor: https://linkwarden.mistyfumes.dev
+            statusStyle: 'dot'
+
+        - LubeLogger:
+            icon: lubelogger
+            href: https://lubelogger.mistyfumes.dev
+            description: Vehicle Maintenance Tracker
+            siteMonitor: https://lubelogger.mistyfumes.dev
+            statusStyle: 'dot'
+
+        - Minecraft Server:
+            icon: minecraft
+            href: minecraft.mistyfumes.dev
+            description: mc-prod-1
+            siteMonitor: udp://minecraft.mistyfumes.dev:25565
+            statusStyle: 'dot'
+            widget:
+              type: minecraft
+              url: udp://minecraft.mistyfumes.dev:25565
+
+        - paperlessNGX:
+            icon: paperless
+            href: https://paperless-ngx.mistyfumes.dev
+            description: Document Management
+            siteMonitor: https://paperless-ngx.mistyfumes.dev
+            statusStyle: 'dot'
+
+  settings.yaml: |
+    headerStyle: boxed
+    theme: dark
+    hideErrors: false
+
+    background:
+      image: /images/IMG_5650.jpg
+      blur: none
+      saturate: 100 # 0, 50, 100... see https://tailwindcss.com/docs/backdrop-saturate
+      brightness: 50 # 0, 50, 75... see https://tailwindcss.com/docs/backdrop-brightness
+      opacity: 100 # 0-100
+
+    providers:
+      openweathermap: openweathermapapikey
+      weatherapi: weatherapiapikey
+
+    layout:
+    # second tab
+      Media:
+        tab: Apps
+        style: row
+        columns: 5
+        useEqualHeights: false
+        icon: mdi-shield-lock-#FFFFFF
+
+      Tools:
+        tab: Apps
+        style: row
+        columns: 5
+        useEqualHeights: false
+        icon: mdi-auto-fix-#FFFFFF
+
+      Bookmarks:
+        tab: Apps
+        style: row
+        columns: 4
+        useEqualHeights: false
+        icon: mdi-book-#FFFFFF
+  widgets.yaml: |
+    - resources:
+        cpu: true
+        memory: true
+        disk: /
+        uptime: true
+        network: true
+
+    - search:
+        provider: google
+        target: _blank
+        showSearchSuggestions: true
+
+    - openmeteo:
+        label: Denver
+        latitude: 39.7392
+        longitude: -104.9903
+        timezone: America/Denver
+        units: imperial
+        cache: 5
+
+    - datetime:
+        text_size: md
+        format:
+            dateStyle: long
+            timeStyle: short
+            hourCycle: h23
