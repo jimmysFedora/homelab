@@ -21,3 +21,7 @@ nameSuffix: -family
 #         value:
 #           name: HOMELAB_MODE
 #           value: "true"
+labels:
+  - pairs:
+      variant: family
+    includeSelectors: true
