@@ -1,0 +1,216 @@
+opnsense_rules:
+  - name: Allow LAN DNS
+    description: "Allow internal DNS"
+    sequence: 8
+    enabled: true
+    action: pass
+    interface: lan
+    direction: in
+    ip_protocol: inet
+    protocol: TCP/UDP
+    source_net: any
+    destination_net: DnsServers
+    destination_port: 53
+    log: true
+
+  - name: Allow LAN VD to PC
+    description: "Allow VD to PC"
+    sequence: 4
+    enabled: true
+    action: pass
+    interface: lan
+    direction: in
+    ip_protocol: inet
+    protocol: TCP/UDP
+    source_net: opt1
+    destination_net: lan
+    destination_port: VirtualDesktopPorts
+    log: false
+
+  - name: Allow Family VD to PC
+    description: "Allow VD to PC"
+    sequence: 61
+    enabled: true
+    action: pass
+    interface: opt1
+    direction: in
+    ip_protocol: inet
+    protocol: TCP/UDP
+    source_net: opt1
+    destination_net: lan
+    destination_port: VirtualDesktopPorts
+    log: false
+
+  - name: Allow Family DNS
+    description: "Allow internal DNS"
+    sequence: 71
+    enabled: true
+    action: pass
+    interface: opt1
+    direction: in
+    ip_protocol: inet
+    protocol: TCP/UDP
+    source_net: any
+    destination_net: DnsServers
+    destination_port: 53
+    log: false
+
+  - name: Block Family other private networks
+    description: "Block access to all other private networks"
+    sequence: 81
+    enabled: true
+    action: block
+    interface: opt1
+    direction: in
+    ip_protocol: inet
+    protocol: any
+    source_net: opt1
+    destination_net: PrivateNetworks
+    log: false
+
+  - name: Allow Family internet
+    description: "Default allow LAN to any rule"
+    sequence: 91
+    enabled: true
+    action: pass
+    interface: opt1
+    direction: in
+    ip_protocol: inet
+    protocol: any
+    source_net: opt1
+    destination_net: any
+    log: false
+
+  - name: Allow IoT DNS
+    description: "Allow internal DNS"
+    sequence: 101
+    enabled: true
+    action: pass
+    interface: opt2
+    direction: in
+    ip_protocol: inet
+    protocol: TCP/UDP
+    source_net: any
+    destination_net: DnsServers
+    destination_port: 53
+    log: false
+
+  - name: Block IoT other private networks
+    description: "Block access to all other private networks"
+    sequence: 111
+    enabled: true
+    action: block
+    interface: opt2
+    direction: in
+    ip_protocol: inet
+    protocol: any
+    source_net: opt2
+    destination_net: PrivateNetworks
+    log: false
+
+  - name: Allow IoT internet
+    description: "Default allow LAN to any rule"
+    sequence: 121
+    enabled: true
+    action: pass
+    interface: opt2
+    direction: in
+    ip_protocol: inet
+    protocol: any
+    source_net: opt2
+    destination_net: any
+    log: false
+
+  - name: Allow Work DNS
+    description: "Allow internal DNS"
+    sequence: 141
+    enabled: true
+    action: pass
+    interface: opt3
+    direction: in
+    ip_protocol: inet
+    protocol: TCP/UDP
+    source_net: any
+    destination_net: DnsServers
+    destination_port: 53
+    log: false
+
+  - name: Block Work other private networks
+    description: "Block access to all other private networks"
+    sequence: 151
+    enabled: true
+    action: block
+    interface: opt3
+    direction: in
+    ip_protocol: inet
+    protocol: any
+    source_net: opt3
+    destination_net: PrivateNetworks
+    log: false
+
+  - name: Allow Work internet
+    description: "Default allow LAN to any rule"
+    sequence: 161
+    enabled: true
+    action: pass
+    interface: opt3
+    direction: in
+    ip_protocol: inet
+    protocol: any
+    source_net: opt3
+    destination_net: any
+    log: false
+
+  - name: Allow Guest DNS
+    description: "Allow internal DNS"
+    sequence: 171
+    enabled: true
+    action: pass
+    interface: opt5
+    direction: in
+    ip_protocol: inet
+    protocol: TCP/UDP
+    source_net: any
+    destination_net: DnsServers
+    destination_port: 53
+    log: false
+
+  - name: Block Guest other private networks
+    description: "Block access to all other private networks"
+    sequence: 181
+    enabled: true
+    action: block
+    interface: opt5
+    direction: in
+    ip_protocol: inet
+    protocol: any
+    source_net: opt5
+    destination_net: PrivateNetworks
+    log: false
+
+  - name: Allow Guest internet
+    description: "Default allow LAN to any rule"
+    sequence: 191
+    enabled: true
+    action: pass
+    interface: opt5
+    direction: in
+    ip_protocol: inet
+    protocol: any
+    source_net: opt5
+    destination_net: any
+    log: false
+
+  - name: Allow Family web services
+    description: "Allow access to local services on *.mistyfumes.dev"
+    sequence: 66
+    enabled: true
+    action: pass
+    interface: opt1
+    direction: in
+    ip_protocol: inet
+    protocol: TCP/UDP
+    source_net: opt1
+    destination_net: WebServers
+    destination_port: https
+    log: false

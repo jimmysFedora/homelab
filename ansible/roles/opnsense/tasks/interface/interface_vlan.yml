@@ -1,0 +1,18 @@
+---
+- name: Configure VLAN interfaces
+  oxlorg.opnsense.interface_vlan:
+    description: "{{ item.description | default(omit) }}"
+    interface: "{{ item.interface }}"
+    vlan: "{{ item.vlan | int }}"
+    device: "{{ item.device | default(omit) }}"
+    state: "{{ item.state | default('present') }}"
+  loop: "{{ vlan_interfaces | default([]) }}"
+  loop_control:
+    label: "{{ item.description | default('VLAN ' ~ item.vlan) }}"
+  diff: true
+  register: vlan_result
+
+- name: Remind about manual assignment step
+  ansible.builtin.debug:
+    msg: "Reminder: assign new VLAN devices to an OPT slot manually in Interfaces > Assignments before configuring DHCP/rules."
+  when: vlan_result.changed

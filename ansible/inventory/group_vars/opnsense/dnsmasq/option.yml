@@ -1,0 +1,30 @@
+opnsense_dnsmasq_option:
+  - description: DNS servers for LAN
+    interface: LAN
+    type: set
+    option: "6"
+    value: "192.168.1.199,192.168.1.213"
+
+  - description: DNS servers for Work
+    interface: Work
+    type: set
+    option: "6"
+    value: "192.168.1.199,192.168.1.213"
+
+  - description: DNS servers for Family
+    interface: Family
+    type: set
+    option: "6"
+    value: "192.168.1.199,192.168.1.213"
+
+  - description: DNS servers for Guest
+    interface: Guest
+    type: set
+    option: "6"
+    value: "192.168.1.199,192.168.1.213"
+
+  - description: DNS servers for IoT
+    interface: IoT
+    type: set
+    option: "6"
+    value: "192.168.1.199,192.168.1.213"

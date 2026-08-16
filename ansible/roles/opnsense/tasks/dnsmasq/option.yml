@@ -1,0 +1,12 @@
+---
+- name: Configure DNSmasq DHCP options
+  oxlorg.opnsense.dnsmasq_option:
+    description: "{{ item.description | default('') }}"
+    interface: "{{ item.interface }}"
+    type: "{{ item.type | default('set') }}"
+    option: "{{ item.option }}"
+    value: "{{ item.value }}"
+    state: present
+  loop: "{{ opnsense_dnsmasq_option }}"
+  loop_control:
+    label: "{{ item.interface }} option {{ item.option }}"
