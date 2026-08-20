@@ -5,22 +5,10 @@ resources:
   - ../../base
   - ingress.yaml
   - configmap.yaml
-  - sealedsecret.yaml
 
 # Prevents name collisions by appending -homelab to all generated resources
 nameSuffix: -family
 
-# Optional: Add inline patches if Homelab needs unique environment variables or mounted configs
-# patches:
-#   - target:
-#       kind: Deployment
-#       name: homepage
-#     patch: |-
-#       - op: add
-#         path: /spec/template/spec/containers/0/env/-
-#         value:
-#           name: HOMELAB_MODE
-#           value: "true"
 labels:
   - pairs:
       variant: family
