@@ -528,9 +528,9 @@ data:
       Bookmarks:
         tab: Apps
         style: row
-        columns: 4
-        useEqualHeights: false
-        icon: mdi-book-#FFFFFF
+        iconsOnly: true
+        header: false
+
   widgets.yaml: |
     - resources:
         cpu: true
