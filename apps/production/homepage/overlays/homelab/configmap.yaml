@@ -229,38 +229,22 @@ data:
             #     url: https://traefik.mistyfumes.dev/dashboard/
 
     - Media:
-        - Seerr:
-            icon: seerr
-            href: https://seerr.mistyfumes.dev
-            description: Media Discovery
-            siteMonitor: https://seerr.mistyfumes.dev
+        - Jellyfin:
+            icon: jellyfin
+            href: https://jellyfin.mistyfumes.dev
+            description: Media Streaming
+            siteMonitor: https://jellyfin.mistyfumes.dev
             statusStyle: 'dot'
             # widget:
-            #     type: seerr
-            #     url: https://seerr.mistyfumes.dev
-            #     key: {{HOMEPAGE_VAR_JELLYSEERR_KEY}}
-
-        - Prowlarr:
-            icon: prowlarr
-            href: https://prowlarr.mistyfumes.dev
-            description: Index Manager
-            siteMonitor: https://prowlarr.mistyfumes.dev
-            statusStyle: 'dot'
-            # widget:
-            #     type: prowlarr
-            #     url: https://prowlarr.mistyfumes.dev
-            #     key: {{HOMEPAGE_VAR_PROWLARR_KEY}}
-
-        - Sonarr:
-            icon: sonarr
-            href: https://sonarr.mistyfumes.dev
-            description: Internet PVR
-            siteMonitor: https://sonarr.mistyfumes.dev
-            statusStyle: 'dot'
-            # widget:
-            #     type: sonarr
-            #     url: https://sonarr.mistyfumes.dev
-            #     key: {{HOMEPAGE_VAR_SONARR_KEY}}
+            #     type: jellyfin
+            #     url: https://jellyfin.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_JELLYFIN_KEY}}
+            #     enableBlocks: true
+            #     enableNowPlaying: true
+            #     enableUser: true
+            #     enableMediaControl: false
+            #     showEpisodeNumber: true
+            #     expandOneStreamToTwoRows: false
 
         - Radarr:
             icon: radarr
@@ -273,6 +257,39 @@ data:
             #     url: https://radarr.mistyfumes.dev
             #     key: {{HOMEPAGE_VAR_RADARR_KEY}}
             #     enableQueue: true
+
+        - Sonarr:
+            icon: sonarr
+            href: https://sonarr.mistyfumes.dev
+            description: Internet PVR
+            siteMonitor: https://sonarr.mistyfumes.dev
+            statusStyle: 'dot'
+            # widget:
+            #     type: sonarr
+            #     url: https://sonarr.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_SONARR_KEY}}
+
+        - Prowlarr:
+            icon: prowlarr
+            href: https://prowlarr.mistyfumes.dev
+            description: Index Manager
+            siteMonitor: https://prowlarr.mistyfumes.dev
+            statusStyle: 'dot'
+            # widget:
+            #     type: prowlarr
+            #     url: https://prowlarr.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_PROWLARR_KEY}}
+
+        - Seerr:
+            icon: seerr
+            href: https://seerr.mistyfumes.dev
+            description: Media Discovery
+            siteMonitor: https://seerr.mistyfumes.dev
+            statusStyle: 'dot'
+            # widget:
+            #     type: seerr
+            #     url: https://seerr.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_JELLYSEERR_KEY}}
 
         - Wizarr:
             icon: wizarr
@@ -315,25 +332,8 @@ data:
             #     enableLeechProgress: true
             #     enableLeechSize: true
 
-        - Jellyfin:
-            icon: jellyfin
-            href: https://jellyfin.mistyfumes.dev
-            description: Media Streaming
-            siteMonitor: https://jellyfin.mistyfumes.dev
-            statusStyle: 'dot'
-            # widget:
-            #     type: jellyfin
-            #     url: https://jellyfin.mistyfumes.dev
-            #     key: {{HOMEPAGE_VAR_JELLYFIN_KEY}}
-            #     enableBlocks: true
-            #     enableNowPlaying: true
-            #     enableUser: true
-            #     enableMediaControl: false
-            #     showEpisodeNumber: true
-            #     expandOneStreamToTwoRows: false
-
         - Foldergram:
-            icon: foldergram-light
+            icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/foldergram.svg
             href: https://foldergram.mistyfumes.dev
             description: Instagram Gallery
             siteMonitor: https://foldergram.mistyfumes.dev
