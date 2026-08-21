@@ -529,7 +529,8 @@ data:
         tab: Apps
         style: row
         iconsOnly: true
-        header: false
+        header: true
+        icon: mdi-auto-fix-#FFFFFF
 
   widgets.yaml: |
     - resources:
