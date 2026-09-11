@@ -116,20 +116,6 @@ data:
                 url: https://truenas.mistyfumes.dev
                 key: {{HOMEPAGE_VAR_TRUENAS_API_KEY}}
 
-    - Monitoring:
-        - Bezel:
-            icon: beszel
-            href: https://beszel.mistyfumes.dev
-            description: bezel-prod-1
-            siteMonitor: https://beszel.mistyfumes.dev
-            # widget:
-            #     type: beszel
-            #     url: https://beszel.mistyfumes.dev
-            #     username: {{HOMEPAGE_VAR_BESZEL_USERNAME}}
-            #     password: {{HOMEPAGE_VAR_BESZEL_PASSWORD}}
-            #     systemId: docker_host
-            #     version: 2
-
         - Grafana:
             icon: grafana
             href: https://grafana.dev.mistyfumes.dev
@@ -147,17 +133,17 @@ data:
         - Gitea:
             icon: gitea
             href: https://code.mistyfumes.dev
-            # description:
+            description: Git Hosting
             siteMonitor: https://code.mistyfumes.dev
-            widget:
-                type: gitea
-                url: https://code.mistyfumes.dev
-                key: {{HOMEPAGE_VAR_GITEA_KEY}}
+            # widget:
+            #     type: gitea
+            #     url: https://code.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_GITEA_KEY}}
 
         - Komodo:
             icon: komodo
             href: https://komodo.mistyfumes.dev
-            description: komodo-demo-1
+            description: komodo-prod-1
             siteMonitor: https://komodo.mistyfumes.dev
             widget:
                 type: komodo
@@ -173,10 +159,10 @@ data:
             href: https://authentik.mistyfumes.dev
             description: authentik-prod-1
             siteMonitor: https://authentik.mistyfumes.dev
-            widget:
-              type: authentik
-              url: https://authentik.mistyfumes.dev
-              key: {{HOMEPAGE_VAR_AUTHENTIK_API_KEY}}
+            # widget:
+            #   type: authentik
+            #   url: https://authentik.mistyfumes.dev
+            #   key: {{HOMEPAGE_VAR_AUTHENTIK_API_KEY}}
 
         - OPNsense:
             icon: opnsense
@@ -204,10 +190,10 @@ data:
             icon: tailscale
             href: https://login.tailscale.com/admin
             description: tailscale-prod-1
-            widget:
-                type: tailscale
-                deviceid: {{HOMEPAGE_VAR_TAILSCALE_DEVICE_ID}}
-                key: {{HOMEPAGE_VAR_TAILSCALE_KEY}}
+            # widget:
+            #     type: tailscale
+            #     deviceid: {{HOMEPAGE_VAR_TAILSCALE_DEVICE_ID}}
+            #     key: {{HOMEPAGE_VAR_TAILSCALE_KEY}}
 
         - Technitium:
             icon: technitium
@@ -228,7 +214,6 @@ data:
             #     type: traefik
             #     url: https://traefik.mistyfumes.dev/dashboard/
 
-    - Media:
         - Jellyfin:
             icon: jellyfin
             href: https://jellyfin.mistyfumes.dev
@@ -345,11 +330,11 @@ data:
             description: Photo Management
             siteMonitor: https://immich.mistyfumes.dev
             statusStyle: dot
-            widget:
-                type: immich
-                url: https://immich.mistyfumes.dev
-                key: {{HOMEPAGE_VAR_IMMICH_API_KEY}}
-                version: 2
+            # widget:
+            #     type: immich
+            #     url: https://immich.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_IMMICH_API_KEY}}
+            #     version: 2
 
         - MeTube:
             icon: metube
