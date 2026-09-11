@@ -418,9 +418,9 @@ data:
             description: mc-prod-1
             siteMonitor: udp://minecraft.mistyfumes.dev:25565
             statusStyle: 'dot'
-            widget:
-              type: minecraft
-              url: udp://minecraft.mistyfumes.dev:25565
+            # widget:
+            #   type: minecraft
+            #   url: udp://minecraft.mistyfumes.dev:25565
 
         - paperlessNGX:
             icon: paperless
@@ -460,24 +460,15 @@ data:
       weatherapi: weatherapiapikey
 
     layout:
-      GitOps:
-        tab: Infrastructure
+      Services:
         style: row
-        columns: 2
+        columns: 5
         useEqualHeights: false
-        icon: mdi-shield-lock-#FFFFFF
+        icon: mdi-auto-fix-#FFFFFF
 
-      Monitoring:
-        tab: Infrastructure
+      Media:
         style: row
-        columns: 2
-        useEqualHeights: false
-        icon: mdi-shield-lock-#FFFFFF
-
-      Gateways:
-        tab: Infrastructure
-        style: row
-        columns: 3
+        columns: 5
         useEqualHeights: false
         icon: mdi-shield-lock-#FFFFFF
 
@@ -488,30 +479,9 @@ data:
         useEqualHeights: false
         icon: mdi-server-#FFFFFF
 
-      L2 Networking:
-        tab: Infrastructure
+      Cloud Services:
         style: row
-        columns: 6
-        icon: mdi-network-#FFFFFF
-
-      Media:
-        tab: Infrastructure
-        style: row
-        columns: 5
-        useEqualHeights: false
-        icon: mdi-shield-lock-#FFFFFF
-
-      Tools:
-        tab: Infrastructure
-        style: row
-        columns: 5
-        useEqualHeights: false
-        icon: mdi-auto-fix-#FFFFFF
-
-      Bookmarks:
-        tab: Infrastructure
-        style: row
-        iconsOnly: true
+        iconsOnly: false
         header: true
         icon: mdi-auto-fix-#FFFFFF
 
