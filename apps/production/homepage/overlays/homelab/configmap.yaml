@@ -9,7 +9,7 @@ data:
     - Cloud Services:
         - Claude:
             - href: https://claude.ai/
-              icon: claude-light
+              icon: si-claude
 
         - Cloudflare:
             - href: https://cloudflare.com/
@@ -26,6 +26,7 @@ data:
 
         - Perplexity:
             - abbr: PX
+              icon: si-perplexity
               href: https://www.perplexity.ai/
 
         - Reddit:
