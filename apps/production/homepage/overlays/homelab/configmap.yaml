@@ -473,7 +473,6 @@ data:
         icon: mdi-shield-lock-#FFFFFF
 
       Infrastructure:
-        tab: Infrastructure
         style: row
         columns: 5
         useEqualHeights: false
@@ -482,7 +481,7 @@ data:
       Cloud Services:
         style: row
         iconsOnly: false
-        header: true
+        columns: 5
         icon: mdi-auto-fix-#FFFFFF
 
   widgets.yaml: |
