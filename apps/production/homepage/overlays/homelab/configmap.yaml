@@ -6,7 +6,7 @@ metadata:
 data:
   HOMEPAGE_ALLOWED_HOSTS: homepage.mistyfumes.dev
   bookmarks.yaml: >
-    - Bookmarks:
+    - Cloud Services:
         - Claude:
             - href: https://claude.ai/
               icon: claude-light
@@ -355,7 +355,7 @@ data:
             #     token: token
             #     salt: randomsalt
 
-    - Tools:
+    - Services:
         - Actual Budget:
             icon: actual-budget
             href: https://actualbudget.mistyfumes.dev
