@@ -129,7 +129,6 @@ data:
             #     username: {{HOMEPAGE_VAR_GRAFANA_USERNAME}}
             #     password: {{HOMEPAGE_VAR_GRAFANA_PASSWORD}}
 
-    - GitOps:
         - Gitea:
             icon: gitea
             href: https://code.mistyfumes.dev
@@ -145,15 +144,14 @@ data:
             href: https://komodo.mistyfumes.dev
             description: komodo-prod-1
             siteMonitor: https://komodo.mistyfumes.dev
-            widget:
-                type: komodo
-                url: https://komodo.mistyfumes.dev
-                key: {{HOMEPAGE_VAR_KOMODO_KEY}}
-                secret: {{HOMEPAGE_VAR_KOMODO_SECRET}}
-                showSummary: true
-                showStacks: true
+            # widget:
+            #     type: komodo
+            #     url: https://komodo.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_KOMODO_KEY}}
+            #     secret: {{HOMEPAGE_VAR_KOMODO_SECRET}}
+            #     showSummary: true
+            #     showStacks: true
 
-    - Gateways:
         - Authentik:
             icon: authentik
             href: https://authentik.mistyfumes.dev
@@ -169,22 +167,22 @@ data:
             href: https://opnsense.mistyfumes.dev
             description: opnsense-prod-1
             siteMonitor: https://opnsense.mistyfumes.dev
-            widget:
-                type: opnsense
-                url: https://opnsense.mistyfumes.dev
-                username: {{HOMEPAGE_VAR_OPNSENSE_USERNAME}}
-                password: {{HOMEPAGE_VAR_OPNSENSE_PASSWORD}}
+            # widget:
+            #     type: opnsense
+            #     url: https://opnsense.mistyfumes.dev
+            #     username: {{HOMEPAGE_VAR_OPNSENSE_USERNAME}}
+            #     password: {{HOMEPAGE_VAR_OPNSENSE_PASSWORD}}
 
         - Pangolin:
             icon: pangolin
             href: https://pangolin.mistyfumes.dev
             description: pangolin-prod-1
             siteMonitor: https://pangolin.mistyfumes.dev
-            widget:
-                type: pangolin
-                url: https://api.mistyfumes.dev/
-                key: {{HOMEPAGE_VAR_PANGOLIN_KEY}}
-                org: pangotut
+            # widget:
+            #     type: pangolin
+            #     url: https://api.mistyfumes.dev/
+            #     key: {{HOMEPAGE_VAR_PANGOLIN_KEY}}
+            #     org: pangotut
 
         - Tailscale:
             icon: tailscale
@@ -199,11 +197,11 @@ data:
             icon: technitium
             href: https://technitium.mistyfumes.dev
             description: DNS Resolver
-            widget:
-                type: technitium
-                url: https://technitium.mistyfumes.dev
-                key: {{HOMEPAGE_VAR_TECHNITIUM_API_KEY}}
-                range: LastDay # optional, defaults to LastHour
+            # widget:
+            #     type: technitium
+            #     url: https://technitium.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_TECHNITIUM_API_KEY}}
+            #     range: LastDay # optional, defaults to LastHour
 
         - Traefik:
             icon: traefik
@@ -214,6 +212,7 @@ data:
             #     type: traefik
             #     url: https://traefik.mistyfumes.dev/dashboard/
 
+    - Media:
         - Jellyfin:
             icon: jellyfin
             href: https://jellyfin.mistyfumes.dev
@@ -504,14 +503,14 @@ data:
         icon: mdi-shield-lock-#FFFFFF
 
       Tools:
-        tab: Apps
+        tab: Infrastructure
         style: row
         columns: 5
         useEqualHeights: false
         icon: mdi-auto-fix-#FFFFFF
 
       Bookmarks:
-        tab: Apps
+        tab: Infrastructure
         style: row
         iconsOnly: true
         header: true
