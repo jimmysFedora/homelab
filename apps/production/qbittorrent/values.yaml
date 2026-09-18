@@ -67,7 +67,7 @@ persistence:
     advancedMounts:
       qbittorrent:
         main:
-          - path: /data
+          - path: /config
 
   downloads:
     enabled: true
