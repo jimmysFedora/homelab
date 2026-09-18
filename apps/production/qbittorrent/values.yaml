@@ -1,92 +1,91 @@
-app-template:
-  controllers:
-    qbittorrent:
-      strategy: Recreate
-      containers:
-        vpn:
-          image:
-            repository: qmcgaw/gluetun
-            tag: "v3.41.1"
-          securityContext:
-            capabilities:
-              add:
-                - NET_ADMIN
-          env:
-            VPN_SERVICE_PROVIDER: mullvad
-            VPN_TYPE: wireguard
-          envFrom:
-            - secretRef:
-                name: qbit-secrets
-          ports:
-            - name: http
-              containerPort: 8045
-            - name: torrent-tcp
-              containerPort: 6881
-              protocol: TCP
-            - name: torrent-udp
-              containerPort: 6881
-              protocol: UDP
+controllers:
+  qbittorrent:
+    strategy: Recreate
+    containers:
+      vpn:
+        image:
+          repository: qmcgaw/gluetun
+          tag: "v3.41.1"
+        securityContext:
+          capabilities:
+            add:
+              - NET_ADMIN
+        env:
+          VPN_SERVICE_PROVIDER: mullvad
+          VPN_TYPE: wireguard
+        envFrom:
+          - secretRef:
+              name: qbit-secrets
+        ports:
+          - name: http
+            containerPort: 8045
+          - name: torrent-tcp
+            containerPort: 6881
+            protocol: TCP
+          - name: torrent-udp
+            containerPort: 6881
+            protocol: UDP
+      main:
+        image:
+          repository: linuxserver/qbittorrent
+          tag: "5.1.4@sha256:474ef1f1c63fc060236e85cd6ec4a3232aea5a0d7a033c6bab9911039933f147"
+        env:
+          WEBUI_PORT: "8045"  # Forces the app inside the container to use 8045, webpage won't load w/o this
+
+service:
+  qbittorrent:
+    controller: qbittorrent
+    ports:
+      http:
+        port: 8045
+        targetPort: http
+
+ingress:
+  qbittorrent:
+    className: traefik
+    hosts:
+    - host: qbittorrent.mistyfumes.dev
+      paths:
+      - path: /
+        pathType: Prefix
+        service:
+          identifier: qbittorrent
+          port: http
+    tls:
+    - hosts:
+      - qbittorrent.mistyfumes.dev
+      secretName: prod-mistyfumes-tls
+
+persistence:
+  qbittorrent-data:
+    enabled: true
+    type: persistentVolumeClaim
+    annotations:
+      helm.sh/resource-policy: keep
+    accessMode: ReadWriteOnce
+    size: 1Gi
+    advancedMounts:
+      qbittorrent:
         main:
-          image:
-            repository: linuxserver/qbittorrent
-            tag: "5.1.4@sha256:474ef1f1c63fc060236e85cd6ec4a3232aea5a0d7a033c6bab9911039933f147"
-          env:
-            WEBUI_PORT: "8045"  # Forces the app inside the container to use 8045, webpage won't load w/o this
+          - path: /data
 
-  service:
-    qbittorrent:
-      controller: qbittorrent
-      ports:
-        http:
-          port: 8045
-          targetPort: http
+  downloads:
+    enabled: true
+    type: persistentVolumeClaim
+    existingClaim: octapool-downloads-pvc
+    advancedMounts:
+      qbittorrent:
+        main:
+          - path: /downloads
 
-  ingress:
-    qbittorrent:
-      className: traefik
-      hosts:
-      - host: qbittorrent.mistyfumes.dev
-        paths:
-        - path: /
-          pathType: Prefix
-          service:
-            identifier: qbittorrent
-            port: http
-      tls:
-      - hosts:
-        - qbittorrent.mistyfumes.dev
-        secretName: prod-mistyfumes-tls
-
-  persistence:
-    qbittorrent-data:
-      enabled: true
-      type: persistentVolumeClaim
-      annotations:
-        helm.sh/resource-policy: keep
-      accessMode: ReadWriteOnce
-      size: 1Gi
-      advancedMounts:
-        qbittorrent:
-          main:
-            - path: /data
-
-    downloads:
-      enabled: true
-      type: persistentVolumeClaim
-      existingClaim: octapool-downloads-pvc
-      advancedMounts:
-        qbittorrent:
-          main:
-            - path: /downloads
-
-    gluetun-data:
-      enabled: true
-      type: persistentVolumeClaim
-      accessMode: ReadWriteOnce
-      size: 1Gi
-      annotations:
-        helm.sh/resource-policy: keep
-      advancedMounts:
-        qbittorrent:
-          vpn:
-            - path: /gluetun
+  gluetun-data:
+    enabled: true
+    type: persistentVolumeClaim
+    accessMode: ReadWriteOnce
+    size: 1Gi
+    annotations:
+      helm.sh/resource-policy: keep
+    advancedMounts:
+      qbittorrent:
+        vpn:
+          - path: /gluetun
