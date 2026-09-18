@@ -16,6 +16,7 @@ resources:
   - kaneo
   - linkwarden
   - metube
+  - qbittorrent
   - termix-ssh
   - navidrome
   - random-video-game

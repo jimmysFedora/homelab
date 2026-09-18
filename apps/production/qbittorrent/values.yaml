@@ -45,7 +45,7 @@ app-template:
     qbittorrent:
       className: traefik
       hosts:
-      - host: qbittorrent.dev.mistyfumes.dev
+      - host: qbittorrent.mistyfumes.dev
         paths:
         - path: /
           pathType: Prefix
@@ -54,25 +54,26 @@ app-template:
             port: http
       tls:
       - hosts:
-        - qbittorrent.dev.mistyfumes.dev
-        secretName: dev-mistyfumes-tls
+        - qbittorrent.mistyfumes.dev
+        secretName: prod-mistyfumes-tls
 
   persistence:
-    # Separated via advancedMounts so they don't step on each other's toes
     qbittorrent-data:
       enabled: true
       type: persistentVolumeClaim
+      annotations:
+        helm.sh/resource-policy: keep
       accessMode: ReadWriteOnce
       size: 1Gi
       advancedMounts:
-        qbittorrent:         # <-- Controller Name
-          main:      # <-- Container Name
+        qbittorrent:
+          main:
             - path: /data
 
     downloads:
       enabled: true
       type: persistentVolumeClaim
-      existingClaim: octapool-downloads-pvc  # <-- CHANGE THIS to the exact name of your existing PVC
+      existingClaim: octapool-downloads-pvc
       advancedMounts:
         qbittorrent:
           main:
@@ -83,7 +84,9 @@ app-template:
       type: persistentVolumeClaim
       accessMode: ReadWriteOnce
       size: 1Gi
+      annotations:
+        helm.sh/resource-policy: keep
       advancedMounts:
-        qbittorrent:         # <-- Controller Name
-          vpn:      # <-- Container Name
+        qbittorrent:
+          vpn:
             - path: /gluetun
