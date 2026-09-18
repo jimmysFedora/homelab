@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: storage-migrator
+  namespace: default
+spec:
+  volumes:
+    - name: karakeep-data
+      persistentVolumeClaim:
+        claimName: karakeep-data
+  containers:
+    - name: alpine
+      image: alpine:latest
+      # Keeps the pod running indefinitely so you can exec or copy data
+      command: ["/bin/sh", "-c", "sleep infinity"]
+      volumeMounts:
+        - name: karakeep-data
+          mountPath: /mnt/migration/

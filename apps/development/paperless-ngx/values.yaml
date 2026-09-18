@@ -1,0 +1,123 @@
+app-template:
+  controllers:
+    main:
+      strategy: Recreate
+      containers:
+        # --- THE WEBSERVER ---
+        main:
+          image:
+            repository: ghcr.io/paperless-ngx/paperless-ngx
+            tag: "2.20.13@sha256:4b05bcd28e6923768000b5d247cbf2c66fd49bdc3f3b05955bd4f6790a638b01"
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            # Paperless looks at localhost because Redis is sharing this exact Pod
+            PAPERLESS_REDIS: redis://localhost:6379
+            PAPERLESS_URL: https://paperless.dev.mistyfumes.dev
+            PAPERLESS_CSRF_TRUSTED_ORIGINS: https://paperless.dev.mistyfumes.dev
+            PAPERLESS_CORS_ALLOWED_HOSTS: https://paperless.dev.mistyfumes.dev
+            PAPERLESS_REVERSE_PROXY_AUTH: true
+            PAPERLESS_TIKA_GOTENBERG_ENDPOINT: http://localhost:3000
+            PAPERLESS_TIKA_ENDPOINT: http://localhost:9998
+            PAPERLESS_TIKA_ENABLED: 1
+          envFrom:
+            - secretRef:
+                name: paperless-ngx-secrets
+
+        # --- THE REQUIRED REDIS SIDECAR ---
+        redis:
+          image:
+            repository: docker.io/library/redis
+            tag: "8"
+          ports:
+            - name: redis
+              containerPort: 6379
+        tika:
+          image:
+            repository: apache/tika
+            tag: "3.3.1.0"
+        
+        gotenberg:
+          image:
+            repository: docker.io/gotenberg/gotenberg
+            tag: "8.25"
+          command:
+            - "gotenberg"
+            - "--chromium-disable-javascript=true"
+            - "--chromium-allow-list=file:///tmp/.*"
+  service:
+    main:
+      controller: main
+      ports:
+        http:
+          port: 8000
+          targetPort: http
+
+  ingress:
+    main:
+      className: traefik
+      hosts:
+      - host: paperless.dev.mistyfumes.dev
+        paths:
+        - path: /
+          pathType: Prefix
+          service:
+            identifier: main
+            port: http
+      tls:
+      - hosts:
+        - paperless.dev.mistyfumes.dev
+        secretName: dev-mistyfumes-tls
+
+  persistence:
+    # Separated via advancedMounts so they don't step on each other's toes
+    redis-data:
+      enabled: true
+      type: persistentVolumeClaim
+      accessMode: ReadWriteOnce
+      size: 1Gi
+      advancedMounts:
+        main:         # <-- Controller Name
+          redis:      # <-- Container Name
+            - path: /data
+
+    data:
+      enabled: true
+      type: persistentVolumeClaim
+      accessMode: ReadWriteOnce
+      size: 3Gi
+      advancedMounts:
+        main:         # <-- Controller Name
+          main:       # <-- Container Name (Paperless)
+            - path: /usr/src/paperless/data
+    
+    media:
+      enabled: true
+      type: persistentVolumeClaim
+      accessMode: ReadWriteOnce
+      size: 3Gi
+      advancedMounts:
+        main:         # <-- Controller Name
+          main:       # <-- Container Name (Paperless)
+            - path: /usr/src/paperless/media
+
+    export:
+      enabled: true
+      type: persistentVolumeClaim
+      accessMode: ReadWriteOnce
+      size: 3Gi
+      advancedMounts:
+        main:         # <-- Controller Name
+          main:       # <-- Container Name (Paperless)
+            - path: /usr/src/paperless/export
+
+    consume:
+      enabled: true
+      type: persistentVolumeClaim
+      accessMode: ReadWriteOnce
+      size: 3Gi
+      advancedMounts:
+        main:         # <-- Controller Name
+          main:       # <-- Container Name (Paperless)
+            - path: /usr/src/paperless/consume

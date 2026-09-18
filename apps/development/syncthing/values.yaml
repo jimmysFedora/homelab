@@ -1,0 +1,67 @@
+app-template:
+  fullnameOverride: "syncthing-app"
+  controllers:
+    main:
+      strategy: Recreate
+      containers:
+        main:
+          image:
+            repository: syncthing/syncthing
+            tag: "2.1.1"
+          env:
+            - name: STGUIADDRESS
+              value: "0.0.0.0:8384"
+          ports:
+            - name: http
+              containerPort: 8384
+              protocol: TCP
+            - name: listening-tcp
+              containerPort: 22000
+              protocol: TCP
+            - name: listening-udp
+              containerPort: 22000
+              protocol: UDP
+            - name: discovery-udp
+              containerPort: 21027
+              protocol: UDP
+
+  service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: 8384
+            targetPort: http
+
+  ingress:
+    main:
+      className: traefik
+      hosts:
+      - host: syncthing.dev.mistyfumes.dev
+        paths:
+        - path: /
+          pathType: Prefix
+          service:
+            identifier: main
+            port: http
+      tls:
+      - hosts:
+        - syncthing.dev.mistyfumes.dev
+        secretName: dev-mistyfumes-tls
+
+  persistence:
+    config:
+      enabled: true
+      type: persistentVolumeClaim
+      accessMode: ReadWriteOnce
+      size: 1Gi
+      globalMounts:
+        - path: /config
+
+    data:
+      enabled: true
+      type: persistentVolumeClaim
+      accessMode: ReadWriteOnce
+      size: 3Gi
+      globalMounts:
+        - path: /data
