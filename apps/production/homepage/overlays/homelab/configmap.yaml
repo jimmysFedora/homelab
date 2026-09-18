@@ -6,10 +6,10 @@ metadata:
 data:
   HOMEPAGE_ALLOWED_HOSTS: homepage.mistyfumes.dev
   bookmarks.yaml: >
-    - Bookmarks:
+    - Cloud Services:
         - Claude:
             - href: https://claude.ai/
-              icon: claude-light
+              icon: si-claude
 
         - Cloudflare:
             - href: https://cloudflare.com/
@@ -26,6 +26,7 @@ data:
 
         - Perplexity:
             - abbr: PX
+              icon: si-perplexity
               href: https://www.perplexity.ai/
 
         - Reddit:
@@ -64,71 +65,57 @@ data:
             href: https://prx-nv-1.mistyfumes.dev
             description: on proxmox-nv-1
             siteMonitor: https://prx-nv-1.mistyfumes.dev
-            widget:
-                type: proxmox
-                url: https://prx-nv-1.mistyfumes.dev
-                username: {{HOMEPAGE_VAR_PROXMOX_USERNAME}}
-                password: {{HOMEPAGE_VAR_PROXMOX_PASSWORD}}
-                node: prx-nv-1
+            # widget:
+            #     type: proxmox
+            #     url: https://prx-nv-1.mistyfumes.dev
+            #     username: {{HOMEPAGE_VAR_PROXMOX_USERNAME}}
+            #     password: {{HOMEPAGE_VAR_PROXMOX_PASSWORD}}
+            #     node: prx-nv-1
 
         - prx-demo-1:
             icon: proxmox
             href: https://prx-demo-1.mistyfumes.dev
             description: on prx-demo-1
             siteMonitor: https://prx-demo-1.mistyfumes.dev
-            widget:
-                type: proxmox
-                url: https://prx-demo-1.mistyfumes.dev
-                username: {{HOMEPAGE_VAR_PROXMOX_DEMO_USERNAME}}
-                password: {{HOMEPAGE_VAR_PROXMOX_DEMO_PASSWORD}}
-                node: demo
+            # widget:
+            #     type: proxmox
+            #     url: https://prx-demo-1.mistyfumes.dev
+            #     username: {{HOMEPAGE_VAR_PROXMOX_DEMO_USERNAME}}
+            #     password: {{HOMEPAGE_VAR_PROXMOX_DEMO_PASSWORD}}
+            #     node: demo
 
         - prx-router-1:
             icon: proxmox
             href: https://prx-router-1.mistyfumes.dev
             description: on prx-router-1
             siteMonitor: https://prx-router-1.mistyfumes.dev
-            widget:
-                type: proxmox
-                url: https://prx-router-1.mistyfumes.dev
-                username: {{HOMEPAGE_VAR_PROXMOX_ROUTER_USERNAME}}
-                password: {{HOMEPAGE_VAR_PROXMOX_ROUTER_PASSWORD}}
-                node: mistyfff
+            # widget:
+            #     type: proxmox
+            #     url: https://prx-router-1.mistyfumes.dev
+            #     username: {{HOMEPAGE_VAR_PROXMOX_ROUTER_USERNAME}}
+            #     password: {{HOMEPAGE_VAR_PROXMOX_ROUTER_PASSWORD}}
+            #     node: mistyfff
 
         - prx-backup-1:
             icon: proxmox
             href: https://prx-backup-1.mistyfumes.dev
             description: on prx-prod-1
             siteMonitor: https://prx-backup-1.mistyfumes.dev
-            widget:
-                type: proxmoxbackupserver
-                url: https://prx-backup-1.mistyfumes.dev
-                username: {{HOMEPAGE_VAR_PBS_USERNAME}}
-                password: {{HOMEPAGE_VAR_PBS_PASSWORD}}
+            # widget:
+            #     type: proxmoxbackupserver
+            #     url: https://prx-backup-1.mistyfumes.dev
+            #     username: {{HOMEPAGE_VAR_PBS_USERNAME}}
+            #     password: {{HOMEPAGE_VAR_PBS_PASSWORD}}
 
         - truenas-prod-1:
             icon: truenas
             href: https://truenas.mistyfumes.dev
             description: on prx-prod-1
             siteMonitor: https://truenas.mistyfumes.dev
-            widget:
-                type: truenas
-                url: https://truenas.mistyfumes.dev
-                key: {{HOMEPAGE_VAR_TRUENAS_API_KEY}}
-
-    - Monitoring:
-        - Bezel:
-            icon: beszel
-            href: https://beszel.mistyfumes.dev
-            description: bezel-prod-1
-            siteMonitor: https://beszel.mistyfumes.dev
             # widget:
-            #     type: beszel
-            #     url: https://beszel.mistyfumes.dev
-            #     username: {{HOMEPAGE_VAR_BESZEL_USERNAME}}
-            #     password: {{HOMEPAGE_VAR_BESZEL_PASSWORD}}
-            #     systemId: docker_host
-            #     version: 2
+            #     type: truenas
+            #     url: https://truenas.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_TRUENAS_API_KEY}}
 
         - Grafana:
             icon: grafana
@@ -143,81 +130,79 @@ data:
             #     username: {{HOMEPAGE_VAR_GRAFANA_USERNAME}}
             #     password: {{HOMEPAGE_VAR_GRAFANA_PASSWORD}}
 
-    - GitOps:
         - Gitea:
             icon: gitea
             href: https://code.mistyfumes.dev
-            # description:
+            description: Git Hosting
             siteMonitor: https://code.mistyfumes.dev
-            widget:
-                type: gitea
-                url: https://code.mistyfumes.dev
-                key: {{HOMEPAGE_VAR_GITEA_KEY}}
+            # widget:
+            #     type: gitea
+            #     url: https://code.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_GITEA_KEY}}
 
         - Komodo:
             icon: komodo
             href: https://komodo.mistyfumes.dev
-            description: komodo-demo-1
+            description: komodo-prod-1
             siteMonitor: https://komodo.mistyfumes.dev
-            widget:
-                type: komodo
-                url: https://komodo.mistyfumes.dev
-                key: {{HOMEPAGE_VAR_KOMODO_KEY}}
-                secret: {{HOMEPAGE_VAR_KOMODO_SECRET}}
-                showSummary: true
-                showStacks: true
+            # widget:
+            #     type: komodo
+            #     url: https://komodo.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_KOMODO_KEY}}
+            #     secret: {{HOMEPAGE_VAR_KOMODO_SECRET}}
+            #     showSummary: true
+            #     showStacks: true
 
-    - Gateways:
         - Authentik:
             icon: authentik
             href: https://authentik.mistyfumes.dev
             description: authentik-prod-1
             siteMonitor: https://authentik.mistyfumes.dev
-            widget:
-              type: authentik
-              url: https://authentik.mistyfumes.dev
-              key: {{HOMEPAGE_VAR_AUTHENTIK_API_KEY}}
+            # widget:
+            #   type: authentik
+            #   url: https://authentik.mistyfumes.dev
+            #   key: {{HOMEPAGE_VAR_AUTHENTIK_API_KEY}}
 
         - OPNsense:
             icon: opnsense
             href: https://opnsense.mistyfumes.dev
             description: opnsense-prod-1
             siteMonitor: https://opnsense.mistyfumes.dev
-            widget:
-                type: opnsense
-                url: https://opnsense.mistyfumes.dev
-                username: {{HOMEPAGE_VAR_OPNSENSE_USERNAME}}
-                password: {{HOMEPAGE_VAR_OPNSENSE_PASSWORD}}
+            # widget:
+            #     type: opnsense
+            #     url: https://opnsense.mistyfumes.dev
+            #     username: {{HOMEPAGE_VAR_OPNSENSE_USERNAME}}
+            #     password: {{HOMEPAGE_VAR_OPNSENSE_PASSWORD}}
 
         - Pangolin:
             icon: pangolin
             href: https://pangolin.mistyfumes.dev
             description: pangolin-prod-1
             siteMonitor: https://pangolin.mistyfumes.dev
-            widget:
-                type: pangolin
-                url: https://api.mistyfumes.dev/
-                key: {{HOMEPAGE_VAR_PANGOLIN_KEY}}
-                org: pangotut
+            # widget:
+            #     type: pangolin
+            #     url: https://api.mistyfumes.dev/
+            #     key: {{HOMEPAGE_VAR_PANGOLIN_KEY}}
+            #     org: pangotut
 
         - Tailscale:
             icon: tailscale
             href: https://login.tailscale.com/admin
             description: tailscale-prod-1
-            widget:
-                type: tailscale
-                deviceid: {{HOMEPAGE_VAR_TAILSCALE_DEVICE_ID}}
-                key: {{HOMEPAGE_VAR_TAILSCALE_KEY}}
+            # widget:
+            #     type: tailscale
+            #     deviceid: {{HOMEPAGE_VAR_TAILSCALE_DEVICE_ID}}
+            #     key: {{HOMEPAGE_VAR_TAILSCALE_KEY}}
 
         - Technitium:
             icon: technitium
             href: https://technitium.mistyfumes.dev
             description: DNS Resolver
-            widget:
-                type: technitium
-                url: https://technitium.mistyfumes.dev
-                key: {{HOMEPAGE_VAR_TECHNITIUM_API_KEY}}
-                range: LastDay # optional, defaults to LastHour
+            # widget:
+            #     type: technitium
+            #     url: https://technitium.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_TECHNITIUM_API_KEY}}
+            #     range: LastDay # optional, defaults to LastHour
 
         - Traefik:
             icon: traefik
@@ -345,11 +330,11 @@ data:
             description: Photo Management
             siteMonitor: https://immich.mistyfumes.dev
             statusStyle: dot
-            widget:
-                type: immich
-                url: https://immich.mistyfumes.dev
-                key: {{HOMEPAGE_VAR_IMMICH_API_KEY}}
-                version: 2
+            # widget:
+            #     type: immich
+            #     url: https://immich.mistyfumes.dev
+            #     key: {{HOMEPAGE_VAR_IMMICH_API_KEY}}
+            #     version: 2
 
         - MeTube:
             icon: metube
@@ -371,7 +356,7 @@ data:
             #     token: token
             #     salt: randomsalt
 
-    - Tools:
+    - Services:
         - Actual Budget:
             icon: actual-budget
             href: https://actualbudget.mistyfumes.dev
@@ -434,9 +419,9 @@ data:
             description: mc-prod-1
             siteMonitor: udp://minecraft.mistyfumes.dev:25565
             statusStyle: 'dot'
-            widget:
-              type: minecraft
-              url: udp://minecraft.mistyfumes.dev:25565
+            # widget:
+            #   type: minecraft
+            #   url: udp://minecraft.mistyfumes.dev:25565
 
         - paperlessNGX:
             icon: paperless
@@ -476,60 +461,28 @@ data:
       weatherapi: weatherapiapikey
 
     layout:
-      GitOps:
-        tab: Infrastructure
-        style: row
-        columns: 2
-        useEqualHeights: false
-        icon: mdi-shield-lock-#FFFFFF
-
-      Monitoring:
-        tab: Infrastructure
-        style: row
-        columns: 2
-        useEqualHeights: false
-        icon: mdi-shield-lock-#FFFFFF
-
-      Gateways:
-        tab: Infrastructure
-        style: row
-        columns: 3
-        useEqualHeights: false
-        icon: mdi-shield-lock-#FFFFFF
-
-      Infrastructure:
-        tab: Infrastructure
-        style: row
-        columns: 5
-        useEqualHeights: false
-        icon: mdi-server-#FFFFFF
-
-      L2 Networking:
-        tab: Infrastructure
-        style: row
-        columns: 6
-        icon: mdi-network-#FFFFFF
-
-    # second tab
-      Media:
-        tab: Apps
-        style: row
-        columns: 5
-        useEqualHeights: false
-        icon: mdi-shield-lock-#FFFFFF
-
-      Tools:
-        tab: Apps
+      Services:
         style: row
         columns: 5
         useEqualHeights: false
         icon: mdi-auto-fix-#FFFFFF
 
-      Bookmarks:
-        tab: Apps
+      Media:
         style: row
-        iconsOnly: true
-        header: true
+        columns: 5
+        useEqualHeights: false
+        icon: mdi-shield-lock-#FFFFFF
+
+      Infrastructure:
+        style: row
+        columns: 5
+        useEqualHeights: false
+        icon: mdi-server-#FFFFFF
+
+      Cloud Services:
+        style: row
+        iconsOnly: false
+        columns: 5
         icon: mdi-auto-fix-#FFFFFF
 
   widgets.yaml: |
