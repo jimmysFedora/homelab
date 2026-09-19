@@ -1,0 +1,78 @@
+fullnameOverride: "syncthing-app"
+controllers:
+  main:
+    strategy: Recreate
+    pod:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: "OnRootMismatch"
+    containers:
+      main:
+        image:
+          repository: syncthing/syncthing
+          tag: "2.1.1"
+        env:
+          - name: STGUIADDRESS
+            value: "0.0.0.0:8384"
+        ports:
+          - name: http
+            containerPort: 8384
+            protocol: TCP
+          - name: listening-tcp
+            containerPort: 22000
+            protocol: TCP
+          - name: listening-udp
+            containerPort: 22000
+            protocol: UDP
+          - name: discovery-udp
+            containerPort: 21027
+            protocol: UDP
+
+service:
+    main:
+      controller: main
+      ports:
+        http:
+          port: 8384
+          targetPort: http
+
+ingress:
+  main:
+    className: traefik
+    hosts:
+    - host: syncthing.mistyfumes.dev
+      paths:
+      - path: /
+        pathType: Prefix
+        service:
+          identifier: main
+          port: http
+    tls:
+    - hosts:
+      - syncthing.mistyfumes.dev
+      secretName: prod-mistyfumes-tls
+
+persistence:
+  config:
+    enabled: true
+    type: persistentVolumeClaim
+    accessMode: ReadWriteOnce
+    size: 1Gi
+    storageClass: truenas-iscsi
+    annotations:
+      helm.sh/resource-policy: keep
+    globalMounts:
+      - path: /var/syncthing/config
+
+  data:
+    enabled: true
+    type: persistentVolumeClaim
+    accessMode: ReadWriteOnce
+    storageClass: truenas-iscsi
+    size: 4Gi
+    annotations:
+      helm.sh/resource-policy: keep
+    globalMounts:
+      - path: /data

@@ -3,8 +3,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - actualbudget
-  - ats-server
   - arr-stack
+  - ats-server
   - authentik
   - bytestash
   - drawio
@@ -14,11 +14,12 @@ resources:
   - it-tools
   - jellyfin
   - kaneo
+  - karakeep
   - linkwarden
   - metube
-  - qbittorrent
-  - termix-ssh
   - navidrome
-  - random-video-game
-  - karakeep
   - paperless-ngx
+  - qbittorrent
+  - random-video-game
+  - syncthing
+  - termix-ssh
