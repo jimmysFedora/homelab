@@ -117,18 +117,18 @@ data:
             #     url: https://truenas.mistyfumes.dev
             #     key: {{HOMEPAGE_VAR_TRUENAS_API_KEY}}
 
-        - Grafana:
-            icon: grafana
-            href: https://grafana.dev.mistyfumes.dev
-            description: grafana-dev-1
-            siteMonitor: https://grafana.dev.mistyfumes.dev
-            # widget:
-            #     type: grafana
-            #     version: 2 # optional, default is 1
-            #     alerts: alertmanager # optional, default is grafana
-            #     url: https://grafana.dev.mistyfumes.dev
-            #     username: {{HOMEPAGE_VAR_GRAFANA_USERNAME}}
-            #     password: {{HOMEPAGE_VAR_GRAFANA_PASSWORD}}
+        # - Grafana:
+        #     icon: grafana
+        #     href: https://grafana.dev.mistyfumes.dev
+        #     description: grafana-dev-1
+        #     siteMonitor: https://grafana.dev.mistyfumes.dev
+        #     widget:
+        #         type: grafana
+        #         version: 2 # optional, default is 1
+        #         alerts: alertmanager # optional, default is grafana
+        #         url: https://grafana.dev.mistyfumes.dev
+        #         username: {{HOMEPAGE_VAR_GRAFANA_USERNAME}}
+        #         password: {{HOMEPAGE_VAR_GRAFANA_PASSWORD}}
 
         - Gitea:
             icon: gitea
@@ -139,19 +139,6 @@ data:
             #     type: gitea
             #     url: https://code.mistyfumes.dev
             #     key: {{HOMEPAGE_VAR_GITEA_KEY}}
-
-        - Komodo:
-            icon: komodo
-            href: https://komodo.mistyfumes.dev
-            description: komodo-prod-1
-            siteMonitor: https://komodo.mistyfumes.dev
-            # widget:
-            #     type: komodo
-            #     url: https://komodo.mistyfumes.dev
-            #     key: {{HOMEPAGE_VAR_KOMODO_KEY}}
-            #     secret: {{HOMEPAGE_VAR_KOMODO_SECRET}}
-            #     showSummary: true
-            #     showStacks: true
 
         - Authentik:
             icon: authentik
@@ -406,22 +393,22 @@ data:
             siteMonitor: https://linkwarden.mistyfumes.dev
             statusStyle: 'dot'
 
-        - Lubelogger:
-            icon: lubelogger
-            href: https://lubelogger.mistyfumes.dev
-            description: Vehicle Maintenance Tracker
-            siteMonitor: https://lubelogger.mistyfumes.dev
-            statusStyle: 'dot'
+        # - Lubelogger:
+        #     icon: lubelogger
+        #     href: https://lubelogger.mistyfumes.dev
+        #     description: Vehicle Maintenance Tracker
+        #     siteMonitor: https://lubelogger.mistyfumes.dev
+        #     statusStyle: 'dot'
 
-        - Minecraft Server:
-            icon: minecraft
-            href: minecraft.mistyfumes.dev
-            description: mc-prod-1
-            siteMonitor: udp://minecraft.mistyfumes.dev:25565
-            statusStyle: 'dot'
-            # widget:
-            #   type: minecraft
-            #   url: udp://minecraft.mistyfumes.dev:25565
+        # - Minecraft Server:
+        #     icon: minecraft
+        #     href: minecraft.mistyfumes.dev
+        #     description: mc-prod-1
+        #     siteMonitor: udp://minecraft.mistyfumes.dev:25565
+        #     statusStyle: 'dot'
+        #     # widget:
+        #     #   type: minecraft
+        #     #   url: udp://minecraft.mistyfumes.dev:25565
 
         - paperlessNGX:
             icon: paperless
