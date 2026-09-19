@@ -14,9 +14,9 @@ app-template:
           env:
             # Paperless looks at localhost because Redis is sharing this exact Pod
             PAPERLESS_REDIS: redis://localhost:6379
-            PAPERLESS_URL: https://paperless.dev.mistyfumes.dev
-            PAPERLESS_CSRF_TRUSTED_ORIGINS: https://paperless.dev.mistyfumes.dev
-            PAPERLESS_CORS_ALLOWED_HOSTS: https://paperless.dev.mistyfumes.dev
+            PAPERLESS_URL: https://paperless.mistyfumes.dev
+            PAPERLESS_CSRF_TRUSTED_ORIGINS: https://paperless.mistyfumes.dev
+            PAPERLESS_CORS_ALLOWED_HOSTS: https://paperless.mistyfumes.dev
             PAPERLESS_REVERSE_PROXY_AUTH: true
             PAPERLESS_TIKA_GOTENBERG_ENDPOINT: http://localhost:3000
             PAPERLESS_TIKA_ENDPOINT: http://localhost:9998
@@ -37,7 +37,6 @@ app-template:
           image:
             repository: apache/tika
             tag: "3.3.1.0"
-        
         gotenberg:
           image:
             repository: docker.io/gotenberg/gotenberg
@@ -58,7 +57,7 @@ app-template:
     main:
       className: traefik
       hosts:
-      - host: paperless.dev.mistyfumes.dev
+      - host: paperless.mistyfumes.dev
         paths:
         - path: /
           pathType: Prefix
@@ -67,8 +66,8 @@ app-template:
             port: http
       tls:
       - hosts:
-        - paperless.dev.mistyfumes.dev
-        secretName: dev-mistyfumes-tls
+        - paperless.mistyfumes.dev
+        secretName: prod-mistyfumes-tls
 
   persistence:
     # Separated via advancedMounts so they don't step on each other's toes
@@ -86,20 +85,22 @@ app-template:
       enabled: true
       type: persistentVolumeClaim
       accessMode: ReadWriteOnce
+      annotations:
+        helm.sh/resource-policy: keep
       size: 3Gi
       advancedMounts:
-        main:         # <-- Controller Name
-          main:       # <-- Container Name (Paperless)
+        main:
+          main:
             - path: /usr/src/paperless/data
-    
+
     media:
       enabled: true
       type: persistentVolumeClaim
       accessMode: ReadWriteOnce
       size: 3Gi
       advancedMounts:
-        main:         # <-- Controller Name
-          main:       # <-- Container Name (Paperless)
+        main:
+          main:
             - path: /usr/src/paperless/media
 
     export:
@@ -108,8 +109,8 @@ app-template:
       accessMode: ReadWriteOnce
       size: 3Gi
       advancedMounts:
-        main:         # <-- Controller Name
-          main:       # <-- Container Name (Paperless)
+        main:
+          main:
             - path: /usr/src/paperless/export
 
     consume:
@@ -118,6 +119,6 @@ app-template:
       accessMode: ReadWriteOnce
       size: 3Gi
       advancedMounts:
-        main:         # <-- Controller Name
-          main:       # <-- Container Name (Paperless)
+        main:
+          main:
             - path: /usr/src/paperless/consume
