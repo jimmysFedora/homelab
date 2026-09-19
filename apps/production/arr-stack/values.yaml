@@ -6,7 +6,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/wizarrrr/wizarr
-          tag: "v2026.4.0"
+          tag: "v2026.9.1"
         ports:
           - name: http
             containerPort: 5690
