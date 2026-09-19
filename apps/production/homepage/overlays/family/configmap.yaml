@@ -121,9 +121,9 @@ data:
 
         - paperlessNGX:
             icon: paperless
-            href: https://paperless-ngx.mistyfumes.dev
+            href: https://paperless.mistyfumes.dev
             description: Document Management
-            siteMonitor: https://paperless-ngx.mistyfumes.dev
+            siteMonitor: https://paperless.mistyfumes.dev
             statusStyle: 'dot'
 
   settings.yaml: |
@@ -132,7 +132,7 @@ data:
     hideErrors: false
 
     background:
-      image: /images/IMG_5650.jpg
+      image: https://4kwallpapers.com/images/wallpapers/macos-big-sur-apple-layers-fluidic-colorful-wwdc-stock-3840x2160-1455.jpg
       blur: none
       saturate: 100 # 0, 50, 100... see https://tailwindcss.com/docs/backdrop-saturate
       brightness: 50 # 0, 50, 75... see https://tailwindcss.com/docs/backdrop-brightness

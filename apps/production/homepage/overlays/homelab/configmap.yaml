@@ -425,9 +425,9 @@ data:
 
         - paperlessNGX:
             icon: paperless
-            href: https://paperless-ngx.mistyfumes.dev
+            href: https://paperless.mistyfumes.dev
             description: Document Management
-            siteMonitor: https://paperless-ngx.mistyfumes.dev
+            siteMonitor: https://paperless.mistyfumes.dev
             statusStyle: 'dot'
 
         - Syncthing:
