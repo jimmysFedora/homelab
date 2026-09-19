@@ -4,7 +4,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/linkwarden/linkwarden
-          tag: "v2.14.1@sha256:93a543cca29362849c98e4504a43c65a7222c5a3868da86da9bec364360a8733"
+          tag: "v2.16.3@sha256:6bafe0a62b3236dcb5917b03d0da501505fbd03831f9157f8ebbcbb88673386f"
         envFrom:
           - secretRef:
               name: linkwarden-secrets
