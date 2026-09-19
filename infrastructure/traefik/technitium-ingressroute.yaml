@@ -1,37 +1,40 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: komodo
+  name: technitium
   namespace: default
 spec:
   ports:
-  - port: 9120
+  - name: http
+    port: 5380
     protocol: TCP
 ---
 apiVersion: v1
 kind: Endpoints
 metadata:
-  name: komodo
+  name: technitium
   namespace: default
 subsets:
 - addresses:
   - ip: 192.168.1.213
   ports:
-  - port: 9120
+  - name: http
+    port: 5380
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: komodo-ingressroute
+  name: technitium-ingressroute
   namespace: default
 spec:
   entryPoints:
   - websecure
   routes:
-  - match: Host(`komodo.mistyfumes.dev`)
+  - match: Host(`technitium.mistyfumes.dev`)
     kind: Rule
     services:
-    - name: komodo
-      port: 9120
+    - name: technitium
+      port: 5380
+      serversTransport: insecure-transport
   tls:
     secretName: prod-mistyfumes-tls
