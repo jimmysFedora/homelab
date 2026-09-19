@@ -3,7 +3,7 @@ kind: Kustomization
 namespace: default
 resources:
   - cluster.yaml
-  - paperless-sealed-secret.yaml
+  - paperless-ngx-sealed-secret.yaml
   - ../../base/paperless-ngx
 configMapGenerator:
   - name: paperless-ngx-values
