@@ -31,24 +31,6 @@ resource "technitium_record" "staging_wildcard" {
   overwrite = false
 }
 
-resource "technitium_record" "pangolin_api" {
-  zone      = "mistyfumes.dev"
-  name      = "api.mistyfumes.dev"
-  type      = "A"
-  value     = "107.175.172.24"
-  ttl       = 3600
-  overwrite = false
-}
-
-resource "technitium_record" "beszel" {
-  zone      = "mistyfumes.dev"
-  name      = "beszel.mistyfumes.dev"
-  type      = "A"
-  value     = "192.168.1.213"
-  ttl       = 3600
-  overwrite = false
-}
-
 resource "technitium_record" "minecraft" {
   zone      = "mistyfumes.dev"
   name      = "minecraft.mistyfumes.dev"
@@ -58,11 +40,11 @@ resource "technitium_record" "minecraft" {
   overwrite = false
 }
 
-resource "technitium_record" "paperless_ngx" {
+resource "technitium_record" "pangolin_api" {
   zone      = "mistyfumes.dev"
-  name      = "paperless-ngx.mistyfumes.dev"
+  name      = "api.mistyfumes.dev"
   type      = "A"
-  value     = "192.168.1.213"
+  value     = "107.175.172.24"
   ttl       = 3600
   overwrite = false
 }
