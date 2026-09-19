@@ -19,10 +19,6 @@ data:
             description: Media Discovery
             siteMonitor: https://seerr.mistyfumes.dev
             statusStyle: 'dot'
-            # widget:
-            #     type: seerr
-            #     url: https://seerr.mistyfumes.dev
-            #     key: {{HOMEPAGE_VAR_JELLYSEERR_KEY}}
 
         - Jellyfin:
             icon: jellyfin
@@ -30,16 +26,6 @@ data:
             description: Media Streaming
             siteMonitor: https://jellyfin.mistyfumes.dev
             statusStyle: 'dot'
-            # widget:
-            #     type: jellyfin
-            #     url: https://jellyfin.mistyfumes.dev
-            #     key: {{HOMEPAGE_VAR_JELLYFIN_KEY}}
-            #     enableBlocks: true
-            #     enableNowPlaying: true
-            #     enableUser: true
-            #     enableMediaControl: false
-            #     showEpisodeNumber: true
-            #     expandOneStreamToTwoRows: false
 
         - Foldergram:
             icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/foldergram.svg
@@ -54,11 +40,6 @@ data:
             description: Photo Management
             siteMonitor: https://immich.mistyfumes.dev
             statusStyle: dot
-            # widget:
-            #     type: immich
-            #     url: https://immich.mistyfumes.dev
-            #     key: {{HOMEPAGE_VAR_IMMICH_API_KEY}}
-            #     version: 2
 
         - MeTube:
             icon: metube
@@ -73,12 +54,6 @@ data:
             description: Music Server
             siteMonitor: https://navidrome.mistyfumes.dev
             statusStyle: 'dot'
-            # widget:
-            #     type: navidrome
-            #     url: https://navidrome.mistyfumes.dev
-            #     user: username
-            #     token: token
-            #     salt: randomsalt
 
     - Tools:
         - Draw.io:
@@ -143,16 +118,13 @@ data:
       weatherapi: weatherapiapikey
 
     layout:
-    # second tab
       Media:
-        tab: Apps
         style: row
         columns: 3
         useEqualHeights: false
         icon: mdi-shield-lock-#FFFFFF
 
       Tools:
-        tab: Apps
         style: row
         columns: 3
         useEqualHeights: false
