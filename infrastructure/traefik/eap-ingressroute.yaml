@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: eap
+  namespace: default
+spec:
+  ports:
+  - port: 443
+    protocol: TCP
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: eap
+  namespace: default
+subsets:
+- addresses:
+  - ip: 192.168.1.56
+  ports:
+  - port: 443
+---
+apiVersion: traefik.io/v1alpha1
+kind: ServersTransport
+metadata:
+  name: insecure-backend-transport
+  namespace: default
+spec:
+  insecureSkipVerify: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: eap-ingressroute
+  namespace: default
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - match: Host(`eap.mistyfumes.dev`)
+    kind: Rule
+    services:
+    - name: eap
+      port: 443
+      scheme: https
+      serversTransport: insecure-backend-transport
+  tls:
+    secretName: prod-mistyfumes-tls
