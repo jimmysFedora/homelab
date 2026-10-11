@@ -18,6 +18,11 @@ persistence:
     enabled: false
     size: 100Gi
     storageClass: ''
+  cache:
+    enabled: true
+    type: pvc
+    size: 20Gi
+    storageClass: 'truenas-iscsi'
 
 ingress:
   enabled: true
@@ -31,11 +36,11 @@ ingress:
 resources:
   limits:
     cpu: 2000m
-    memory: 4Gi
+    memory: 8Gi
     gpu.intel.com/i915: "1"
   requests:
     cpu: 500m
-    memory: 1Gi
+    memory: 2Gi
 
 nodeSelector: {}
 tolerations: []
