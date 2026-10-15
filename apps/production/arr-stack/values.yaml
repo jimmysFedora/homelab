@@ -36,7 +36,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/linuxserver/radarr
-          tag: "6.1.1@sha256:581f159c2b67436863cb4da30e158ef6f6b8878472abbba79ee5d5f7e6b7d28d"
+          tag: "6.4.4@sha256:cfbc4fa09dc9d78f7cedc898f4ec48c6277cacedc523c4e159db6ff1c741959c"
         ports:
           - name: http
             containerPort: 7878
