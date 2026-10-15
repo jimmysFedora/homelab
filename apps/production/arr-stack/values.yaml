@@ -27,6 +27,11 @@ controllers:
         image:
           repository: ghcr.io/linuxserver/sonarr
           tag: "4.0.20@sha256:0deb8db6c839ac475e9cd86277712772c40ba7f929a003d7e1de36c4b666bc13"
+        env:
+          # Match ownership of the octaPool NFS shares (1000:1000)
+          PUID: "1000"
+          PGID: "1000"
+          UMASK: "002"
         ports:
           - name: http
             containerPort: 8989
