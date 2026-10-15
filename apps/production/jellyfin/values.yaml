@@ -5,6 +5,7 @@ deploymentStrategy:
   type: Recreate
 
 image:
+  tag: "12.2.20261005-225228"
   pullPolicy: IfNotPresent
 
 persistence:
