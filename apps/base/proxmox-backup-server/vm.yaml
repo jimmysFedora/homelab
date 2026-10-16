@@ -1,0 +1,112 @@
+# Proxmox Backup Server, replacing prx-demo (vmid 3000). Fresh install from ISO:
+#   virtctl vnc proxmox-backup-server
+# Once installed, remove the "installer" disk/volume and the pbs-iso DataVolume.
+---
+apiVersion: cdi.kubevirt.io/v1beta1
+kind: DataVolume
+metadata:
+  name: pbs-iso
+  namespace: default
+spec:
+  source:
+    http:
+      url: https://enterprise.proxmox.com/iso/proxmox-backup-server_4.1-1.iso
+  storage:
+    storageClassName: truenas-iscsi
+    accessModes:
+      - ReadWriteOnce
+    resources:
+      requests:
+        storage: 2Gi
+---
+apiVersion: cdi.kubevirt.io/v1beta1
+kind: DataVolume
+metadata:
+  name: pbs-root
+  namespace: default
+spec:
+  source:
+    blank: {}
+  storage:
+    storageClassName: truenas-iscsi
+    accessModes:
+      - ReadWriteOnce
+    resources:
+      requests:
+        storage: 16Gi
+---
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: proxmox-backup-server
+  namespace: default
+  labels:
+    app: proxmox-backup-server
+spec:
+  runStrategy: Always
+  template:
+    metadata:
+      labels:
+        app: proxmox-backup-server
+        kubevirt.io/domain: proxmox-backup-server
+    spec:
+      domain:
+        machine:
+          type: q35
+        cpu:
+          cores: 4
+          model: host-passthrough
+        memory:
+          guest: 8Gi
+        firmware:
+          bootloader:
+            efi:
+              secureBoot: false
+        devices:
+          autoattachGraphicsDevice: true
+          disks:
+            - name: root
+              bootOrder: 1
+              disk:
+                bus: scsi
+            - name: installer
+              bootOrder: 2
+              cdrom:
+                bus: sata
+                readonly: true
+          interfaces:
+            - name: default
+              model: virtio
+              masquerade: {}
+              ports:
+                - name: pbs-web
+                  port: 8007
+                  protocol: TCP
+                - name: ssh
+                  port: 22
+                  protocol: TCP
+      networks:
+        - name: default
+          pod: {}
+      volumes:
+        - name: root
+          dataVolume:
+            name: pbs-root
+        - name: installer
+          dataVolume:
+            name: pbs-iso
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: proxmox-backup-server
+  namespace: default
+spec:
+  type: LoadBalancer
+  selector:
+    kubevirt.io/domain: proxmox-backup-server
+  ports:
+    - name: pbs-web
+      port: 8007
+      targetPort: 8007
+      protocol: TCP

@@ -19,6 +19,7 @@ resources:
   - metube
   - navidrome
   - paperless-ngx
+  - proxmox-backup-server
   - qbittorrent
   - random-video-game
   - syncthing
