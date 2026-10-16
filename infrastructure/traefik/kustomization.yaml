@@ -4,9 +4,7 @@ resources:
   - serverstransport.yaml
   - eap-ingressroute.yaml
   - gitea-ingressroute.yaml
-  - technitium-ingressroute.yaml
   - opnsense-ingressroute.yaml
-  - prx-backup-1-ingressroute.yaml
   - prx-demo-1-ingressroute.yaml
   - prx-nv-1-ingressroute.yaml
   - prx-router-1-ingressroute.yaml
