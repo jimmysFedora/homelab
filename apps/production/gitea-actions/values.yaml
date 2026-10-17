@@ -1,0 +1,59 @@
+# Gitea Actions runner — replaces the docker-compose `gitea_runner` (gitea/runner:1.0.8 +
+# host docker.sock) on docker-prod-1. Chart: oci://docker.gitea.com/charts/actions 0.1.2
+# Runner + privileged DinD sidecar; registration persisted in the StatefulSet PVC (/data/.runner).
+---
+enabled: true
+
+# In-cluster, so CI doesn't depend on Traefik/DNS. Jobs still clone via ROOT_URL
+# (https://code.mistyfumes.dev), which job containers resolve through cluster DNS.
+giteaRootURL: http://gitea-http.default.svc.cluster.local:3000
+
+# Registration token: Site Administration -> Actions -> Runners -> Create new runner.
+# Plaintext in gitignored secrets.env, sealed into gitea-runner-token-sealed-secret.yaml.
+# Only used on first registration; afterwards /data/.runner holds the runner's credentials.
+existingSecret: gitea-runner-token
+existingSecretKey: token
+
+statefulset:
+  replicas: 1
+  timezone: America/Denver
+  persistence:
+    size: 1Gi
+
+  runner:
+    extraEnvs:
+      - name: GITEA_RUNNER_NAME
+        value: k8s-runner
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    config: |
+      log:
+        level: info
+      runner:
+        file: .runner
+        capacity: 1
+        timeout: 3h
+        # Old docker-runner advertised ubuntu-latest/22.04/20.04; workflows use ubuntu-22.04.
+        labels:
+          - "ubuntu-latest:docker://docker.gitea.com/runner-images:ubuntu-latest"
+          - "ubuntu-24.04:docker://docker.gitea.com/runner-images:ubuntu-24.04"
+          - "ubuntu-22.04:docker://docker.gitea.com/runner-images:ubuntu-22.04"
+      cache:
+        enabled: true
+        dir: /data/cache
+      container:
+        require_docker: true
+        docker_timeout: 300s
+        privileged: false
+        valid_volumes: []
+        force_pull: false
+
+  dind:
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        memory: 4Gi

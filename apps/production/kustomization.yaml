@@ -10,6 +10,7 @@ resources:
   - drawio
   - foldergram
   - gitea
+  - gitea-actions
   - homepage
   - immich
   - it-tools
