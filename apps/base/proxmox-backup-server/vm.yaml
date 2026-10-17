@@ -57,7 +57,7 @@ spec:
           cores: 4
           model: host-passthrough
         memory:
-          guest: 8Gi
+          guest: 4Gi
         firmware:
           bootloader:
             efi:
