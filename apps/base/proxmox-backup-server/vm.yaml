@@ -77,6 +77,10 @@ spec:
           interfaces:
             - name: default
               model: virtio
+              # Original Proxmox VM MAC. PBS pins nic0 to it via
+              # /usr/local/lib/systemd/network/*.link; a random MAC leaves the NIC as
+              # enp1s0, so /etc/network/interfaces (nic0) never applies and PBS is offline.
+              macAddress: "a2:9a:df:bc:92:0c"
               masquerade: {}
               ports:
                 - name: pbs-web
