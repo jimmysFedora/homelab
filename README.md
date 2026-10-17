@@ -24,10 +24,12 @@ Proxmox VE is used as a T1 Hypervisor for some of my compute nodes to make bette
 |------|------|-------------|
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/flux-cd.png" width="30" alt="FluxCD logo"> | [FluxCD](https://fluxcd.io/) | A GitOps tool for automating Kubernetes deployments from Git repositories. |
 | <img src="https://avatars.githubusercontent.com/u/34656521?s=48&v=4" width="30" alt="Sealed Secrets logo"> | [Sealed Secrets](https://github.com/bitnami-labs/sealed-secrets) | A Kubernetes controller and tool for "one-way" encrypted Secrets that can be safely stored in Git. |
+| <img src="https://github.com/external-secrets.png" width="30" alt="External Secrets logo"> | [External Secrets](https://external-secrets.io/) | A Kubernetes operator that syncs secrets from external secret managers into Kubernetes Secrets. |
 | <img src="https://avatars.githubusercontent.com/u/73407405?s=48&v=4" width="30" alt="democratic-csi logo"> | [democratic-csi](https://github.com/democratic-csi/democratic-csi) | A CSI driver for Kubernetes that provides dynamic provisioning of persistent volumes backed by TrueNAS via iSCSI and NFS. |
 | <img src="https://avatars.githubusercontent.com/u/17888862?s=48&v=4$0" width="30" alt="Intel Device Plugins logo"> | [Intel Device Plug-ins](https://github.com/intel/intel-device-plugins-for-kubernetes) | A framework for enabling Intel hardware resources (like QuickSync GPUs) within Kubernetes clusters for transcoding and AI. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/grafana.png" width="30" alt="Grafana logo"> | [Grafana](https://grafana.com/) | A multi-platform analytics and visualization web application for monitoring data. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/prometheus.png" width="30" alt="Prometheus logo"> | [Prometheus](https://prometheus.io/) | An open-source monitoring and alerting toolkit for containers and microservices. |
+| <img src="https://github.com/kubevirt.png" width="30" alt="KubeVirt logo"> | [KubeVirt](https://kubevirt.io/) | A Kubernetes add-on for running virtual machines alongside containers, paired with CDI for importing VM disk images. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/grafana.png" width="30" alt="Grafana logo"> | [Grafana](https://grafana.com/) | A multi-platform analytics and visualization web application for monitoring data (development cluster). |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/prometheus.png" width="30" alt="Prometheus logo"> | [Prometheus](https://prometheus.io/) | An open-source monitoring and alerting toolkit for containers and microservices (via kube-prometheus-stack in the development cluster). |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/traefik.png" width="30" alt="Traefik logo"> | [Traefik](https://traefik.io/) | An open-source Edge Router that makes publishing your services a fun and easy experience. |
 | <img src="https://avatars.githubusercontent.com/ml/287?s=82&v=4" width="30" alt="Renovate logo"> | [Renovate](https://www.mend.io/renovate/) | An automated dependency update tool that creates and maintains pull requests for your dependencies. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/authentik.png" width="30" alt="Authentik logo"> | [Authentik](https://goauthentik.io/) | An open-source identity and access management platform providing authentication, authorization, and single sign-on (SSO) capabilities. |
@@ -39,18 +41,18 @@ Proxmox VE is used as a T1 Hypervisor for some of my compute nodes to make bette
 | Icon | Name | Description |
 |------|------|-------------|
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/truenas.png" width="30" alt="TrueNAS logo"> | [TrueNAS](https://www.truenas.com/) | An open-source storage operating system built on ZFS, providing network-attached storage with enterprise-grade data protection. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/proxmox.png" width="30" alt="Proxmox VE logo"> | [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) | An open-source virtualization platform for running VMs and LXC containers. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/proxmox.png" width="30" alt="Proxmox Backup Server logo"> | [Proxmox Backup Server](https://www.proxmox.com/en/products/proxmox-backup-server/overview) | An enterprise backup solution for VMs, containers, and hosts, running as a KubeVirt VM in the cluster. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/opnsense.png" width="30" alt="OPNsense logo"> | [OPNsense](https://opnsense.org/) | An open-source, FreeBSD-based firewall and routing platform. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/ansible.png" width="30" alt="Ansible logo"> | [Ansible](https://www.ansible.com/) | An open-source automation tool for configuration management, application deployment, and node provisioning. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/terraform.png" width="30" alt="Terraform logo"> | [Terraform](https://www.terraform.io/) | An infrastructure as code tool that lets you build, change, and version resources safely and efficiently. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/tailscale.png" width="30" alt="Tailscale logo"> | [Tailscale](https://tailscale.com/) | A zero-config VPN that creates a secure mesh network (tailnet) between your devices and nodes. |
 | <img src="https://avatars.githubusercontent.com/u/183037913?s=48&v=4" width="30" alt="Pangolin logo"> | [Pangolin](https://github.com/fosrl/pangolin) | An identity-aware reverse proxy and Zero-Trust networking platform built on WireGuard for secure remote access. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/gitea.png" width="30" alt="Gitea logo"> | [Gitea](https://gitea.io/) | A painless self-hosted Git service that is fast and easy to use. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/gitea.png" width="30" alt="Gitea logo"> | [Gitea](https://gitea.io/) | A painless self-hosted Git service that is fast and easy to use, with Gitea Actions runners for CI. |
 
-## Administration
+### Administration
 | Icon | Name | Description |
 |------|------|-------------|
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/beszel.png" width="30" alt="Beszel logo"> | [Beszel](https://github.com/henrygd/beszel) | A lightweight server monitoring hub with historical data and alerts. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/komodo.png" width="30" alt="Komodo logo"> | [Komodo](https://komodo.io/) | A tool for managing and deploying infrastructure and applications via a unified interface. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/portainer.png" width="30" alt="Portainer logo"> | [Portainer](https://www.portainer.io/) | A powerful toolset that allows you to easily build and manage containers in Docker and Kubernetes. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/syncthing-dark.png" width="30" alt="Syncthing logo"> | [Syncthing](https://syncthing.net/) | A continuous file synchronization program that synchronizes files between two or more computers. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/technitium.png" width="30" alt="Technitium logo"> | [Technitium](https://technitium.com/dns/) | An open source authoritative as well as recursive DNS server that can be used for self hosting a DNS server for privacy & security. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/termix.png" width="30" alt="Termix logo"> | [Termix](https://github.com/Termix-SSH/Termix) | A web-based server management platform with SSH terminal, tunneling, and file editing capabilities. |
@@ -66,16 +68,16 @@ Proxmox VE is used as a T1 Hypervisor for some of my compute nodes to make bette
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/it-tools.png" width="30" alt="IT-Tools logo"> | [IT-Tools](https://it-tools.tech/) | A collection of handy online tools for developers and people working in IT. |
 | <img src="https://avatars.githubusercontent.com/u/192649426?s=48&v=4$0" width="30" alt="Kaneo logo"> | [Kaneo](https://github.com/usekaneo/kaneo) | All you need. Nothing you don't. Open source project management that works for you, not against you. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/linkwarden.png" width="30" alt="Linkwarden logo"> | [Linkwarden](https://linkwarden.app/) | A self-hosted collaborative bookmark manager to collect, organize and preserve webpages. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/open-webui.png" width="30" alt="Open WebUI logo"> | [Open WebUI](https://openwebui.com/) | A user-friendly, self-hosted WebUI for LLMs like Ollama and OpenAI. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/paperless-ngx.png" width="30" alt="Paperless-ngx logo"> | [Paperless-ngx](https://docs.paperless-ngx.com/) | A community-supported document management system that transforms your physical documents into a searchable online archive. |
 
 #### Media & Content
 | Icon | Name | Description |
 |------|------|-------------|
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/immich.png" width="30" alt="Immich logo"> | [Immich](https://immich.app/) | A high-performance self-hosted photo and video backup solution with features like automatic backup, timeline view, and ML-powered search. |
+| <img src="https://github.com/foldergram.png" width="30" alt="Foldergram logo"> | [Foldergram](https://github.com/foldergram/foldergram) | A self-hosted, Instagram-style gallery for browsing photo folders. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jellyfin.png" width="30" alt="Jellyfin logo"> | [Jellyfin](https://jellyfin.org/) | The Free Software Media System that puts you in control of managing and streaming your media. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/metube.png" width="30" alt="MeTube logo"> | [MeTube](https://github.com/alexta69/metube) | A web UI for yt-dlp to download videos from YouTube and other sites. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/navidrome.png" width="30" alt="Navidrome logo"> | [Navidrome](https://www.navidrome.org/) | A modern self-hosted music server and streamer that gives you freedom to listen to your music collection anywhere. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/wizarr.png" width="30" alt="Wizarr logo"> | [Wizarr](https://wizarr.dev/) | An automatic user invitation system for Jellyfin and Plex. |
 
 #### Lifestyle or Personal
 | Icon | Name | Description |
@@ -84,9 +86,6 @@ Proxmox VE is used as a T1 Hypervisor for some of my compute nodes to make bette
 | <img src="https://cdn2.steamgriddb.com/icon/10903e7bf25d8788d2fa8409bc964e18/32/256x256.png" width="30" alt="ATS logo"> | [American Truck Simulator](https://github.com/LsHallo/ets2-dedicated-convoy-server) | A dedicated server for hauling freight across the United States with friends. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/discord.png" width="30" alt="Discord logo"> | [Custom Discord Bot](https://github.com/jimmysFedora/random-game-discord-bot) | A bot written in Python for picking a random video game via a simple API request. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/karakeep.png" width="30" alt="Karakeep logo"> | [Karakeep](https://github.com/kara-keep/karakeep) | A lightweight personal bookmarking and link-keeping tool. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/lubelogger.png" width="30" alt="Lubelogger logo"> | [Lubelogger](https://lubelogger.com/) | A self-hosted vehicle maintenance and fuel tracking application. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/mealie.png" width="30" alt="Mealie logo"> | [Mealie](https://mealie.io/) | A self-hosted recipe manager and meal planner with a REST API backend and a reactive frontend. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/minecraft.png" width="30" alt="Minecraft logo"> | [Minecraft](https://github.com/itzg/docker-minecraft-server) | A Minecraft server for building and exploring with friends. |
 
 ## Next Steps
 
