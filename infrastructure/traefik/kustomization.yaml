@@ -3,7 +3,6 @@ kind: Kustomization
 resources:
   - serverstransport.yaml
   - eap-ingressroute.yaml
-  - gitea-ingressroute.yaml
   - opnsense-ingressroute.yaml
   - prx-demo-1-ingressroute.yaml
   - prx-nv-1-ingressroute.yaml

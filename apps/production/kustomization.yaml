@@ -9,6 +9,7 @@ resources:
   - bytestash
   - drawio
   - foldergram
+  - gitea
   - homepage
   - immich
   - it-tools

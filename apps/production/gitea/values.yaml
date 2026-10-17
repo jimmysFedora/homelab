@@ -1,0 +1,235 @@
+# Gitea — code.mistyfumes.dev, migrated from docker-compose/gitea/compose.yaml (prx-demo)
+# with scripts/gitea-restore.sh. Paths mirror the rootless docker image's /var/lib/gitea 1:1.
+# Chart: oci://docker.gitea.com/charts/gitea 12.7.0
+#   (NOT 2.2.0 — that ships Gitea 1.13.2; booting the existing 1.27.3 DB on it would fail/corrupt)
+---
+replicaCount: 1
+
+# RWO PVC — never let two pods mount the repo volume at once
+strategy:
+  type: Recreate
+
+image:
+  # Pin to what compose runs today. Chart 12.7.0 defaults to appVersion 1.27.0,
+  # which would be a DOWNGRADE from 1.27.3. Bump deliberately / via Renovate.
+  tag: "1.27.3"
+  rootless: true          # same flavour as compose (gitea:1.27.3-rootless), UID/GID 1000
+
+# Hardening borrowed from ~/forgejo/server/deployment.yaml
+podSecurityContext:
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch   # don't re-chown every repo on each start
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+  capabilities:
+    drop:
+      - ALL
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    memory: 2Gi
+
+deployment:
+  env:
+    - name: TZ
+      value: America/Denver   # compose bind-mounted /etc/localtime; runner used America/Denver
+
+service:
+  http:
+    port: 3000
+  ssh:
+    # Exposed on Traefik's `ssh` entrypoint (:2222) by the IngressRouteTCP in extraDeploy.
+    # Flux also pulls over this service in-cluster (clusters/production/flux-system/gotk-sync.yaml).
+    port: 2222
+
+# HTTP: chart-managed Ingress, same pattern as immich.
+ingress:
+  enabled: true
+  className: traefik
+  hosts:
+    - host: code.mistyfumes.dev
+      paths:
+        - path: /
+  tls:
+    - secretName: prod-mistyfumes-tls
+      hosts:
+        - code.mistyfumes.dev
+
+persistence:
+  enabled: true
+  create: true
+  claimName: gitea-shared-storage
+  storageClass: truenas-iscsi   # Retain + expandable, same as the CNPG clusters
+  size: 20Gi                    # before cutover: du -sh /mnt/docker-nfs/volumes/gitea-data/data
+  accessModes:
+    - ReadWriteOnce
+  # chart already sets helm.sh/resource-policy: keep on this PVC
+
+# --- Bundled deps OFF: Postgres lives in CNPG (see cluster.yaml), no Valkey needed for 1 replica
+postgresql-ha:
+  enabled: false
+postgresql:
+  enabled: false
+valkey-cluster:
+  enabled: false
+valkey:
+  enabled: false
+
+gitea:
+  # Restored prod data already has its admins. Empty username+password makes the
+  # chart skip configure_admin_user (otherwise it creates `gitea_admin` with the
+  # chart's well-known default password).
+  admin:
+    username: ""
+    password: ""
+    email: ""
+    passwordMode: initialOnlyNoReset
+
+  config:
+    # SECRET_KEY / INTERNAL_TOKEN / JWT secrets: see additionalConfigFromEnvs below.
+    APP_NAME: Gitea
+    RUN_MODE: prod
+
+    server:
+      DOMAIN: code.mistyfumes.dev
+      ROOT_URL: https://code.mistyfumes.dev/
+      PROTOCOL: http                 # TLS terminates at Traefik
+      HTTP_PORT: 3000
+      SSH_DOMAIN: code.mistyfumes.dev
+      SSH_PORT: 2222                 # advertised in clone URLs
+      SSH_LISTEN_PORT: 2222          # rootless built-in SSH server
+      START_SSH_SERVER: true
+      # Rootless image keeps host keys under APP_DATA_PATH/ssh. Copying
+      # /var/lib/gitea/ssh -> /data/ssh means no "host key changed" warnings.
+      APP_DATA_PATH: /data
+      LFS_START_SERVER: true
+      # Large pushes over SSH (from forgejo manifests)
+      PER_WRITE_TIMEOUT: -1
+      PER_WRITE_PER_KB_TIMEOUT: -1
+
+    # Rootless docker layout was /var/lib/gitea/{git/repositories,git/lfs,data/...}.
+    # rsync it 1:1 into /data and pin the paths, because the chart otherwise defaults
+    # ROOT to /data/git/gitea-repositories (repos would "vanish").
+    repository:
+      ROOT: /data/git/repositories
+    lfs:
+      PATH: /data/git/lfs
+    log:
+      ROOT_PATH: /data/data/log
+    picture:
+      AVATAR_UPLOAD_PATH: /data/data/avatars
+      REPOSITORY_AVATAR_UPLOAD_PATH: /data/data/repo-avatars
+    attachment:
+      PATH: /data/data/attachments
+    indexer:
+      ISSUE_INDEXER_TYPE: db
+
+    database:
+      DB_TYPE: postgres
+      HOST: gitea-postgres-rw.default.svc.cluster.local:5432   # CNPG read-write service
+      NAME: gitea
+      USER: gitea
+      SSL_MODE: disable
+      # PASSWD injected below from the CNPG-generated secret
+
+    # Single replica, so no Valkey: in-memory cache/session, LevelDB queue on the PVC
+    cache:
+      ADAPTER: memory
+    session:
+      PROVIDER: db                  # survives pod restarts (memory would log everyone out)
+    queue:
+      TYPE: level
+
+    security:
+      INSTALL_LOCK: true
+
+    service:
+      DISABLE_REGISTRATION: true
+
+    actions:
+      ENABLED: true                 # no runner wired up for the test yet
+
+    metrics:
+      ENABLED: false                # TODO: flip on + serviceMonitor for kube-prometheus-stack
+
+  additionalConfigFromEnvs:
+    - name: GITEA__DATABASE__PASSWD
+      valueFrom:
+        secretKeyRef:
+          name: gitea-postgres-app   # auto-created by CNPG for the `gitea` owner
+          key: password
+    # Crypto secrets from SealedSecret `gitea-secrets` (plaintext: gitignored secrets.env,
+    # copy kept in Bitwarden). The chart only applies these when app.ini doesn't exist yet,
+    # i.e. a fresh/lost volume — so a rebuild still decrypts the restored DB.
+    # gitea-restore.sh writes them into a restored app.ini explicitly.
+    - name: GITEA__SECURITY__SECRET_KEY
+      valueFrom:
+        secretKeyRef:
+          name: gitea-secrets
+          key: GITEA__SECURITY__SECRET_KEY
+    - name: GITEA__SECURITY__INTERNAL_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: gitea-secrets
+          key: GITEA__SECURITY__INTERNAL_TOKEN
+    - name: GITEA__OAUTH2__JWT_SECRET
+      valueFrom:
+        secretKeyRef:
+          name: gitea-secrets
+          key: GITEA__OAUTH2__JWT_SECRET
+    - name: GITEA__SERVER__LFS_JWT_SECRET
+      valueFrom:
+        secretKeyRef:
+          name: gitea-secrets
+          key: GITEA__SERVER__LFS_JWT_SECRET
+
+  # /api/healthz instead of the chart's tcpSocket (from forgejo manifests)
+  livenessProbe:
+    enabled: true
+    httpGet:
+      path: /api/healthz
+      port: http
+    initialDelaySeconds: 60
+    periodSeconds: 30
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readinessProbe:
+    enabled: true
+    httpGet:
+      path: /api/healthz
+      port: http
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  startupProbe:
+    enabled: true                   # first boot runs DB migrations
+    httpGet:
+      path: /api/healthz
+      port: http
+    periodSeconds: 10
+    failureThreshold: 30            # up to ~5 min
+
+# Traefik TCP route for git-over-SSH; the chart only templates Gateway API TCPRoutes.
+# Clone URLs stay ssh://git@code.mistyfumes.dev:2222/...
+extraDeploy:
+  - apiVersion: traefik.io/v1alpha1
+    kind: IngressRouteTCP
+    metadata:
+      name: gitea-ssh
+    spec:
+      entryPoints:
+        - ssh
+      routes:
+        - match: HostSNI(`*`)
+          services:
+            - name: '{{ include "gitea.fullname" . }}-ssh'
+              port: 2222

@@ -1,0 +1,19 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: gitea-postgres
+  namespace: default
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.3
+  instances: 1
+  storage:
+    size: 5Gi
+    storageClass: truenas-iscsi
+  bootstrap:
+    initdb:
+      database: gitea
+      owner: gitea
+      # no secret given: CNPG generates `gitea-postgres-app` (username/password/uri),
+      # which values.yaml reads for GITEA__DATABASE__PASSWD
