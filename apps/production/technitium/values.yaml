@@ -1,0 +1,69 @@
+---
+controllers:
+  main:
+    containers:
+      main:
+        env:
+          DNS_SERVER_DOMAIN: technitium.mistyfumes.dev
+        image:
+          repository: technitium/dns-server
+          tag: "15.6.0"
+    strategy: Recreate
+
+ingress:
+  main:
+    className: traefik
+    hosts:
+    - host: technitium.mistyfumes.dev
+      paths:
+      - path: /
+        pathType: Prefix
+        service:
+          identifier: main
+          port: http
+    tls:
+    - hosts:
+      - technitium.mistyfumes.dev
+      secretName: prod-mistyfumes-tls
+
+persistence:
+  config:
+    accessMode: ReadWriteOnce
+    globalMounts:
+    - path: /etc/dns
+    size: 1Gi
+    storageClass: local-path
+    type: persistentVolumeClaim
+
+service:
+  main:
+    controller: main
+    ports:
+      http:
+        port: 5380
+  dns-udp:
+    controller: main
+    type: LoadBalancer
+    externalTrafficPolicy: Local
+    ports:
+      dns-udp:
+        port: 53
+        protocol: UDP
+  dns-tcp:
+    controller: main
+    type: LoadBalancer
+    externalTrafficPolicy: Local
+    ports:
+      dns-tcp:
+        port: 53
+        protocol: TCP
+  # Cluster API (Technitium's own TLS, self-signed-cert.pfx) so technitium-02
+  # (192.168.1.199) can sync from this primary at https://technitium.mistyfumes.dev:53443/
+  cluster:
+    controller: main
+    type: LoadBalancer
+    externalTrafficPolicy: Local
+    ports:
+      cluster:
+        port: 53443
+        protocol: TCP

@@ -25,4 +25,5 @@ resources:
   - qbittorrent
   - random-video-game
   - syncthing
+  - technitium
   - termix-ssh
