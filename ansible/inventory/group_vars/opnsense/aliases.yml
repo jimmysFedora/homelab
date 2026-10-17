@@ -33,5 +33,5 @@ opnsense_aliases:
     type: "host"
     content:
       - "192.168.1.199"
-      - "192.168.1.213"
+      - "192.168.1.133"
     description: "IP addresses of DNS servers"
