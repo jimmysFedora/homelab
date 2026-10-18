@@ -23,6 +23,7 @@ Proxmox VE is used as a T1 Hypervisor for some of my compute nodes to make bette
 | Icon | Name | Description |
 |------|------|-------------|
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/flux-cd.png" width="30" alt="FluxCD logo"> | [FluxCD](https://fluxcd.io/) | A GitOps tool for automating Kubernetes deployments from Git repositories. |
+| <img src="https://github.com/controlplaneio-fluxcd.png" width="30" alt="Flux Operator logo"> | [Flux Operator](https://fluxoperator.dev/) | A Kubernetes CRD controller that manages the lifecycle of CNCF Flux. It automates installation, configuration, and upgrades of Flux controllers through a declarative API. |
 | <img src="https://avatars.githubusercontent.com/u/34656521?s=48&v=4" width="30" alt="Sealed Secrets logo"> | [Sealed Secrets](https://github.com/bitnami-labs/sealed-secrets) | A Kubernetes controller and tool for "one-way" encrypted Secrets that can be safely stored in Git. |
 | <img src="https://github.com/external-secrets.png" width="30" alt="External Secrets logo"> | [External Secrets](https://external-secrets.io/) | A Kubernetes operator that syncs secrets from external secret managers into Kubernetes Secrets. |
 | <img src="https://avatars.githubusercontent.com/u/73407405?s=48&v=4" width="30" alt="democratic-csi logo"> | [democratic-csi](https://github.com/democratic-csi/democratic-csi) | A CSI driver for Kubernetes that provides dynamic provisioning of persistent volumes backed by TrueNAS via iSCSI and NFS. |
