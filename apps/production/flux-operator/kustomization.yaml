@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: flux-system
 resources:
   - ../../base/flux-operator
+  - flux-instance.yaml
 configMapGenerator:
   - name: flux-operator-values
     files:
