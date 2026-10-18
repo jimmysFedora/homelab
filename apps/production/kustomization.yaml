@@ -9,6 +9,7 @@ resources:
   - bytestash
   - drawio
   - foldergram
+  - flux-operator
   - gitea
   - gitea-actions
   - homepage
