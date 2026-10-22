@@ -18,6 +18,7 @@ resources:
   - jellyfin
   - kaneo
   - karakeep
+  - kokoro
   - linkwarden
   - metube
   - navidrome
