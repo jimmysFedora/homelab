@@ -1,0 +1,11 @@
+[tools]
+kubectl = "latest"
+"aqua:kubevirt/kubevirt/virtctl" = "latest"
+kustomize = "latest"
+stern = "latest"
+kubeseal = "latest"
+"aqua:cloudnative-pg/cloudnative-pg/kubectl-cnpg" = "latest"
+helm = "latest"
+flux2 = "latest"
+cmctl = "latest"
+"github:gimlet-io/capacitor" = { version = "latest", bin = "capacitor" }
