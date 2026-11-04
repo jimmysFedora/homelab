@@ -1,0 +1,13 @@
+# Routes are approved by autoApprovers for tag:k8s in the tailnet ACL.
+apiVersion: tailscale.com/v1alpha1
+kind: Connector
+metadata:
+  name: homelab
+spec:
+  hostname: k8s-subnet-router
+  tags:
+    - "tag:k8s"
+  subnetRouter:
+    advertiseRoutes:
+      - "192.168.1.0/24"
+  exitNode: true
