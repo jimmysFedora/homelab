@@ -1,0 +1,21 @@
+---
+# rpi-printer (Pi Zero 2 W, CUPS + SANE). Grouped as [printserver] in inventory.
+# Values mirror the live host; change them here, not on the Pi.
+printserver_packages:
+  - cups
+  - cups-client
+  - printer-driver-gutenprint
+  - sane-utils
+  - avahi-daemon
+
+# saned.conf allow-list.
+printserver_allow_networks:
+  - 192.168.23.0/24
+
+printserver_admin_users:
+  - pi
+
+# SSH public keys: user -> key. Must match the authorized_keys line exactly
+# (including comment, or lack of one) or the task rewrites it.
+printserver_authorized_keys:
+  pi: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJtURIhzCAEbnuWh9skR30XfaOPL4AnEGLCujwL992Cq"
