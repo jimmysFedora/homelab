@@ -1,35 +1,3 @@
-# tailscale - ubuntu
-resource "proxmox_lxc" "tailscale" {
-  provider     = proxmox.mistyfff
-  target_node  = "mistyfff"
-  hostname     = "tailscale"
-  password     = var.tailscale_lxc_password
-  cores        = 1
-  memory       = 512
-  swap         = 512
-  onboot       = true
-  start        = true
-  protection   = false
-  unprivileged = true
-  startup      = "order=3"
-
-  features {
-    nesting = true
-  }
-
-  rootfs {
-    storage = "local-zfs"
-    size    = "2G"
-  }
-
-  network {
-    name   = "eth0"
-    bridge = "vmbr1"
-    ip     = "192.168.1.146/24"
-    gw     = "192.168.1.1"
-  }
-}
-
 # technitium
 resource "proxmox_lxc" "technitium" {
   provider     = proxmox.mistyfff
