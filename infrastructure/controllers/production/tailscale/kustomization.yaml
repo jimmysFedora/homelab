@@ -2,8 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ../../base/tailscale-operator
-  # TODO: seal the OAuth client (name: operator-oauth, namespace: tailscale, keys: client_id, client_secret)
-  # - operator-oauth-sealed-secret.yaml
+  - operator-oauth-sealed-secret.yaml
 configMapGenerator:
   - name: tailscale-operator-values
     namespace: flux-system

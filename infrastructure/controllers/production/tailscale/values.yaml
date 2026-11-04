@@ -49,14 +49,15 @@ loginServer: ""
 # The volume needs to contain two files named `client_id` and `client_secret`.
 # If unset the volume will reference the Secret named operator-oauth.
 # This block will override the oauth block.
-oauthSecretVolume: {}
-  # csi:
-  #   driver: secrets-store.csi.k8s.io
-  #   readOnly: true
-  #   volumeAttributes:
-  #     secretProviderClass: tailscale-oauth
-  #
-  ## NAME is pre-defined!
+oauthSecretVolume:
+  secret:
+    secretName: operator-oauth-secrets
+    # the operator reads /oauth/client_id and /oauth/client_secret
+    items:
+      - key: clientId
+        path: client_id
+      - key: clientSecret
+        path: client_secret
 
 # installCRDs determines whether tailscale.com CRDs should be installed as part
 # of chart installation. We do not use Helm's CRD installation mechanism as that
