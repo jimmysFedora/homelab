@@ -10,4 +10,3 @@ resources:
   # - democratic-csi
   - sealed-secrets
   - external-secrets
-  - tailscale
