@@ -7,6 +7,11 @@ data:
   HOMEPAGE_ALLOWED_HOSTS: homepage.mistyfumes.dev
   bookmarks.yaml: >
     - Cloud Services:
+        - Bitwarden:
+            - abbr: BW
+              href: https://vault.bitwarden.com/#/login
+              icon: bitwarden
+
         - Claude:
             - href: https://claude.ai/
               icon: si-claude
@@ -53,6 +58,27 @@ data:
             - abbr: YT
               href: https://youtube.com/
               icon: youtube
+
+    - Homelab:
+        - Renovate PRs:
+            - abbr: PR
+              href: https://code.mistyfumes.dev/sly/homelab/pulls
+              icon: renovate
+
+        - Gitea Actions:
+            - abbr: CI
+              href: https://code.mistyfumes.dev/sly/homelab/actions
+              icon: gitea
+
+        - homelab-infra:
+            - abbr: IAC
+              href: https://code.mistyfumes.dev/sly/homelab-infra
+              icon: opentofu
+
+        - GitHub Mirror:
+            - abbr: GH
+              href: https://github.com/jimmysFedora/homelab
+              icon: github-light
   custom.css: ""
   custom.js: ""
   docker.yaml: ""
@@ -60,6 +86,11 @@ data:
   proxmox.yaml: ""
   services.yaml: |
     - Infrastructure:
+        - flux:
+            icon: flux
+            href: https://flux.mistyfumes.dev/
+            siteMonitor: https://flux.mistyfumes.dev/
+
         - prx-nv-1:
             icon: proxmox
             href: https://prx-nv-1.mistyfumes.dev
@@ -117,18 +148,18 @@ data:
             #     url: https://truenas.mistyfumes.dev
             #     key: {{HOMEPAGE_VAR_TRUENAS_API_KEY}}
 
-        # - Grafana:
-        #     icon: grafana
-        #     href: https://grafana.dev.mistyfumes.dev
-        #     description: grafana-dev-1
-        #     siteMonitor: https://grafana.dev.mistyfumes.dev
-        #     widget:
-        #         type: grafana
-        #         version: 2 # optional, default is 1
-        #         alerts: alertmanager # optional, default is grafana
-        #         url: https://grafana.dev.mistyfumes.dev
-        #         username: {{HOMEPAGE_VAR_GRAFANA_USERNAME}}
-        #         password: {{HOMEPAGE_VAR_GRAFANA_PASSWORD}}
+        - Grafana:
+            icon: grafana
+            href: https://grafana.dev.mistyfumes.dev
+            description: grafana-dev-1
+            siteMonitor: https://grafana.dev.mistyfumes.dev
+            # widget:
+            #     type: grafana
+            #     version: 2 # optional, default is 1
+            #     alerts: alertmanager # optional, default is grafana
+            #     url: https://grafana.dev.mistyfumes.dev
+            #     username: {{HOMEPAGE_VAR_GRAFANA_USERNAME}}
+            #     password: {{HOMEPAGE_VAR_GRAFANA_PASSWORD}}
 
         - Gitea:
             icon: gitea
@@ -149,6 +180,11 @@ data:
             #   type: authentik
             #   url: https://authentik.mistyfumes.dev
             #   key: {{HOMEPAGE_VAR_AUTHENTIK_API_KEY}}
+
+        - Bitwarden Secrets Manager:
+            icon: bitwarden
+            href: https://vault.bitwarden.com/#/sm/597896d6-2bee-4b2d-8057-b3ea00fac3b3
+            description: External Secrets backend
 
         - OPNsense:
             icon: opnsense
@@ -386,29 +422,19 @@ data:
             siteMonitor: https://karakeep.mistyfumes.dev
             statusStyle: 'dot'
 
+        - Kokoro:
+            icon: https://github.com/remsky.png
+            href: https://kokoro.mistyfumes.dev
+            description: Text to Speech
+            siteMonitor: https://kokoro.mistyfumes.dev
+            statusStyle: 'dot'
+
         - Linkwarden:
             icon: linkwarden
             href: https://linkwarden.mistyfumes.dev
             description: Bookmark Manager
             siteMonitor: https://linkwarden.mistyfumes.dev
             statusStyle: 'dot'
-
-        # - Lubelogger:
-        #     icon: lubelogger
-        #     href: https://lubelogger.mistyfumes.dev
-        #     description: Vehicle Maintenance Tracker
-        #     siteMonitor: https://lubelogger.mistyfumes.dev
-        #     statusStyle: 'dot'
-
-        # - Minecraft Server:
-        #     icon: minecraft
-        #     href: minecraft.mistyfumes.dev
-        #     description: mc-prod-1
-        #     siteMonitor: udp://minecraft.mistyfumes.dev:25565
-        #     statusStyle: 'dot'
-        #     # widget:
-        #     #   type: minecraft
-        #     #   url: udp://minecraft.mistyfumes.dev:25565
 
         - paperlessNGX:
             icon: paperless
@@ -471,6 +497,12 @@ data:
         iconsOnly: false
         columns: 5
         icon: mdi-auto-fix-#FFFFFF
+
+      Homelab:
+        style: row
+        iconsOnly: false
+        columns: 4
+        icon: mdi-source-branch-#FFFFFF
 
   widgets.yaml: |
     - resources:
