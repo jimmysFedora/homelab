@@ -7,6 +7,5 @@ resources:
   - intel-device-plugins-operator
   - kubevirt
   - cdi
-  # - democratic-csi
   - sealed-secrets
   - external-secrets
