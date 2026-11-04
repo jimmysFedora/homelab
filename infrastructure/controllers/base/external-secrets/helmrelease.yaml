@@ -28,3 +28,16 @@ spec:
       enabled: true
     bitwarden-sdk-server:
       enabled: true
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: bitwarden-sdk-server
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: bitwarden-sdk-server
+                annotations:
+                  secret.reloader.stakater.com/reload: bitwarden-tls-certs
