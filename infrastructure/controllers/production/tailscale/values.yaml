@@ -78,7 +78,7 @@ operatorConfig:
     repository: tailscale/k8s-operator
     # Digest will be prioritized over tag. If neither are set appVersion will be
     # used.
-    tag: "v1.104.2"
+    tag: "v1.104.4"
     digest: ""
     pullPolicy: Always
   logging: "info" # info, debug, dev
