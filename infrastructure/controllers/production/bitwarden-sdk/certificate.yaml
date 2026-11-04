@@ -18,12 +18,7 @@ spec:
     organizations:
       - external-secrets.io
   dnsNames:
-    # --- ADDED FOR THE NEW WORKLOAD LOCATION ---
     - bitwarden-sdk-server.external-secrets.svc.cluster.local
-    - external-secrets-bitwarden-sdk-server.external-secrets.svc.cluster.local
-    # --- KEEPING THE OLD ONES JUST IN CASE ---
-    - external-secrets-bitwarden-sdk-server.default.svc.cluster.local
-    - bitwarden-sdk-server.default.svc.cluster.local
     - localhost
   ipAddresses:
     - 127.0.0.1
@@ -34,6 +29,28 @@ spec:
     size: 2048
   issuerRef:
     name: bitwarden-bootstrap-issuer
+    kind: ClusterIssuer
+    group: cert-manager.io
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: bitwarden-tls-certs
+  namespace: external-secrets
+spec:
+  secretName: bitwarden-tls-certs
+  dnsNames:
+    - bitwarden-sdk-server.external-secrets.svc.cluster.local
+    - localhost
+  ipAddresses:
+    - 127.0.0.1
+    - ::1
+  privateKey:
+    algorithm: RSA
+    encoding: PKCS8
+    size: 2048
+  issuerRef:
+    name: bitwarden-certificate-issuer
     kind: ClusterIssuer
     group: cert-manager.io
 ---
