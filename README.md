@@ -12,11 +12,11 @@ This repository is where I do all my testing, tinkering, and all-in-all a space 
 Proxmox VE is used as a T1 Hypervisor for some of my compute nodes to make better use of resources and provides a testing ground for experimenting with new software/configurations.
 | System                   | Role           | CPU   | RAM   | Graphics | Disk (boot) | Disk (storage) |
 |--------------------------|----------------|-------|-------|----------|-------------|----------------|
-| Lenovo M720Q Tiny | Proxmox VE + OPNsense Firewall | Intel i5-9400T | 16GB DDR4 | Intel HD 630 | - | 256GB NVMe
-| Lenovo M720Q Tiny | Proxmox VE + K3s Worker | Intel i5-8500T | 64GB DDR4 | Intel HD 630 | - | 960GB PM863a SSD
-| Lenovo M720Q Tiny | K3s Control Plane & Worker | Intel i5-8500T | 64GB DDR4 | Intel HD 630 | - | 1TB NVMe
-| Aoostar WTR Pro | TrueNAS | Intel N150 | 32GB DDR4 | Intel Graphics | 1TB SSD | 2x 1TB NVMe & 3x 8TB HDD
-| Custom Server | Proxmox VE + AI Workloads | AMD Ryzen 7 3700X | 64GB DDR4 |  RTX 2060 Super | - |960GB SM863a SSD
+| Lenovo M720Q Tiny | Proxmox VE + OPNsense Firewall | Intel i5-9400T | 16GB DDR4 | Intel UHD 630 | - | 256GB NVMe
+| Lenovo M720Q Tiny | k3s (Debian) | Intel i5-8400T | 64GB DDR4 | Intel UHD 630 | - | 1TB NVMe
+| Lenovo M720Q Tiny | Unused | Intel i5-8500T | 64GB DDR4 | Intel UHD 630 | - | 960GB PM863a SSD
+| Aoostar WTR Pro | TrueNAS | Intel N150 | 32GB DDR4 | Intel Graphics | 1TB SSD | 2x 1TB NVMe (cache) & 3x 8TB HDD (3-way mirror)
+| Custom Server | Proxmox VE (GPU VMs) | AMD Ryzen 7 3700X | 32GB DDR4 |  RTX 3080 | - | 960GB SM863a SSD
 
 ---
 ### Infrastructure & Operations
@@ -25,7 +25,9 @@ Proxmox VE is used as a T1 Hypervisor for some of my compute nodes to make bette
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/flux-cd.png" width="30" alt="FluxCD logo"> | [FluxCD](https://fluxcd.io/) | A GitOps tool for automating Kubernetes deployments from Git repositories. |
 | <img src="https://github.com/controlplaneio-fluxcd.png" width="30" alt="Flux Operator logo"> | [Flux Operator](https://fluxoperator.dev/) | A Kubernetes CRD controller that manages the lifecycle of CNCF Flux. It automates installation, configuration, and upgrades of Flux controllers through a declarative API. |
 | <img src="https://avatars.githubusercontent.com/u/34656521?s=48&v=4" width="30" alt="Sealed Secrets logo"> | [Sealed Secrets](https://github.com/bitnami-labs/sealed-secrets) | A Kubernetes controller and tool for "one-way" encrypted Secrets that can be safely stored in Git. |
-| <img src="https://github.com/external-secrets.png" width="30" alt="External Secrets logo"> | [External Secrets](https://external-secrets.io/) | A Kubernetes operator that syncs secrets from external secret managers into Kubernetes Secrets. |
+| <img src="https://github.com/external-secrets.png" width="30" alt="External Secrets logo"> | [External Secrets](https://external-secrets.io/) | A Kubernetes operator that syncs secrets from external secret managers into Kubernetes Secrets, backed here by Bitwarden Secrets Manager. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/bitwarden.png" width="30" alt="Bitwarden logo"> | [Bitwarden Secrets Manager](https://bitwarden.com/products/secrets-manager/) | A secrets manager for machine credentials, used as the External Secrets backend via the in-cluster Bitwarden SDK server. |
+| <img src="https://github.com/stakater.png" width="30" alt="Reloader logo"> | [Reloader](https://github.com/stakater/Reloader) | A Kubernetes controller that performs rolling restarts when the ConfigMaps or Secrets a workload depends on change. |
 | <img src="https://avatars.githubusercontent.com/u/73407405?s=48&v=4" width="30" alt="democratic-csi logo"> | [democratic-csi](https://github.com/democratic-csi/democratic-csi) | A CSI driver for Kubernetes that provides dynamic provisioning of persistent volumes backed by TrueNAS via iSCSI and NFS. |
 | <img src="https://avatars.githubusercontent.com/u/17888862?s=48&v=4$0" width="30" alt="Intel Device Plugins logo"> | [Intel Device Plug-ins](https://github.com/intel/intel-device-plugins-for-kubernetes) | A framework for enabling Intel hardware resources (like QuickSync GPUs) within Kubernetes clusters for transcoding and AI. |
 | <img src="https://github.com/kubevirt.png" width="30" alt="KubeVirt logo"> | [KubeVirt](https://kubevirt.io/) | A Kubernetes add-on for running virtual machines alongside containers, paired with CDI for importing VM disk images. |
@@ -46,9 +48,9 @@ Proxmox VE is used as a T1 Hypervisor for some of my compute nodes to make bette
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/proxmox.png" width="30" alt="Proxmox Backup Server logo"> | [Proxmox Backup Server](https://www.proxmox.com/en/products/proxmox-backup-server/overview) | An enterprise backup solution for VMs, containers, and hosts, running as a KubeVirt VM in the cluster. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/opnsense.png" width="30" alt="OPNsense logo"> | [OPNsense](https://opnsense.org/) | An open-source, FreeBSD-based firewall and routing platform. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/ansible.png" width="30" alt="Ansible logo"> | [Ansible](https://www.ansible.com/) | An open-source automation tool for configuration management, application deployment, and node provisioning. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/terraform.png" width="30" alt="Terraform logo"> | [Terraform](https://www.terraform.io/) | An infrastructure as code tool that lets you build, change, and version resources safely and efficiently. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/opentofu.png" width="30" alt="OpenTofu logo"> | [OpenTofu](https://opentofu.org/) | An open-source infrastructure as code tool (Terraform fork) managing Proxmox, Cloudflare, Authentik and Technitium, alongside Packer VM templates, in [homelab-infra](https://code.mistyfumes.dev/sly/homelab-infra). |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/tailscale.png" width="30" alt="Tailscale logo"> | [Tailscale](https://tailscale.com/) | A zero-config VPN that creates a secure mesh network (tailnet) between your devices and nodes. |
-| <img src="https://avatars.githubusercontent.com/u/183037913?s=48&v=4" width="30" alt="Pangolin logo"> | [Pangolin](https://github.com/fosrl/pangolin) | An identity-aware reverse proxy and Zero-Trust networking platform built on WireGuard for secure remote access. |
+| <img src="https://avatars.githubusercontent.com/u/183037913?s=48&v=4" width="30" alt="Pangolin logo"> | [Pangolin](https://github.com/fosrl/pangolin) | An identity-aware reverse proxy and Zero-Trust networking platform built on WireGuard for secure remote access, running on an external VPS (see `vps/pangolin`). |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/gitea.png" width="30" alt="Gitea logo"> | [Gitea](https://gitea.io/) | A painless self-hosted Git service that is fast and easy to use, with Gitea Actions runners for CI. |
 
 ### Administration
@@ -70,6 +72,7 @@ Proxmox VE is used as a T1 Hypervisor for some of my compute nodes to make bette
 | <img src="https://avatars.githubusercontent.com/u/192649426?s=48&v=4$0" width="30" alt="Kaneo logo"> | [Kaneo](https://github.com/usekaneo/kaneo) | All you need. Nothing you don't. Open source project management that works for you, not against you. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/linkwarden.png" width="30" alt="Linkwarden logo"> | [Linkwarden](https://linkwarden.app/) | A self-hosted collaborative bookmark manager to collect, organize and preserve webpages. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/paperless-ngx.png" width="30" alt="Paperless-ngx logo"> | [Paperless-ngx](https://docs.paperless-ngx.com/) | A community-supported document management system that transforms your physical documents into a searchable online archive. |
+| <img src="https://github.com/remsky.png" width="30" alt="Kokoro logo"> | [Kokoro TTS](https://github.com/remsky/Kokoro-FastAPI) | A self-hosted text-to-speech API serving the Kokoro model with an OpenAI-compatible endpoint. |
 
 #### Media & Content
 | Icon | Name | Description |
@@ -79,6 +82,12 @@ Proxmox VE is used as a T1 Hypervisor for some of my compute nodes to make bette
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jellyfin.png" width="30" alt="Jellyfin logo"> | [Jellyfin](https://jellyfin.org/) | The Free Software Media System that puts you in control of managing and streaming your media. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/metube.png" width="30" alt="MeTube logo"> | [MeTube](https://github.com/alexta69/metube) | A web UI for yt-dlp to download videos from YouTube and other sites. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/navidrome.png" width="30" alt="Navidrome logo"> | [Navidrome](https://www.navidrome.org/) | A modern self-hosted music server and streamer that gives you freedom to listen to your music collection anywhere. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/sonarr.png" width="30" alt="Sonarr logo"> | [Sonarr](https://sonarr.tv/) | A PVR for TV shows that monitors, grabs and organizes new episodes. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/radarr.png" width="30" alt="Radarr logo"> | [Radarr](https://radarr.video/) | A movie collection manager that monitors, grabs and organizes movies. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/prowlarr.png" width="30" alt="Prowlarr logo"> | [Prowlarr](https://prowlarr.com/) | An indexer manager that syncs indexers to Sonarr and Radarr. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/seerr.png" width="30" alt="Seerr logo"> | [Seerr](https://github.com/seerr-team/seerr) | A media request manager for Jellyfin users. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/wizarr.png" width="30" alt="Wizarr logo"> | [Wizarr](https://github.com/wizarrrr/wizarr) | An invitation and onboarding tool for new Jellyfin users. |
+| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/qbittorrent.png" width="30" alt="qBittorrent logo"> | [qBittorrent](https://www.qbittorrent.org/) | An open-source BitTorrent client, routed through a Gluetun VPN sidecar. |
 
 #### Lifestyle or Personal
 | Icon | Name | Description |
@@ -87,9 +96,3 @@ Proxmox VE is used as a T1 Hypervisor for some of my compute nodes to make bette
 | <img src="https://cdn2.steamgriddb.com/icon/10903e7bf25d8788d2fa8409bc964e18/32/256x256.png" width="30" alt="ATS logo"> | [American Truck Simulator](https://github.com/LsHallo/ets2-dedicated-convoy-server) | A dedicated server for hauling freight across the United States with friends. |
 | <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/discord.png" width="30" alt="Discord logo"> | [Custom Discord Bot](https://github.com/jimmysFedora/random-game-discord-bot) | A bot written in Python for picking a random video game via a simple API request. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/karakeep.png" width="30" alt="Karakeep logo"> | [Karakeep](https://github.com/kara-keep/karakeep) | A lightweight personal bookmarking and link-keeping tool. |
-
-## Next Steps
-
-- [ ] Convert remaining PVs and PVCs to use CSI driver
-- [ ] Transfer remaining Docker services to cluster
-- [ ] Implement monitoring microservices via Node Exporters
