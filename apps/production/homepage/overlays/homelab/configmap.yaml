@@ -7,11 +7,6 @@ data:
   HOMEPAGE_ALLOWED_HOSTS: homepage.mistyfumes.dev
   bookmarks.yaml: >
     - Cloud Services:
-        - Bitwarden:
-            - abbr: BW
-              href: https://vault.bitwarden.com/#/login
-              icon: bitwarden
-
         - Claude:
             - href: https://claude.ai/
               icon: si-claude
@@ -87,7 +82,7 @@ data:
   services.yaml: |
     - Infrastructure:
         - flux:
-            icon: flux
+            icon: flux-cd
             href: https://flux.mistyfumes.dev/
             siteMonitor: https://flux.mistyfumes.dev/
 
