@@ -94,20 +94,5 @@
       "/apps/.+\\.yaml$/",
       "/infrastructure/.+\\.yaml$/"
     ]
-  },
-  "customManagers": [
-    {
-      "customType": "regex",
-      "description": "Flux version in FluxInstance (flux-operator)",
-      "managerFilePatterns": [
-        "/flux-instance\\.yaml$/"
-      ],
-      "matchStrings": [
-        "distribution:\\s*\\n\\s*version:\\s*\"?(?<currentValue>[^\"\\s]+)\"?"
-      ],
-      "depNameTemplate": "fluxcd/flux2",
-      "datasourceTemplate": "github-releases",
-      "extractVersionTemplate": "^v(?<version>.*)$"
-    }
-  ]
+  }
 }
