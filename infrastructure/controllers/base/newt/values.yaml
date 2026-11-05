@@ -1,0 +1,5 @@
+newtInstances:
+  - name: homelab
+    enabled: true
+    auth:
+      existingSecretName: newt-auth-keys
