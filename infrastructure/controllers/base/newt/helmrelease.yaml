@@ -12,7 +12,7 @@ spec:
       version: "1.5.0"
       sourceRef:
         kind: HelmRepository
-        name: pangolin
+        name: fossorial
         namespace: flux-system
   install:
     createNamespace: true
