@@ -6,6 +6,6 @@ stern = "latest"
 kubeseal = "latest"
 "aqua:cloudnative-pg/cloudnative-pg/kubectl-cnpg" = "latest"
 helm = "latest"
-flux2 = "latest"
+flux2 = "2.10.0"
 cmctl = "latest"
 "github:gimlet-io/capacitor" = { version = "latest", bin = "capacitor" }
