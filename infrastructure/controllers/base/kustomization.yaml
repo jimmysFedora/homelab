@@ -8,5 +8,6 @@ resources:
   - intel-device-plugins-gpu
   - intel-device-plugins-operator
   - kubevirt
+  - newt
   - sealed-secrets
   - stakater-reloader
