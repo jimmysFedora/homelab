@@ -4,7 +4,7 @@ kind: Kustomization
 namespace: default
 resources:
   - ../../base/karakeep
-  - karakeep-sealed-secret.yaml
+  - externalsecrets.yaml
 configMapGenerator:
   - name: karakeep-values
     files:
