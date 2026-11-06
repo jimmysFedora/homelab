@@ -21,7 +21,7 @@ controllers:
           ETS_SERVER_SERVICE_NO_COLLISION: "false"
           ETS_SERVER_HIDE_COLLIDING: "false"
           ETS_SERVER_WRITE_CONFIG: "true"
-          ETS_SERVER_MODERATORS: "C7698D69B7C7F1F6BF8C85D88EBC9B5"
+          ETS_SERVER_MODERATORS: "76561198308530432"
         envFrom:
           - secretRef:
               name: ats-server-secret
