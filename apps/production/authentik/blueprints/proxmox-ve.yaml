@@ -1,7 +1,6 @@
 # yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
-# Migrated from homelab-infra terraform/environments/homelab/authentik/authentik-proxmox.tf.
-# client_id/client_secret are not declared, so authentik keeps the existing pair
-# that the Proxmox OpenID realms are configured with.
+# client_id/client_secret come from Bitwarden via ESO (secret authentik-proxmox-auth-key),
+# exposed as worker env vars and read with !Env. They must match the Proxmox OpenID realms.
 version: 1
 metadata:
   name: Homelab - Proxmox VE
@@ -36,6 +35,8 @@ entries:
       grant_types:
         - authorization_code
         - refresh_token
+      client_id: !Env authentik_proxmox_client_id
+      client_secret: !Env authentik_proxmox_client_secret
 
   - model: authentik_core.application
     identifiers:
