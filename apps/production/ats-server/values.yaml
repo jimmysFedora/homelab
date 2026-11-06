@@ -8,7 +8,7 @@ controllers:
           repository: lshallo/ats-convoy-server
           tag: "v0.4.6"
         env:
-          ETS_SERVER_UPDATE_ON_START: "false"
+          ETS_SERVER_UPDATE_ON_START: "true"
           ETS_SERVER_NAME: "sixseventrucking"
           ETS_SERVER_DESCRIPTION: "Powered by K8s"
           ETS_SERVER_WELCOME_MESSAGE: "Welcome to winter hell! Powered by K8s"
