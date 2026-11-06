@@ -12,3 +12,7 @@ spec:
     name: flux-system
   path: ./apps/production
   prune: true
+  dependsOn:
+    - name: infra-configs
+    - name: infra-sources
+    - name: infra-storage
