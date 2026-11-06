@@ -3,7 +3,7 @@ kind: Kustomization
 namespace: default
 resources:
   - ../../base/random-video-game
-  - gamebot-sealed-secret.yaml
+  - externalsecrets.yaml
 configMapGenerator:
   - name: random-video-game-values
     files:
