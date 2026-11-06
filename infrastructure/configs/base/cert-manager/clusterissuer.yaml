@@ -5,13 +5,11 @@ metadata:
 spec:
   acme:
     server: https://acme-v02.api.letsencrypt.org/directory
-    email: stravio123@gmail.com
     privateKeySecretRef:
       name: cloudflare-clusterissuer-account-key
     solvers:
     - dns01:
         cloudflare:
-          email: stravio123@gmail.com
           apiTokenSecretRef:
-            name: cloudflare-api-token-secret
+            name: cloudflare-api-token
             key: api-token
