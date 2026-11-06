@@ -2,7 +2,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: renovate
-  namespace: default
+  namespace: renovate-operator
 spec:
   schedule: "0 3 * * *"
   concurrencyPolicy: Forbid
