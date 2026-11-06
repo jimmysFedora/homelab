@@ -6,7 +6,6 @@ resources:
   - authentik-postgres-deployment.yaml
   - authentik-postgres-pvc.yaml
   - authentik-postgres-svc.yaml
-  - authentik-sealed-secret.yaml
   - externalsecrets.yaml
 configMapGenerator:
   - name: authentik-values
@@ -21,13 +20,6 @@ configMapGenerator:
     options:
       disableNameSuffixHash: true
 patches:
-  - patch: |-
-      - op: replace
-        path: /metadata/name
-        value: authentik-secrets
-    target:
-      kind: SealedSecret
-      name: authentik-secrets
   - patch: |-
       - op: add
         path: /spec/valuesFrom

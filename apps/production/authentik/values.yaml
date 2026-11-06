@@ -9,17 +9,17 @@ global:
     - name: AUTHENTIK_SECRET_KEY
       valueFrom:
         secretKeyRef:
-          name: "authentik-secrets"
+          name: "authentik-proxmox-auth-key"
           key: "secret_key"
     - name: AUTHENTIK_POSTGRESQL__PASSWORD
       valueFrom:
         secretKeyRef:
-          name: "authentik-secrets"
+          name: "authentik-proxmox-auth-key"
           key: "DB_PASS"
 
 authentik:
   existingSecret:
-    secretName: "authentik-secrets"
+    secretName: "authentik-proxmox-auth-key"
 
 # Mounted into the worker at /blueprints/mounted/cm-<name>/ and applied by authentik
 blueprints:
