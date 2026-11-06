@@ -13,6 +13,12 @@ configMapGenerator:
       - values.yaml
     options:
       disableNameSuffixHash: true
+  - name: authentik-blueprints
+    files:
+      - blueprints/homepage.yaml
+      - blueprints/proxmox-ve.yaml
+    options:
+      disableNameSuffixHash: true
 patches:
   - patch: |-
       - op: replace

@@ -21,6 +21,11 @@ authentik:
   existingSecret:
     secretName: "authentik-secrets"
 
+# Mounted into the worker at /blueprints/mounted/cm-<name>/ and applied by authentik
+blueprints:
+  configMaps:
+    - authentik-blueprints
+
 server:
   ingress:
     enabled: true

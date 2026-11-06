@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+# Removes the Homepage forward-auth provider and application that homelab-infra
+# terraform/environments/homelab/authentik/authentik-homepage.tf created. No outpost
+# or Traefik middleware uses them. Once they are gone, absent entries are skipped.
+version: 1
+metadata:
+  name: Homelab - Homepage removal
+  labels:
+    blueprints.goauthentik.io/description: Deletes the unused Homepage proxy provider and application
+entries:
+  - model: authentik_core.application
+    state: absent
+    identifiers:
+      slug: homepage
+
+  - model: authentik_providers_proxy.proxyprovider
+    state: absent
+    identifiers:
+      name: Provider for Homepage

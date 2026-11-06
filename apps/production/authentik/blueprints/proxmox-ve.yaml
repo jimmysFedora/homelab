@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+# Migrated from homelab-infra terraform/environments/homelab/authentik/authentik-proxmox.tf.
+# client_id/client_secret are not declared, so authentik keeps the existing pair
+# that the Proxmox OpenID realms are configured with.
+version: 1
+metadata:
+  name: Homelab - Proxmox VE
+  labels:
+    blueprints.goauthentik.io/description: OIDC provider and application for the Proxmox VE hosts
+entries:
+  - model: authentik_providers_oauth2.oauth2provider
+    id: proxmox-ve-provider
+    identifiers:
+      name: Provider for Proxmox-VE
+    attrs:
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-explicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
+      client_type: confidential
+      sub_mode: user_email
+      # OpenTofu provider default; authentik's own default is shorter
+      access_token_validity: minutes=10
+      redirect_uris:
+        - matching_mode: strict
+          url: https://prx-nv-1.mistyfumes.dev
+        - matching_mode: strict
+          url: https://prx-router-1.mistyfumes.dev
+        - matching_mode: strict
+          url: https://prx-backup-1.mistyfumes.dev
+        - matching_mode: strict
+          url: https://prx-demo-1.mistyfumes.dev
+      property_mappings:
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-profile]]
+
+  - model: authentik_core.application
+    identifiers:
+      slug: proxmox-ve
+    attrs:
+      name: Proxmox-VE
+      provider: !KeyOf proxmox-ve-provider
