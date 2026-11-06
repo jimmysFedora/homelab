@@ -55,6 +55,7 @@ worker:
   envFrom:
     - secretRef:
         name: authentik-proxmox-auth-key
-
+  deploymentAnnotations:
+    secret.reloader.stakater.com/reload: "authentik-proxmox-auth-key"
 postgresql:
   enabled: false
