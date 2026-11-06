@@ -24,7 +24,7 @@ controllers:
           ETS_SERVER_MODERATORS: "C7698D69B7C7F1F6BF8C85D88EBC9B5"
         envFrom:
           - secretRef:
-              name: ats-secrets
+              name: ats-server-secrets
         ports:
           - name: game-udp
             containerPort: 27015
