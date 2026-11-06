@@ -2,5 +2,5 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources: []
-# WIP, not deployed yet; needs the *.dev.mistyfumes.dev cert (dev-mistyfumes-tls) in apps/development first
+# WIP, not deployed yet; uncomment when ready
 #  - kube-prometheus-stack
