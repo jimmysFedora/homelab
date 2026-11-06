@@ -21,6 +21,7 @@ controllers:
       main:
         env:
           DB_HOSTNAME: immich-db
+          DB_DATABASE_NAME: immich
         envFrom:
           - secretRef:
               name: immich-secrets

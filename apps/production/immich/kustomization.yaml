@@ -3,9 +3,11 @@ kind: Kustomization
 namespace: default
 resources:
   - ../../base/immich
-  - immich-sealed-secret.yaml
-  - ./database
-  - ./storage
+  - externalsecrets.yaml
+  - deployment.yaml
+  - pvc.yaml
+  - service.yaml
+  - uploads-pvc.yaml
 configMapGenerator:
   - name: immich-values
     namespace: default
