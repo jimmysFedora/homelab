@@ -4,7 +4,7 @@ kind: Kustomization
 namespace: default
 resources:
   - ../../base/ats-server
-  - ats-sealed-secret.yaml
+  - externalsecrets.yaml
 configMapGenerator:
   - name: ats-server-values
     files:
