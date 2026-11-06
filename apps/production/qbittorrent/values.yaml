@@ -13,6 +13,7 @@ controllers:
         env:
           VPN_SERVICE_PROVIDER: mullvad
           VPN_TYPE: wireguard
+          WIREGUARD_ADDRESSES: 10.73.175.252/32
         envFrom:
           - secretRef:
               name: qbit-secrets
