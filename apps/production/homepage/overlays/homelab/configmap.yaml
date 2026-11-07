@@ -81,10 +81,12 @@ data:
   proxmox.yaml: ""
   services.yaml: |
     - Infrastructure:
-        - flux:
+        - Flux Operator:
             icon: flux-cd
             href: https://flux.mistyfumes.dev/
+            description: GitOps Dashboard
             siteMonitor: https://flux.mistyfumes.dev/
+            statusStyle: 'dot'
 
         - prx-nv-1:
             icon: proxmox
@@ -443,13 +445,6 @@ data:
             href: https://syncthing.mistyfumes.dev
             description: File Syncing
             siteMonitor: https://syncthing.mistyfumes.dev
-            statusStyle: 'dot'
-
-        - Termix:
-            icon: termix
-            href: https://termix.mistyfumes.dev
-            description: Web Terminal
-            siteMonitor: https://termix.mistyfumes.dev
             statusStyle: 'dot'
 
   settings.yaml: |

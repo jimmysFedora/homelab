@@ -9,7 +9,7 @@ Here you will find all the documentation of my homelab.
 This repository is where I do all my testing, tinkering, and all-in-all a space for me to play, and work! It does have a serious note as well, since I will be working with my own personal data and require me to think about the whole process of deployment and maintenance!
 
 ## 🖥️ Hardware
-Proxmox VE is used as a T1 Hypervisor for some of my compute nodes to make better use of resources and provides a testing ground for experimenting with new software/configurations.
+Proxmox VE is used as a Type 1 hypervisor for some of my compute nodes to make better use of resources and provides a testing ground for experimenting with new software/configurations.
 | System                   | Role           | CPU   | RAM   | Graphics | Disk (boot) | Disk (storage) |
 |--------------------------|----------------|-------|-------|----------|-------------|----------------|
 | Lenovo M720Q Tiny | Proxmox VE + OPNsense Firewall | Intel i5-9400T | 16GB DDR4 | Intel UHD 630 | - | 256GB NVMe
@@ -51,6 +51,7 @@ Proxmox VE is used as a T1 Hypervisor for some of my compute nodes to make bette
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/opentofu.png" width="30" alt="OpenTofu logo"> | [OpenTofu](https://opentofu.org/) | An open-source infrastructure as code tool (Terraform fork) managing Proxmox, Cloudflare and Technitium, alongside Packer VM templates, in [homelab-infra](https://code.mistyfumes.dev/sly/homelab-infra). |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/tailscale.png" width="30" alt="Tailscale logo"> | [Tailscale](https://tailscale.com/) | A zero-config VPN that creates a secure mesh network (tailnet) between your devices and nodes. |
 | <img src="https://avatars.githubusercontent.com/u/183037913?s=48&v=4" width="30" alt="Pangolin logo"> | [Pangolin](https://github.com/fosrl/pangolin) | An identity-aware reverse proxy and Zero-Trust networking platform built on WireGuard for secure remote access, running on an external VPS (see `vps/pangolin`). |
+| <img src="https://avatars.githubusercontent.com/u/183037913?s=48&v=4" width="30" alt="Newt logo"> | [Newt](https://github.com/fosrl/newt) | Pangolin's tunnel client, running in the cluster as the `homelab-k3s` site so services are reachable through the VPS over WireGuard without opening any ports. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/gitea.png" width="30" alt="Gitea logo"> | [Gitea](https://gitea.io/) | A painless self-hosted Git service that is fast and easy to use, with Gitea Actions runners for CI. |
 
 ### Administration
@@ -58,7 +59,6 @@ Proxmox VE is used as a T1 Hypervisor for some of my compute nodes to make bette
 |------|------|-------------|
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/syncthing-dark.png" width="30" alt="Syncthing logo"> | [Syncthing](https://syncthing.net/) | A continuous file synchronization program that synchronizes files between two or more computers. |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/technitium.png" width="30" alt="Technitium logo"> | [Technitium](https://technitium.com/dns/) | An open source authoritative as well as recursive DNS server that can be used for self hosting a DNS server for privacy & security. |
-| <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/termix.png" width="30" alt="Termix logo"> | [Termix](https://github.com/Termix-SSH/Termix) | A web-based server management platform with SSH terminal, tunneling, and file editing capabilities. |
 
 ### End User Applications
 
