@@ -51,7 +51,7 @@ loginServer: ""
 # This block will override the oauth block.
 oauthSecretVolume:
   secret:
-    secretName: operator-oauth-secrets
+    secretName: tailscale-secrets
     # the operator reads /oauth/client_id and /oauth/client_secret
     items:
       - key: clientId
