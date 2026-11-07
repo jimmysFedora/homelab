@@ -71,7 +71,7 @@ persistence:
   size: 20Gi                    # before cutover: du -sh /mnt/docker-nfs/volumes/gitea-data/data
   accessModes:
     - ReadWriteOnce
-  # chart already sets helm.sh/resource-policy: keep on this PVC
+  helm.sh/resource-policy: keep  # chart already sets on this PVC
 
 # --- Bundled deps OFF: Postgres lives in CNPG (see cluster.yaml), no Valkey needed for 1 replica
 postgresql-ha:

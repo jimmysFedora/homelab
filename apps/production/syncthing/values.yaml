@@ -31,28 +31,28 @@ controllers:
             protocol: UDP
 
 service:
-    main:
-      controller: main
-      ports:
-        http:
-          port: 8384
-          targetPort: http
+  main:
+    controller: main
+    ports:
+      http:
+        port: 8384
+        targetPort: http
 
 ingress:
   main:
     className: traefik
     hosts:
-    - host: syncthing.mistyfumes.dev
-      paths:
-      - path: /
-        pathType: Prefix
-        service:
-          identifier: main
-          port: http
+      - host: syncthing.mistyfumes.dev
+        paths:
+          - path: /
+            pathType: Prefix
+            service:
+              identifier: main
+              port: http
     tls:
-    - hosts:
-      - syncthing.mistyfumes.dev
-      secretName: prod-mistyfumes-tls
+      - hosts:
+          - syncthing.mistyfumes.dev
+        secretName: prod-mistyfumes-tls
 
 persistence:
   config:

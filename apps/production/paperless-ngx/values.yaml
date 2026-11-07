@@ -57,17 +57,17 @@ ingress:
   main:
     className: traefik
     hosts:
-    - host: paperless.mistyfumes.dev
-      paths:
-      - path: /
-        pathType: Prefix
-        service:
-          identifier: main
-          port: http
+      - host: paperless.mistyfumes.dev
+        paths:
+          - path: /
+            pathType: Prefix
+            service:
+              identifier: main
+              port: http
     tls:
-    - hosts:
-      - paperless.mistyfumes.dev
-      secretName: prod-mistyfumes-tls
+      - hosts:
+          - paperless.mistyfumes.dev
+        secretName: prod-mistyfumes-tls
 
 persistence:
   # Separated via advancedMounts so they don't step on each other's toes

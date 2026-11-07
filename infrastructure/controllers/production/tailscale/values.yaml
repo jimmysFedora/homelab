@@ -81,7 +81,7 @@ operatorConfig:
     tag: "v1.104.4"
     digest: ""
     pullPolicy: Always
-  logging: "info" # info, debug, dev
+  logging: "info"  # info, debug, dev
   hostname: "tailscale-operator"
   nodeSelector:
     kubernetes.io/os: linux
@@ -171,12 +171,12 @@ apiServerProxyConfig:
   # server proxy's auth mode. In auth mode, the API server proxy impersonates
   # groups and users based on tailnet ACL grants. Required for ProxyGroups of
   # type "kube-apiserver" running in auth mode.
-  allowImpersonation: "false" # "true", "false"
+  allowImpersonation: "false"  # "true", "false"
 
   # If true or noauth, the operator will run an in-process API server proxy.
   # You can deploy a ProxyGroup of type "kube-apiserver" to run a high
   # availability set of API server proxies instead.
-  mode: "false" # "true", "false", "noauth"
+  mode: "false"  # "true", "false", "noauth"
 
 # imagePullSecrets is a list of references to Secrets used to pull images.
 # These are applied to the operator, the proxies, and the API server auth proxy
