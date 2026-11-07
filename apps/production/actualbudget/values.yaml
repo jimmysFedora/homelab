@@ -1,6 +1,6 @@
 image:
   repository: actualbudget/actual-server
-  tag: "26.2.0@sha256:c34346f87725b9cce5dca5af1a2a9b989127d592cc4c6af5cf4652d4a86def90"
+  tag: "26.11.0@sha256:06cf186569cf58d93e12659ff1a517b65b5b0ebee7050a3991d4bd8a1d398da6"
   pullPolicy: IfNotPresent
 
 strategy:
