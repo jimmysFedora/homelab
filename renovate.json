@@ -76,14 +76,17 @@
       "enabled": false
     }
   ],
-  "docker-compose": {
-    "hostRules": [
-      {
-        "matchHost": "docker.io",
-        "concurrentRequestLimit": 2
-      }
-    ]
-  },
+  "hostRules": [
+    {
+      "matchHost": "ghcr.io",
+      "concurrentRequestLimit": 2,
+      "maxRequestsPerSecond": 2
+    },
+    {
+      "matchHost": "docker.io",
+      "concurrentRequestLimit": 2
+    }
+  ],
   "flux": {
     "managerFilePatterns": [
       "/\\.yaml$/"
