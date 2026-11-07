@@ -5,7 +5,6 @@ resources:
   - ../../base
   - ingress.yaml
   - configmap.yaml
-  - secrets.yaml
 
 nameSuffix: -homelab
 
@@ -13,14 +12,3 @@ labels:
   - pairs:
       variant: homelab
     includeSelectors: true
-
-patches:
-  - target:
-      kind: Deployment
-      name: homepage
-    patch: |-
-      - op: add
-        path: /spec/template/spec/containers/0/envFrom/-
-        value:
-          secretRef:
-            name: homelab-homepage-secrets
