@@ -8,6 +8,7 @@ controllers:
           repository: sstefanov/actual-mcp
           tag: "v1.15.1@sha256:9d6b216146fcd5f59303945d4f47ee6cbfbdc12a4f6a66f52029507e4ad0cb93"
           pullPolicy: IfNotPresent
+        args: ["--sse", "--enable-write", "--enable-bearer"]
         env:
           ACTUAL_SERVER_URL: http://actual-budget-actualbudget.default.svc.cluster.local:5006
         envFrom:
