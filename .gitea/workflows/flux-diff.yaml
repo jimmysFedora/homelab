@@ -1,0 +1,23 @@
+---
+name: flux-diff
+
+on:
+  pull_request:
+
+jobs:
+  flux-diff:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Install flate
+        uses: home-operations/flate/action@v0.6.5
+
+      - name: Test manifests
+        run: flate test all --path ./clusters/production
+
+      - name: Diff manifests
+        run: flate diff all --path ./clusters/production

@@ -11,3 +11,4 @@ cmctl = "2.6.2"
 "github:gimlet-io/capacitor" = { version = "latest", bin = "capacitor" }
 # Gitea CLI (gt), hosted on gitea.com, so it uses the Gitea-compatible forgejo backend
 "forgejo:gitea/cli" = { version = "1.1.0", api_url = "https://gitea.com/api/v1", bin = "gt" }
+"github:home-operations/flate" = { version = "0.6.5", bin = "flate" }
