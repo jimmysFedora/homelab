@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+# client_id/client_secret come from Bitwarden via ESO (secret authentik-proxmox-auth-key),
+# exposed as worker env vars and read with !Env. They must match the Actual Budget OpenID realms.
+version: 1
+metadata:
+  name: Actual Budget
+  labels:
+    blueprints.goauthentik.io/description: OIDC provider and application for the Actual Budget
+entries:
+  - model: authentik_providers_oauth2.oauth2provider
+    id: actualbudget-provider
+    identifiers:
+      name: Provider for Actual Budget
+    attrs:
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-explicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
+      client_type: confidential
+      sub_mode: user_email
+      access_token_validity: minutes=10
+      redirect_uris:
+        - matching_mode: strict
+          url: https://actualbudget.mistyfumes.dev/openid/callback
+      property_mappings:
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-profile]]
+      grant_types:
+        - authorization_code
+        - refresh_token
+      client_id: actualbudget-odic
+      client_secret: !Env authentik_actualbudget_client_secret
+
+  - model: authentik_core.application
+    identifiers:
+      slug: actualbudget
+    attrs:
+      name: Actual Budget
+      provider: !KeyOf actualbudget-provider

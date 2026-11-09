@@ -17,6 +17,7 @@ configMapGenerator:
     files:
       - blueprints/homepage.yaml
       - blueprints/proxmox-ve.yaml
+      - blueprints/actualbudget.yaml
     options:
       disableNameSuffixHash: true
 patches:

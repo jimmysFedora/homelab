@@ -10,6 +10,20 @@ files:
   server: /data/server-files
   user: /data/user-files
 
+login:
+  method: openid
+  openid:
+    enforce: false
+    providerName: authentik
+    discoveryUrl: https://authentik.mistyfumes.dev/application/o/actualbudget/
+    existingSecret:
+      name: actualbudget-odic-secret
+      clientSecretKey: actual-budget-odic-client-secret
+
+extraEnvVars:
+  ACTUAL_OPENID_SERVER_HOSTNAME: https://actualbudget.mistyfumes.dev
+  ACTUAL_OPENID_CLIENT_ID: actualbudget-odic
+
 ingress:
   enabled: true
   className: traefik
