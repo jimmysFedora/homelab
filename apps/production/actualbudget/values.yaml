@@ -1,6 +1,7 @@
 image:
   repository: actualbudget/actual-server
-  tag: "26.11.0@sha256:06cf186569cf58d93e12659ff1a517b65b5b0ebee7050a3991d4bd8a1d398da6"
+  tag: "26.11.0"
+  digest: sha256:06cf186569cf58d93e12659ff1a517b65b5b0ebee7050a3991d4bd8a1d398da6
   pullPolicy: IfNotPresent
 
 strategy:
@@ -9,6 +10,20 @@ strategy:
 files:
   server: /data/server-files
   user: /data/user-files
+
+login:
+  method: openid
+  openid:
+    enforce: false
+    providerName: authentik
+    discoveryUrl: https://authentik.mistyfumes.dev/application/o/actualbudget/
+    existingSecret:
+      name: actualbudget-odic-secret
+      clientSecretKey: actual-budget-odic-client-secret
+
+extraEnvVars:
+  ACTUAL_OPENID_SERVER_HOSTNAME: https://actualbudget.mistyfumes.dev
+  ACTUAL_OPENID_CLIENT_ID: actualbudget-odic
 
 ingress:
   enabled: true

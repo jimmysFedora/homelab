@@ -4,6 +4,7 @@ namespace: default
 resources:
   - ../../base/actualbudget
   - pvc.yaml
+  - externalsecrets.yaml
 configMapGenerator:
   - name: actual-budget-values
     files:
