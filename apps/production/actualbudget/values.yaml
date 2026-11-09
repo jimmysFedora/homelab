@@ -19,7 +19,7 @@ login:
     discoveryUrl: https://authentik.mistyfumes.dev/application/o/actualbudget/
     existingSecret:
       name: actualbudget-odic-secret
-      clientSecretKey: actual-budget-odic-client-secret
+      clientSecretKey: authentik_actualbudget_client_secret
 
 extraEnvVars:
   ACTUAL_OPENID_SERVER_HOSTNAME: https://actualbudget.mistyfumes.dev
