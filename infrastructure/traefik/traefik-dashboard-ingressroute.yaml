@@ -7,8 +7,12 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`traefik.mistyfumes.dev`) && (PathPrefix(`/dashboard`) || PathPrefix(`/api`))
-      kind: Rule
+    - kind: Rule
+      match: Host(`traefik.mistyfumes.dev`) && (PathPrefix(`/dashboard`) || PathPrefix(`/api`))
+      middlewares:
+        - name: authentik
+          namespace: kube-system
+      priority: 10
       services:
         - name: api@internal
           kind: TraefikService
