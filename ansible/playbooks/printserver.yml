@@ -1,0 +1,6 @@
+---
+- name: Configure print/scan server
+  hosts: printserver
+  become: true
+  roles:
+    - ../roles/printserver

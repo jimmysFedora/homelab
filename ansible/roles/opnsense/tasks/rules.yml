@@ -1,0 +1,24 @@
+---
+- name: Configure OPNsense firewall rules
+  oxlorg.opnsense.rule:
+    match_fields:
+      - interface
+      - sequence
+      - description
+    sequence: "{{ item.sequence | default('omit') }}"
+    enabled: "{{ item.enabled | default(true) }}"
+    action: "{{ item.action | default('pass') }}"
+    interface: "{{ item.interface }}"
+    direction: "{{ item.direction | default('in') }}"
+    ip_protocol: "{{ item.ip_protocol | default('inet') }}"
+    protocol: "{{ item.protocol | default('any') }}"
+    source_net: "{{ item.source_net | default('any') }}"
+    source_port: "{{ item.source_port | default('') }}"
+    destination_net: "{{ item.destination_net | default('any') }}"
+    destination_port: "{{ item.destination_port | default('') }}"
+    description: "{{ item.description }}"
+    log: "{{ item.log | default(false) }}"
+    state: present
+  loop: "{{ opnsense_rules }}"
+  loop_control:
+    label: "{{ item.name | default(item.description) }}"

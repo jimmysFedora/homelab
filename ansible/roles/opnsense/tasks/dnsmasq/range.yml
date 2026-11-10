@@ -1,0 +1,12 @@
+---
+- name: Configure DNSmasq DHCP ranges
+  oxlorg.opnsense.dnsmasq_range:
+    description: "{{ item.description | default('') }}"
+    interface: "{{ item.interface }}"
+    start_addr: "{{ item.start_addr }}"
+    end_addr: "{{ item.end_addr }}"
+    state: present
+  loop: "{{ opnsense_dnsmasq_ranges }}"
+  loop_control:
+    label: "{{ item.interface }}: {{ item.start_addr }}-{{ item.end_addr }}"
+  diff: true

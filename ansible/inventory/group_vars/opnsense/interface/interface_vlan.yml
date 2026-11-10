@@ -1,0 +1,20 @@
+vlan_interfaces:
+  - description: Work
+    vlan: 8
+    interface: vtnet1
+    device: vlan03
+
+  - description: inverted2G and 5G
+    vlan: 23
+    interface: vtnet1
+    device: vlan01
+
+  - description: Guest
+    vlan: 45
+    interface: vtnet1
+    device: vlan05
+
+  - description: IoT
+    vlan: 61
+    interface: vtnet1
+    device: vlan02

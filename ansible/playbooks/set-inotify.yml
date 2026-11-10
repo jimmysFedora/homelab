@@ -1,0 +1,20 @@
+---
+- name: Configure kernel parameters for Jellyfin inotify limits
+  hosts: k3s
+  become: true
+  tasks:
+    - name: Set max_user_instances permanently
+      ansible.posix.sysctl:
+        name: fs.inotify.max_user_instances
+        value: '524288'
+        state: present
+        reload: true
+        sysctl_file: /etc/sysctl.d/99-jellyfin-inotify.conf
+
+    - name: Set max_user_watches permanently
+      ansible.posix.sysctl:
+        name: fs.inotify.max_user_watches
+        value: '524288'
+        state: present
+        reload: true
+        sysctl_file: /etc/sysctl.d/99-jellyfin-inotify.conf

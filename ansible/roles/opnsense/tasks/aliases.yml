@@ -1,0 +1,13 @@
+---
+- name: Configure OPNsense firewall aliases
+  oxlorg.opnsense.alias:
+    name: "{{ item.name }}"
+    type: "{{ item.type }}"
+    content: "{{ item.content }}"
+    description: "{{ item.description | default('') }}"
+    enabled: "{{ item.enabled | default(true) }}"
+    state: "{{ item.state | default('present') }}"
+  loop: "{{ opnsense_aliases | default([]) }}"
+  loop_control:
+    label: "{{ item.name }}"
+  diff: true
