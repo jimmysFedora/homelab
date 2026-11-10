@@ -9,3 +9,4 @@ resources:
   - prx-router-1-ingressroute.yaml
   - traefik-dashboard-ingressroute.yaml
   - truenas-ingressroute.yaml
+  - forward-auth.yaml
