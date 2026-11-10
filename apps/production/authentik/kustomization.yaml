@@ -15,6 +15,8 @@ configMapGenerator:
       disableNameSuffixHash: true
   - name: authentik-blueprints
     files:
+      - blueprints/forward-auth.yaml
+      - blueprints/outpost-embedded.yaml
       - blueprints/homepage.yaml
       - blueprints/proxmox-ve.yaml
       - blueprints/actualbudget.yaml

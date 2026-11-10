@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+version: 1
+metadata:
+  name: Authentik Forward Auth
+  labels:
+    blueprints.goauthentik.io/description: Provider and application for the forward auth
+entries:
+  - model: authentik_providers_proxy.proxyprovider
+    id: authentik-forward-auth
+    identifiers:
+      name: Provider for Authentik Forward Auth
+    attrs:
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-explicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      mode: forward_domain
+      external_host: https://authentik.mistyfumes.dev
+      cookie_domain: mistyfumes.dev
+  - model: authentik_core.application
+    identifiers:
+      slug: forward-auth
+    attrs:
+      name: Authentik Forward Auth
+      provider: !KeyOf authentik-forward-auth
