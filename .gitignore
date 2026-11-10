@@ -62,3 +62,10 @@ tmp/
 .DS_Store
 .vscode/
 .idea/
+
+# Ansible
+*.retry
+
+# Packer secrets
+**/*.pkrvars.hcl
+!**/*.example.pkrvars.hcl

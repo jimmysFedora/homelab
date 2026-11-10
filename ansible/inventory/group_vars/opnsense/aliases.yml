@@ -1,0 +1,37 @@
+opnsense_aliases:
+  - name: "WebServers"
+    type: "host"
+    content:
+      - "192.168.1.133"
+      - "192.168.1.213"
+    description: "Web server hosts"
+
+  - name: "VirtualDesktopPorts"
+    type: "port"
+    content:
+      - 38810
+      - 38820
+      - 38830
+      - 38840
+    description: "VD ports needed to enable discovery across VLANs"
+
+  - name: "DNS"
+    type: "port"
+    content:
+      - 53
+    description: "DNS service port"
+
+  - name: "PrivateNetworks"
+    type: "network"
+    content:
+      - "172.16.0.0/12"
+      - "192.168.0.0/16"
+      - "10.0.0.0/8"
+    description: "All local networks"
+
+  - name: "DnsServers"
+    type: "host"
+    content:
+      - "192.168.1.133"
+      - "192.168.1.199"
+    description: "IP addresses of DNS servers"

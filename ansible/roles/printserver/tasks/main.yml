@@ -1,0 +1,72 @@
+---
+# Print/scane server for rpi-printer (Pi Zero 2 W + CUPS + SANE).
+# Codifies what was originally built by hand (see role README for the
+# original shell history); safe to run against the live host.
+
+- name: Install printer and scanner packages
+  ansible.builtin.apt:
+    name: "{{ printserver_packages }}"
+    state: present
+
+- name: Configure CUPS daemon
+  ansible.builtin.copy:
+    src: cupsd.conf
+    dest: /etc/cups/cupsd.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: /usr/sbin/cupsd -t -c %s
+    backup: true
+  notify: Restart cups
+
+- name: Configure SANE network allow-list
+  ansible.builtin.template:
+    src: saned.conf.j2
+    dest: /etc/sane.d/saned.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart saned
+
+- name: Configure saned daemon defaults
+  ansible.builtin.copy:
+    src: default-saned
+    dest: /etc/default/saned
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Ensure saned user exists and can reach the USB scanner
+  ansible.builtin.user:
+    name: saned
+    groups:
+      - scanner
+    append: true
+  notify: Restart saned
+
+- name: Ensure login users are in CUPS and scanner groups
+  ansible.builtin.user:
+    name: "{{ item }}"
+    groups:
+      - lpadmin
+      - scanner
+    append: true
+  loop: "{{ printserver_admin_users }}"
+
+- name: Install authorized SSH keys
+  ansible.posix.authorized_key:
+    user: "{{ item.key }}"
+    key: "{{ item.value }}"
+    state: present
+    manage_dir: true
+  loop: "{{ printserver_authorized_keys | dict2items }}"
+
+- name: Enable CUPS, SANE socket, and mDNS discovery
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+  loop:
+    - cups
+    - saned.socket
+    - avahi-daemon

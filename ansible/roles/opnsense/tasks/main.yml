@@ -1,0 +1,47 @@
+---
+- name: Configure VLAN interfaces
+  ansible.builtin.import_tasks: interface/interface_vlan.yml
+
+- name: Pause for manual interface assignment
+  ansible.builtin.pause:
+    prompt: |
+
+      ACTION REQUIRED — new VLAN device(s) created, not yet usable.
+
+      For each new VLAN device (check Interfaces > Devices > VLAN for the vlanXX name):
+
+      1. Interfaces > Assignments
+         - Click [+] top-right of the table
+         - Select the new VLAN device from the dropdown
+         - Save
+
+      2. Interfaces > [new optN identifier]
+         - Check "Enable Interface"
+         - Description: match the VLAN's description (e.g. "Guest", "Work")
+         - IPv4 Configuration Type: Static IPv4
+         - IPv4 address: <network>.1  (e.g. 192.168.99.1)
+         - Subnet: /24
+         - Leave IPv4 gateway rules: Disabled (this is an internal segment, not WAN)
+         - Save, then Apply
+
+      3. Confirm in Interfaces > Assignments that the new optN shows:
+         - Status: green (up)
+         - Device: matches the vlanXX you created
+
+      Only press Enter once ALL of the above is done for every new VLAN.
+      Ctrl+C then A to abort if you need to stop and check something.
+
+- name: Configure firewall aliases
+  ansible.builtin.import_tasks: aliases.yml
+
+- name: Configure Dnsmasq general settings
+  ansible.builtin.import_tasks: dnsmasq/general.yml
+
+- name: Configure Dnsmasq range settings
+  ansible.builtin.import_tasks: dnsmasq/range.yml
+
+- name: Configure Dnsmasq option settings
+  ansible.builtin.import_tasks: dnsmasq/option.yml
+
+- name: Configure firewall opnsense_rules
+  ansible.builtin.import_tasks: rules.yml

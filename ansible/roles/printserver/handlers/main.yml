@@ -1,0 +1,12 @@
+---
+- name: Restart cups
+  ansible.builtin.systemd_service:
+    name: cups
+    state: restarted
+
+- name: Restart saned
+  # saned is socket-activated; restarting the socket is enough for the
+  # allow-list to take effect on the next connection.
+  ansible.builtin.systemd_service:
+    name: saned.socket
+    state: restarted
