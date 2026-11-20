@@ -41,3 +41,5 @@ entries:
       type: ldap
       providers:
         - !KeyOf ldap-provider
+      config:
+        authentik_host: https://authentik.mistyfumes.dev
