@@ -3,7 +3,7 @@ version: 1
 metadata:
   name: LDAP
   labels:
-    blueprints.goauthentik.io/description: LDAP provider and application
+    blueprints.goauthentik.io/description: LDAP bind user, provider, application and outpost
 entries:
   - model: authentik_core.user
     id: ldapservice
