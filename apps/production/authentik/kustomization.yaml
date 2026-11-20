@@ -17,6 +17,7 @@ configMapGenerator:
     files:
       - blueprints/forward-auth.yaml
       - blueprints/outpost-embedded.yaml
+      - blueprints/ldap.yaml
       - blueprints/homepage.yaml
       - blueprints/proxmox-ve.yaml
       - blueprints/actualbudget.yaml
