@@ -24,7 +24,7 @@ entries:
       bind_mode: cached
       search_mode: cached
     permissions:
-      - permission: search_full_directory
+      - permission: authentik_providers_ldap.search_full_directory
         user: !KeyOf ldapservice
 
   - model: authentik_core.application
