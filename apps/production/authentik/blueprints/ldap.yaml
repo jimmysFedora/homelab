@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+version: 1
+metadata:
+  name: LDAP
+  labels:
+    blueprints.goauthentik.io/description: LDAP provider and application
+entries:
+  - model: authentik_core.user
+    id: ldapservice
+    identifiers:
+      username: ldapservice
+    attrs:
+      name: LDAP bind account
+      password: !Env authentik_ldap_password
+
+  - model: authentik_providers_ldap.ldapprovider
+    id: ldap-provider
+    identifiers:
+      name: Provider for LDAP
+    attrs:
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-authentication-flow]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
+      base_dn: dc=ldap,dc=goauthentik,dc=io
+      bind_mode: cached
+      search_mode: cached
+    permissions:
+      - permission: search_full_directory
+        user: !KeyOf ldapservice
+
+  - model: authentik_core.application
+    identifiers:
+      slug: ldap
+    attrs:
+      name: Authentik LDAP
+      provider: !KeyOf ldap-provider
+
+  - model: authentik_outposts.outpost
+    identifiers:
+      name: LDAP Outpost
+    attrs:
+      type: ldap
+      providers:
+        - !KeyOf ldap-provider
