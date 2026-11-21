@@ -124,6 +124,8 @@ entries:
       name: google-invite-write
     attrs:
       user_creation_mode: always_create
+      # Default is external, which can't open the user portal (app launcher, password change)
+      user_type: internal
       create_users_group: !Find [authentik_core.group, [name, jellyfin_users]]
 
   - model: authentik_stages_user_login.userloginstage
