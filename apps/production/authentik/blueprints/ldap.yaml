@@ -21,7 +21,7 @@ entries:
       authorization_flow: !Find [authentik_flows.flow, [slug, default-authentication-flow]]
       invalidation_flow: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
       base_dn: dc=ldap,dc=goauthentik,dc=io
-      bind_mode: cached
+      bind_mode: direct
       search_mode: cached
     permissions:
       - permission: authentik_providers_ldap.search_full_directory
