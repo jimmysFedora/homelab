@@ -152,10 +152,33 @@ entries:
       order: 30
 
   - model: authentik_flows.flowstagebinding
+    id: invite-login-binding
     identifiers:
       target: !KeyOf invite-flow
       stage: !KeyOf invite-login
       order: 40
+    attrs:
+      # Run the redirect policy when this stage is reached, not when the flow is planned
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  # Land new users on homepage-family once the flow (and authentik's appended
+  # PostSourceStage, which links the Google account) has finished. A redirect stage
+  # would leave the flow early and skip that link.
+  - model: authentik_policies_expression.expressionpolicy
+    id: invite-redirect-home
+    identifiers:
+      name: google-invite-redirect-home
+    attrs:
+      expression: |
+        context["flow_plan"].context["redirect"] = "https://home.mistyfumes.dev"
+        return True
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf invite-login-binding
+      policy: !KeyOf invite-redirect-home
+      order: 0
 
   # Only reachable from a source login (Google), never by opening the flow URL directly
   - model: authentik_policies.policybinding
