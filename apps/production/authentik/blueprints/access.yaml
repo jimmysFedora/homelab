@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+version: 1
+metadata:
+  name: Access
+  labels:
+    blueprints.goauthentik.io/description: Admin-only application bindings
+entries:
+  - model: authentik_core.group
+    id: authentik-admins
+    identifiers:
+      name: authentik Admins
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !Find [authentik_core.application, [slug, actualbudget]]
+      group: !KeyOf authentik-admins
+      order: 0
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !Find [authentik_core.application, [slug, proxmox-ve]]
+      group: !KeyOf authentik-admins
+      order: 0
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !Find [authentik_core.application, [slug, forward-auth]]
+      group: !KeyOf authentik-admins
+      order: 0
