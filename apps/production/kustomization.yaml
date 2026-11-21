@@ -7,6 +7,7 @@ resources:
   - arr-stack
   - ats-server
   - authentik
+  - authentik-ldap
   - bytestash
   - drawio
   - foldergram

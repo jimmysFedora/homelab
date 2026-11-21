@@ -1,0 +1,22 @@
+controllers:
+  authentik-ldap:
+    containers:
+      app:
+        image:
+          repository: ghcr.io/goauthentik/ldap
+          tag: 2026.8.4@sha256:22a310988276cb9cf1e683bfde232c203b34126ded7c02121b349969d644f440
+        envFrom:
+          - secretRef:
+              name: authentik-outpost-token
+        env:
+          AUTHENTIK_HOST: http://authentik-server.default.svc.cluster.local
+service:
+  app:
+    controller: authentik-ldap
+    ports:
+      ldap:
+        port: 389
+        targetPort: 3389
+      ldaps:
+        port: 636
+        targetPort: 6636

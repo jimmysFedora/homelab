@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: default
+resources:
+  - ../../base/authentik-ldap
+  - externalsecrets.yaml
+configMapGenerator:
+  - name: authentik-ldap-values
+    files:
+      - values.yaml
+    options:
+      disableNameSuffixHash: true
+patches:
+  - patch: |-
+      - op: add
+        path: /spec/valuesFrom
+        value:
+          - kind: ConfigMap
+            name: authentik-ldap-values
+            valuesKey: values.yaml
+    target:
+      kind: HelmRelease
+      name: authentik-ldap
