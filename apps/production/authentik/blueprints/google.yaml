@@ -3,12 +3,165 @@
 # (project homelab-authentik --> Google Auth Platform → Clients --> "authentik").
 # Redirect URI: https://authentik.mistyfumes.dev/source/oauth/callback/google/
 # Client ID/secret: Bitwarden --> ESO (authentik-proxmox-auth-key) --> worker env --> !Env.
+#
+# New Google users enroll through google-invite-enrollment: invite code -> username +
+# password -> account in jellyfin_users. The invite code is the *name* of an Invitation
+# created in the UI for this flow (Directory > Invitations), with an expiry date.
+# The password is what users type into Jellyfin (LDAP) and Seerr.
 version: 1
 metadata:
   name: Google
   labels:
-    blueprints.goauthentik.io/description: Sign in with Google source and login page button.
+    blueprints.goauthentik.io/description: Sign in with Google, invite-code enrollment and login page button.
 entries:
+  - model: authentik_flows.flow
+    id: invite-flow
+    identifiers:
+      slug: google-invite-enrollment
+    attrs:
+      name: Join Home-Ops
+      title: Join Home-Ops
+      designation: enrollment
+      authentication: none
+
+  # Invite code: valid if an unexpired Invitation for this flow has that name
+  - model: authentik_policies_expression.expressionpolicy
+    id: invite-code-check
+    identifiers:
+      name: google-invite-code-check
+    attrs:
+      expression: |
+        from django.db.models import Q
+        from django.utils.timezone import now
+        from authentik.stages.invitation.models import Invitation
+
+        code = request.context.get("prompt_data", {}).get("invite_code", "").strip().lower()
+        valid = (
+            Invitation.objects.filter(name=code, flow__slug="google-invite-enrollment")
+            .filter(Q(expiring=False) | Q(expires__gt=now()))
+            .exists()
+        )
+        if not valid:
+            ak_message("Invalid or expired invite code.")
+        return valid
+
+  - model: authentik_stages_prompt.prompt
+    id: invite-field-code
+    identifiers:
+      name: google-invite-field-code
+    attrs:
+      field_key: invite_code
+      label: Invite code
+      type: text
+      required: true
+      placeholder: e.g. movie-night
+      order: 0
+
+  - model: authentik_stages_prompt.promptstage
+    id: invite-prompt-code
+    identifiers:
+      name: google-invite-prompt-code
+    attrs:
+      fields:
+        - !KeyOf invite-field-code
+      validation_policies:
+        - !KeyOf invite-code-check
+
+  - model: authentik_policies_password.passwordpolicy
+    id: invite-password-policy
+    identifiers:
+      name: google-invite-password-policy
+    attrs:
+      password_field: password
+      length_min: 12
+      check_static_rules: true
+      check_have_i_been_pwned: true
+      hibp_allowed_count: 0
+      error_message: Use at least 12 characters, and not a known-leaked password.
+
+  # Field keys matter: user write saves "password"; "password_repeat" is only
+  # compared (two password fields in one stage must match) and then discarded.
+  # Orders 200/201 put them after the built-in username field (order 100).
+  - model: authentik_stages_prompt.prompt
+    id: invite-field-password
+    identifiers:
+      name: google-invite-field-password
+    attrs:
+      field_key: password
+      label: Password
+      type: password
+      required: true
+      placeholder: Password
+      order: 200
+
+  - model: authentik_stages_prompt.prompt
+    id: invite-field-password-repeat
+    identifiers:
+      name: google-invite-field-password-repeat
+    attrs:
+      field_key: password_repeat
+      label: Password (again)
+      type: password
+      required: true
+      placeholder: Password (again)
+      order: 201
+
+  - model: authentik_stages_prompt.promptstage
+    id: invite-prompt-account
+    identifiers:
+      name: google-invite-prompt-account
+    attrs:
+      fields:
+        - !Find [authentik_stages_prompt.prompt, [name, default-source-enrollment-field-username]]
+        - !KeyOf invite-field-password
+        - !KeyOf invite-field-password-repeat
+      validation_policies:
+        - !KeyOf invite-password-policy
+
+  - model: authentik_stages_user_write.userwritestage
+    id: invite-write
+    identifiers:
+      name: google-invite-write
+    attrs:
+      user_creation_mode: always_create
+      create_users_group: !Find [authentik_core.group, [name, jellyfin_users]]
+
+  - model: authentik_stages_user_login.userloginstage
+    id: invite-login
+    identifiers:
+      name: google-invite-login
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf invite-flow
+      stage: !KeyOf invite-prompt-code
+      order: 10
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf invite-flow
+      stage: !KeyOf invite-prompt-account
+      order: 20
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf invite-flow
+      stage: !KeyOf invite-write
+      order: 30
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf invite-flow
+      stage: !KeyOf invite-login
+      order: 40
+
+  # Only reachable from a source login (Google), never by opening the flow URL directly
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf invite-flow
+      policy: !Find [authentik_policies_expression.expressionpolicy, [name, default-source-enrollment-if-sso]]
+      order: 0
+
   - model: authentik_sources_oauth.oauthsource
     id: google-source
     identifiers:
@@ -20,6 +173,7 @@ entries:
       consumer_secret: !Env authentik_google_client_secret
       user_matching_mode: identifier
       authentication_flow: !Find [authentik_flows.flow, [slug, default-source-authentication]]
+      enrollment_flow: !KeyOf invite-flow
       promoted: true
 
   - model: authentik_stages_identification.identificationstage
