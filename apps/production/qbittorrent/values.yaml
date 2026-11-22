@@ -44,6 +44,8 @@ service:
 ingress:
   qbittorrent:
     className: traefik
+    annotations:
+      traefik.ingress.kubernetes.io/router.middlewares: default-authentik@kubernetescrd
     hosts:
       - host: qbittorrent.mistyfumes.dev
         paths:

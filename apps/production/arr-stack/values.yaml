@@ -112,6 +112,8 @@ ingress:
         secretName: prod-mistyfumes-tls
   sonarr:
     className: traefik
+    annotations:
+      traefik.ingress.kubernetes.io/router.middlewares: default-authentik@kubernetescrd
     hosts:
       - host: sonarr.mistyfumes.dev
         paths:
@@ -126,6 +128,8 @@ ingress:
         secretName: prod-mistyfumes-tls
   radarr:
     className: traefik
+    annotations:
+      traefik.ingress.kubernetes.io/router.middlewares: default-authentik@kubernetescrd
     hosts:
       - host: radarr.mistyfumes.dev
         paths:
@@ -140,6 +144,8 @@ ingress:
         secretName: prod-mistyfumes-tls
   prowlarr:
     className: traefik
+    annotations:
+      traefik.ingress.kubernetes.io/router.middlewares: default-authentik@kubernetescrd
     hosts:
       - host: prowlarr.mistyfumes.dev
         paths:
