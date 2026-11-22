@@ -10,3 +10,4 @@ resources:
   - traefik-dashboard-ingressroute.yaml
   - truenas-ingressroute.yaml
   - forward-auth.yaml
+  - forward-auth-default.yaml
