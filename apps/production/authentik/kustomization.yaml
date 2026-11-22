@@ -24,6 +24,7 @@ configMapGenerator:
       - blueprints/proxmox-ve.yaml
       - blueprints/actualbudget.yaml
       - blueprints/jellyfin.yaml
+      - blueprints/immich.yaml
     options:
       disableNameSuffixHash: true
 patches:
