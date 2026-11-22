@@ -166,7 +166,7 @@ persistence:
     enabled: true
     type: persistentVolumeClaim
     accessMode: ReadWriteOnce
-    retain: true
+    retain: false
     size: 1Gi
     advancedMounts:
       wizarr:         # <-- Controller Name
