@@ -22,6 +22,9 @@ controllers:
           PUID: "1000"
           PGID: "1000"
           UMASK: "002"
+          SONARR__SERVER__ALLOWEDHOSTS: sonarr.mistyfumes.dev,arr-stack-sonarr
+          SONARR__AUTH__METHOD: External
+          SONARR__AUTH__REQUIRED: DisabledForLocalAddresses
         ports:
           - name: http
             containerPort: 8989
@@ -32,6 +35,10 @@ controllers:
         image:
           repository: ghcr.io/linuxserver/radarr
           tag: "6.4.4@sha256:cfbc4fa09dc9d78f7cedc898f4ec48c6277cacedc523c4e159db6ff1c741959c"
+        env:
+          RADARR__SERVER__ALLOWEDHOSTS: radarr.mistyfumes.dev,arr-stack-radarr
+          RADARR__AUTH__METHOD: External
+          RADARR__AUTH__REQUIRED: DisabledForLocalAddresses
         ports:
           - name: http
             containerPort: 7878
@@ -42,6 +49,10 @@ controllers:
         image:
           repository: ghcr.io/linuxserver/prowlarr
           tag: "2.3.0@sha256:e50f3b188a7d1771b61f395c4203e35476bd3047683508740305e830e15bacf7"
+        env:
+          PROWLARR__SERVER__ALLOWEDHOSTS: sonarr.mistyfumes.dev,arr-stack-sonarr
+          PROWLARR__AUTH__METHOD: External
+          PROWLARR__AUTH__REQUIRED: DisabledForLocalAddresses
         ports:
           - name: http
             containerPort: 9696
