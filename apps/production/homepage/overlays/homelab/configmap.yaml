@@ -135,7 +135,7 @@ data:
             #     username: {{HOMEPAGE_VAR_PBS_USERNAME}}
             #     password: {{HOMEPAGE_VAR_PBS_PASSWORD}}
 
-        - truenas-prod-1:
+        - TrueNAS:
             icon: truenas
             href: https://truenas.mistyfumes.dev
             description: on prx-prod-1
@@ -197,7 +197,7 @@ data:
         - Pangolin:
             icon: pangolin
             href: https://pangolin.mistyfumes.dev
-            description: pangolin-prod-1
+            description: vps-prod-1
             siteMonitor: https://pangolin.mistyfumes.dev
             # widget:
             #     type: pangolin
@@ -295,33 +295,6 @@ data:
             #     type: seerr
             #     url: https://seerr.mistyfumes.dev
             #     key: {{HOMEPAGE_VAR_JELLYSEERR_KEY}}
-
-        - Wizarr:
-            icon: wizarr
-            href: https://wizarr.mistyfumes.dev
-            description: Invite Manager
-            siteMonitor: https://wizarr.mistyfumes.dev
-            statusStyle: dot
-            # widget:
-            #     type: customapi
-            #     url: https://wizarr.mistyfumes.dev/api/status
-            #     refreshInterval: 20000 # update every 20s
-            #     headers:
-            #         X-API-Key: {{HOMEPAGE_VAR_WIZARR_API_KEY}}
-            #     display: block
-            #     mappings:
-            #         - field: users
-            #           label: Users
-            #           format: number
-            #         - field: invites
-            #           label: Invites
-            #           format: number
-            #         - field: pending
-            #           label: Pending
-            #           format: number
-            #         - field: expired
-            #           label: Expired
-            #           format: number
 
         - qBittorrent:
             icon: qbittorrent
