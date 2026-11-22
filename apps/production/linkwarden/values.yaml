@@ -7,6 +7,11 @@ controllers:
           tag: "v2.16.3@sha256:6bafe0a62b3236dcb5917b03d0da501505fbd03831f9157f8ebbcbb88673386f"
         env:
           NEXTAUTH_URL: https://linkwarden.mistyfumes.dev/api/v1/auth
+          DISABLE_NEW_SSO_USERS: false
+          NEXT_PUBLIC_DISABLE_REGISTRATION: true  # disables instance level registrations driven only through SSO.
+          NEXT_PUBLIC_AUTHENTIK_ENABLED: true
+          AUTHENTIK_ISSUER: https://authentik.mistyfumes.dev/application/o/linkwarden
+          AUTHENTIK_CLIENT_ID: linkwarden-oidc
         envFrom:
           - secretRef:
               name: linkwarden-secrets
