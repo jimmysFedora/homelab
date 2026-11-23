@@ -26,6 +26,7 @@ configMapGenerator:
       - blueprints/jellyfin.yaml
       - blueprints/immich.yaml
       - blueprints/linkwarden.yaml
+      - blueprints/karakeep.yaml
     options:
       disableNameSuffixHash: true
 patches:

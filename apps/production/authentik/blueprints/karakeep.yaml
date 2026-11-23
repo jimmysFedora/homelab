@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+# client_secret comes from Bitwarden via ESO (secret authentik-proxmox-auth-key),
+# exposed as a worker env var and read with !Env. Karakeep reads the same Bitwarden
+# entry as OAUTH_CLIENT_SECRET; client_id must match its OAUTH_CLIENT_ID.
+version: 1
+metadata:
+  name: Karakeep
+  labels:
+    blueprints.goauthentik.io/description: OIDC provider and application for Karakeep
+entries:
+  - model: authentik_providers_oauth2.oauth2provider
+    id: karakeep-provider
+    identifiers:
+      name: Provider for Karakeep
+    attrs:
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-explicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
+      # sub_mode left at the default (hashed_user_id): stable even if a user's email changes
+      redirect_uris:
+        - matching_mode: strict
+          url: https://karakeep.mistyfumes.dev/api/auth/callback/custom
+      property_mappings:
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-profile]]
+      grant_types:
+        - authorization_code
+      client_id: karakeep-oidc
+      client_secret: !Env authentik_karakeep_client_secret
+
+  - model: authentik_core.application
+    identifiers:
+      slug: karakeep
+    attrs:
+      name: Karakeep
+      provider: !KeyOf karakeep-provider
+      meta_launch_url: https://karakeep.mistyfumes.dev
