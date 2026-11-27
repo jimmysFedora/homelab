@@ -4,6 +4,10 @@
   connection: local
   gather_facts: false
 
+  vars:
+    opnsense_api_key: "{{ lookup('bitwarden.secrets.lookup', 'f24b5858-70bf-4cc0-ac27-b50f01178450') }}"
+    opnsense_api_secret: "{{ lookup('bitwarden.secrets.lookup', '61296cea-2d6a-4990-b22c-b50f01179495') }}"
+
   module_defaults:
     group/oxlorg.opnsense.all:
       firewall: "{{ opnsense_url | default(ansible_host) }}"
