@@ -7,6 +7,7 @@
     description: "{{ item.description | default('') }}"
     enabled: "{{ item.enabled | default(true) }}"
     state: "{{ item.state | default('present') }}"
+  notify: Reload OPNsense aliases
   loop: "{{ opnsense_aliases | default([]) }}"
   loop_control:
     label: "{{ item.name }}"
