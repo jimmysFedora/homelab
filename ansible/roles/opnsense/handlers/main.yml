@@ -1,0 +1,15 @@
+---
+# The oxlorg.opnsense modules default to reload: false, so changes are saved
+# to the config but not applied. Handlers run once at the end of the play, in
+# this order (aliases before the rules that reference them).
+- name: Reload OPNsense aliases
+  oxlorg.opnsense.reload:
+    target: alias
+
+- name: Reload OPNsense dnsmasq
+  oxlorg.opnsense.reload:
+    target: dnsmasq
+
+- name: Reload OPNsense firewall rules
+  oxlorg.opnsense.reload:
+    target: rule

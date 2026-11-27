@@ -19,6 +19,7 @@
     description: "{{ item.description }}"
     log: "{{ item.log | default(false) }}"
     state: present
+  notify: Reload OPNsense firewall rules
   loop: "{{ opnsense_rules }}"
   loop_control:
     label: "{{ item.name | default(item.description) }}"

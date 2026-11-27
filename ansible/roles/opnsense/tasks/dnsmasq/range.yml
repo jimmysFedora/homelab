@@ -6,6 +6,7 @@
     start_addr: "{{ item.start_addr }}"
     end_addr: "{{ item.end_addr }}"
     state: present
+  notify: Reload OPNsense dnsmasq
   loop: "{{ opnsense_dnsmasq_ranges }}"
   loop_control:
     label: "{{ item.interface }}: {{ item.start_addr }}-{{ item.end_addr }}"

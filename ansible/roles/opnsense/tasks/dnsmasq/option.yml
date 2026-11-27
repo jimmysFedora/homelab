@@ -7,6 +7,7 @@
     option: "{{ item.option }}"
     value: "{{ item.value }}"
     state: present
+  notify: Reload OPNsense dnsmasq
   loop: "{{ opnsense_dnsmasq_option }}"
   loop_control:
     label: "{{ item.interface }} option {{ item.option }}"

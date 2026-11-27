@@ -3,3 +3,4 @@
     enabled: "{{ opnsense_dnsmasq_settings.enabled | default(true) }}"
     interfaces: "{{ opnsense_dnsmasq_settings.interfaces }}"
     port: "{{ opnsense_dnsmasq_settings.port | default(omit) }}"
+  notify: Reload OPNsense dnsmasq
