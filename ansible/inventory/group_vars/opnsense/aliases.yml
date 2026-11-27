@@ -15,6 +15,12 @@ opnsense_aliases:
       - 38840
     description: "VD ports needed to enable discovery across VLANs"
 
+  - name: "DCSPorts"
+    type: "port"
+    content:
+      - 10308
+    description: "DCS World multiplayer server port"
+
   - name: "DNS"
     type: "port"
     content:
