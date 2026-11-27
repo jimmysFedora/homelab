@@ -41,6 +41,20 @@ opnsense_rules:
     destination_port: VirtualDesktopPorts
     log: false
 
+  - name: Allow Family DCS to LAN
+    description: "Allow DCS multiplayer to LAN"
+    sequence: 62
+    enabled: true
+    action: pass
+    interface: opt1
+    direction: in
+    ip_protocol: inet
+    protocol: TCP/UDP
+    source_net: opt1
+    destination_net: lan
+    destination_port: DCSPorts
+    log: false
+
   - name: Allow Family DNS
     description: "Allow internal DNS"
     sequence: 71
