@@ -2,4 +2,8 @@
 collections:
   - name: oxlorg.opnsense
     version: 26.1.11
+
   - name: ansible.posix
+
+  - name: bitwarden.secrets
+    version: 1.0.2
