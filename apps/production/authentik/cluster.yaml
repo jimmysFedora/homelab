@@ -9,7 +9,6 @@ spec:
   imageName: ghcr.io/cloudnative-pg/postgresql:18.3
   instances: 1
   storage:
-    # Import stages a pg_dump in PGDATA, so this must fit dump + data + indexes
     size: 20Gi
     storageClass: truenas-iscsi
   bootstrap:
@@ -18,22 +17,3 @@ spec:
       owner: authentik
       secret:
         name: authentik-postgres-credentials
-      # One-shot logical import from the legacy StatefulSet (postgres:16-alpine).
-      # Only runs when the Cluster is first created; remove with externalClusters
-      # once the legacy database is decommissioned.
-      import:
-        type: microservice
-        databases:
-          - authentik
-        source:
-          externalCluster: legacy-authentik
-  externalClusters:
-    - name: legacy-authentik
-      connectionParameters:
-        host: authentik-postgresql.default.svc.cluster.local
-        user: authentik
-        dbname: authentik
-        sslmode: disable
-      password:
-        name: authentik-postgres-credentials
-        key: password
