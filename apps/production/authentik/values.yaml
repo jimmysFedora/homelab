@@ -14,8 +14,8 @@ global:
     - name: AUTHENTIK_POSTGRESQL__PASSWORD
       valueFrom:
         secretKeyRef:
-          name: "authentik-proxmox-auth-key"
-          key: "DB_PASS"
+          name: authentik-postgres-credentials
+          key: password
 
 authentik:
   existingSecret:
@@ -28,6 +28,8 @@ blueprints:
 
 server:
   replicas: 1
+  deploymentAnnotations:
+    secret.reloader.stakater.com/reload: "authentik-proxmox-auth-key,authentik-postgres-credentials"
   ingress:
     enabled: true
     ingressClassName: traefik
@@ -39,8 +41,8 @@ server:
           - authentik.mistyfumes.dev
   resources:
     limits:
-      cpu: 500m      # Prevents the server from hogging the CPU
-      memory: 1Gi  # Prevents OOM kills
+      cpu: 500m
+      memory: 1Gi
     requests:
       cpu: 100m
       memory: 256Mi
@@ -49,7 +51,7 @@ worker:
   replicas: 1
   resources:
     limits:
-      cpu: 500m      # Crucial: This limits the "heavy lifting" tasks
+      cpu: 500m
       memory: 768Mi
     requests:
       cpu: 200m
@@ -58,6 +60,6 @@ worker:
     - secretRef:
         name: authentik-proxmox-auth-key
   deploymentAnnotations:
-    secret.reloader.stakater.com/reload: "authentik-proxmox-auth-key"
+    secret.reloader.stakater.com/reload: "authentik-proxmox-auth-key,authentik-postgres-credentials"
 postgresql:
   enabled: false
