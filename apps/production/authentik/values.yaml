@@ -27,6 +27,7 @@ blueprints:
     - authentik-blueprints
 
 server:
+  replicas: 0
   ingress:
     enabled: true
     ingressClassName: traefik
@@ -45,6 +46,7 @@ server:
       memory: 256Mi
 
 worker:
+  replicas: 0
   resources:
     limits:
       cpu: 500m      # Crucial: This limits the "heavy lifting" tasks
