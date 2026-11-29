@@ -8,6 +8,7 @@ resources:
   - pvc.yaml
   - service.yaml
   - uploads-pvc.yaml
+  - cluster.yaml
 configMapGenerator:
   - name: immich-values
     namespace: default
