@@ -4,9 +4,6 @@ namespace: default
 resources:
   - ../../base/immich
   - externalsecrets.yaml
-  - deployment.yaml
-  - pvc.yaml
-  - service.yaml
   - uploads-pvc.yaml
   - cluster.yaml
 configMapGenerator:

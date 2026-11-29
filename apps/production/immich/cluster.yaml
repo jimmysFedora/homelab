@@ -21,19 +21,3 @@ spec:
       owner: immich
       secret:
         name: immich-postgres-credentials
-      import:
-        type: microservice
-        databases:
-          - immich
-        source:
-          externalCluster: legacy-immich
-  externalClusters:
-    - name: legacy-immich
-      connectionParameters:
-        host: immich-db.default.svc.cluster.local
-        user: postgres
-        dbname: immich
-        sslmode: disable
-      password:
-        name: immich-secrets
-        key: DB_PASSWORD
