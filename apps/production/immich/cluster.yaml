@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/postgresql.cnpg.io/cluster_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: immich-postgres
+  namespace: default
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:14-0.4.3@sha256:049ca51724e1bfc1424f52331c35255f21bdc99e495c1d5f9e508a38fba711dc
+  instances: 1
+  postgresql:
+    shared_preload_libraries:
+      - vchord.so
+  storage:
+    size: 20Gi
+    storageClass: truenas-iscsi
+  bootstrap:
+    initdb:
+      database: immich
+      owner: immich
+      secret:
+        name: immich-postgres-credentials
+      import:
+        type: microservice
+        databases:
+          - immich
+        source:
+          externalCluster: legacy-immich
+  externalClusters:
+    - name: legacy-immich
+      connectionParameters:
+        host: immich-db.default.svc.cluster.local
+        user: postgres
+        dbname: immich
+        sslmode: disable
+      password:
+        name: immich-secrets
+        key: DB_PASSWORD
