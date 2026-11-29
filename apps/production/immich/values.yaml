@@ -17,15 +17,21 @@ persistence:
 
 controllers:
   main:
-    replicas: 0
     containers:
       main:
         env:
-          DB_HOSTNAME: immich-db
+          DB_HOSTNAME: immich-postgres-rw
           DB_DATABASE_NAME: immich
-        envFrom:
-          - secretRef:
-              name: immich-secrets
+          DB_USERNAME:
+            valueFrom:
+              secretKeyRef:
+                name: immich-postgres-credentials
+                key: username
+          DB_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: immich-postgres-credentials
+                key: password
 
 immich:
   metrics:
