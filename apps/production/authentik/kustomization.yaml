@@ -5,6 +5,8 @@ resources:
   - ../../base/authentik
   - externalsecrets.yaml
   - cluster.yaml
+  - objectstore.yaml
+  - scheduledbackup.yaml
 configMapGenerator:
   - name: authentik-values
     files:

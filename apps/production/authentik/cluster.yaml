@@ -8,6 +8,11 @@ metadata:
 spec:
   imageName: ghcr.io/cloudnative-pg/postgresql:18.3
   instances: 1
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: authentik-s3-store
   storage:
     size: 20Gi
     storageClass: truenas-iscsi
