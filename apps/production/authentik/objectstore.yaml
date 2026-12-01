@@ -1,0 +1,23 @@
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: authentik-s3-store
+spec:
+  retentionPolicy: "14d"
+  configuration:
+    destinationPath: s3://cnpg-authentik/
+    endpointURL: http://192.168.1.130:30188
+    s3Credentials:
+      accessKeyId:
+        name: s3-cnpg-authentik
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: s3-cnpg-authentik
+        key: ACCESS_SECRET_KEY
+      region:
+        name: s3-cnpg-authentik
+        key: REGION
+    wal:
+      compression: gzip
+    data:
+      compression: gzip
