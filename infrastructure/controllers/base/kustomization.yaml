@@ -9,5 +9,6 @@ resources:
   - intel-device-plugins-operator
   - kubevirt
   - newt
+  - plugin-barman-cloud
   - sealed-secrets
   - stakater-reloader
