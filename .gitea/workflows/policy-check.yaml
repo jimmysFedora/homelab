@@ -21,6 +21,8 @@ jobs:
           release: 'v1.20.0'
 
       - name: Render cluster
+        env:
+          FLATE_BASE: ""
         run: flate build all --path ./clusters/production --no-progress > rendered.yaml
 
       - name: Check policies
