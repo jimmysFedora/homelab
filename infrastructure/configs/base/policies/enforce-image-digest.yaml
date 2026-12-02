@@ -1,0 +1,34 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-image-digest
+spec:
+  validationActions:
+    - Deny
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ['']
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+  autogen:
+    validatingAdmissionPolicy:
+      enabled: true
+    podControllers:
+      controllers:
+        - daemonsets
+        - deployments
+        - jobs
+        - cronjobs
+        - statefulsets
+  variables:
+    - name: AllContainers
+      expression: >-
+        object.spec.containers
+        + object.spec.?initContainers.orValue([])
+  validations:
+    - expression: >-
+        variables.AllContainers.all(c, image(c.image).containsDigest())
+      messageExpression: >-
+        'Images must pin a digest (tag@sha256:...): ' +
+        variables.AllContainers.filter(c, !image(c.image).containsDigest()).map(c, c.image).join(', ')
