@@ -1,0 +1,33 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: kaneo-postgres-v2
+  namespace: default
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.3
+  instances: 2
+  storage:
+    size: 5Gi
+    storageClass: truenas-iscsi
+  bootstrap:
+    initdb:
+      database: kaneo
+      owner: kaneo
+      secret:
+        name: kaneo-secrets
+      import:
+        type: microservice
+        databases:
+          - kaneo
+        source:
+          externalCluster: kaneo-legacy
+  externalClusters:
+    - name: kaneo-legacy
+      connectionParameters:
+        host: kaneo-legacy-db.default.svc.cluster.local
+        user: kaneo
+        dbname: kaneo
+        sslmode: disable
