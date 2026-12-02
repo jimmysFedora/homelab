@@ -27,4 +27,4 @@ jobs:
 
       - name: Check policies
         run: kyverno apply infrastructure/configs/base/policies/*.yaml -r rendered.yaml
-        continue-on-error: true
+        continue-on-error: false
