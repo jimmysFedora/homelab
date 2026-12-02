@@ -28,5 +28,5 @@ spec:
         + object.spec.?initContainers.orValue([])
   validations:
     - expression: >-
-        variables.AllContainers.all(c, c.image.contains('@sha256:'))
+        variables.AllContainers.all(c, image(c.image).containsDigest())
       message: Images must pin a digest (tag@sha256:...).
