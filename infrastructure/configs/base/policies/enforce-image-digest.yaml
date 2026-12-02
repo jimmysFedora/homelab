@@ -29,4 +29,6 @@ spec:
   validations:
     - expression: >-
         variables.AllContainers.all(c, image(c.image).containsDigest())
-      message: Images must pin a digest (tag@sha256:...).
+      messageExpression: >-
+        'Images must pin a digest (tag@sha256:...): ' +
+        variables.AllContainers.filter(c, !image(c.image).containsDigest()).map(c, c.image).join(', ')
