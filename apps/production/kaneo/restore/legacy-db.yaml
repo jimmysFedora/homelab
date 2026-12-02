@@ -57,10 +57,12 @@ spec:
             - sh
             - -ec
             - |
-              cp -a /legacy/. /var/lib/postgresql/data/
-              rm -f /var/lib/postgresql/data/postmaster.pid
-              echo 'host all all all trust' > /var/lib/postgresql/data/pg_hba.conf
-              chmod 700 /var/lib/postgresql/data
+              rm -rf /var/lib/postgresql/data/pgdata
+              mkdir /var/lib/postgresql/data/pgdata
+              cp -R /legacy/. /var/lib/postgresql/data/pgdata/
+              rm -f /var/lib/postgresql/data/pgdata/postmaster.pid
+              echo 'host all all all trust' > /var/lib/postgresql/data/pgdata/pg_hba.conf
+              chmod 700 /var/lib/postgresql/data/pgdata
           volumeMounts:
             - name: legacy
               mountPath: /legacy
@@ -70,6 +72,9 @@ spec:
       containers:
         - name: postgres
           image: postgres:16.16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+          env:
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
           ports:
             - containerPort: 5432
           readinessProbe:
