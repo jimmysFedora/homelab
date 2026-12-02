@@ -16,6 +16,7 @@ spec:
       enabled: true
     podControllers:
       controllers:
+        - daemonsets
         - deployments
         - jobs
         - cronjobs
