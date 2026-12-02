@@ -1,8 +1,11 @@
+---
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: kaneo-postgres
+  name: kaneo-postgres-v2
   namespace: default
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   imageName: ghcr.io/cloudnative-pg/postgresql:18.3
   instances: 2
