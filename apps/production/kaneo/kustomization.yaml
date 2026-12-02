@@ -11,5 +11,3 @@ resources:
   - cluster.yaml
   - configmap.yaml
   - externalsecrets.yaml
-  - restore/legacy-db.yaml
-  - restore/cluster-v2.yaml
