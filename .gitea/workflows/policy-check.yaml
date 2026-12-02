@@ -1,0 +1,28 @@
+---
+name: kyverno-policy-check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  policy-check:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Install flate
+        uses: home-operations/flate/action@v0.7.0
+
+      - name: Install Kyverno CLI
+        uses: kyverno/action-install-cli@v0.2.0
+        with:
+          release: 'v1.20.0'
+
+      - name: Render cluster
+        run: flate build all --path ./clusters/production --no-progress > rendered.yaml
+
+      - name: Check policies
+        run: kyverno apply infrastructure/configs/base/policies/*.yaml -r rendered.yaml
+        continue-on-error: true
