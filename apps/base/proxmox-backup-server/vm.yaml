@@ -88,6 +88,9 @@ spec:
               cdrom:
                 bus: sata
                 readonly: true
+            - name: datastore
+              disk:
+                bus: scsi
           interfaces:
             - name: default
               model: virtio
@@ -113,6 +116,9 @@ spec:
         - name: installer
           dataVolume:
             name: pbs-iso
+        - name: datastore
+          dataVolume:
+            name: pbs-datastore
 ---
 apiVersion: v1
 kind: Service
