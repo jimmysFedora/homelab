@@ -35,6 +35,20 @@ spec:
       requests:
         storage: 16Gi
 ---
+apiVersion: cdi.kubevirt.io/v1beta1
+kind: DataVolume
+metadata:
+  name: pbs-datastore
+spec:
+  source:
+    blank: {}
+  storage:
+    storageClassName: truenas-iscsi
+    accessModes: [ReadWriteOnce]
+    resources:
+      requests:
+        storage: 500Gi
+---
 apiVersion: kubevirt.io/v1
 kind: VirtualMachine
 metadata:
