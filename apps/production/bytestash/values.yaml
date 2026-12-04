@@ -4,7 +4,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/jordan-dalby/bytestash
-          tag: "1.5.12@sha256:d3a430b44c50249ad2c99b0f4b115736d3be0412ace2373e829c4ade51493b03"
+          tag: "1.6.2@sha256:85402fc5e289b698d7141b5e5c86a46fa49884fd49f4959ba1c80fc7a657771c"
     strategy: Recreate
 
 ingress:
