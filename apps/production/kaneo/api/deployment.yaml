@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: kaneo-api
-          image: ghcr.io/usekaneo/api:2.49.0@sha256:f7485e7b5f8bb9d8cb1e4b39c86ecbce82e32f254fad3e35c63f7f44b9b06e46
+          image: ghcr.io/usekaneo/api:2.50.0@sha256:fd910062d4ffad3ffbaee423bb0f1c7ba1a2e7f92faef3bd390241fb667966f9
           ports:
             - containerPort: 1337
           env:
