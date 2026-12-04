@@ -13,6 +13,6 @@ cmctl = "2.6.2"
 "forgejo:gitea/cli" = { version = "1.1.0", api_url = "https://gitea.com/api/v1", bin = "gt" }
 "github:home-operations/flate" = { version = "0.7.0", bin = "flate" }
 # bitwarden-sdk: needed by the bitwarden.secrets lookup in ansible/playbooks/opnsense.yml
-"pypi:ansible-core" = { version = "2.21.5", with = ["bitwarden-sdk==2.1.0"] }
+"pypi:ansible-core" = { version = "2.22.1", with = ["bitwarden-sdk==2.1.0"] }
 opentofu = "1.13.2"
 packer = "1.16.2"
