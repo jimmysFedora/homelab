@@ -4,7 +4,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/goauthentik/ldap
-          tag: 2026.8.4@sha256:22a310988276cb9cf1e683bfde232c203b34126ded7c02121b349969d644f440
+          tag: 2026.11.0@sha256:b2232eb6ab89e615348e81d9d39fb972e8e6e898b6c604c3f68f61210caabef0
         envFrom:
           - secretRef:
               name: authentik-outpost-token
