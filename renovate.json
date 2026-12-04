@@ -13,6 +13,7 @@
   ],
   "configMigration": true,
   "prHourlyLimit": 0,
+  "pinDigests": true,
   "packageRules": [
     {
       "groupName": "kaneo",
