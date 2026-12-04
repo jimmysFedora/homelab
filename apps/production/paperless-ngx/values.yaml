@@ -40,7 +40,7 @@ controllers:
       gotenberg:
         image:
           repository: docker.io/gotenberg/gotenberg
-          tag: "8.25"
+          tag: "8.40"
         command:
           - "gotenberg"
           - "--chromium-disable-javascript=true"
