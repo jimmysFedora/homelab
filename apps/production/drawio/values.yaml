@@ -4,7 +4,7 @@ controllers:
       main:
         image:
           repository: jgraph/drawio
-          tag: "31.4.6"
+          tag: "31.7.0"
     strategy: Recreate
 
 ingress:
