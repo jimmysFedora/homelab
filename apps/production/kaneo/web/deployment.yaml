@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: kaneo-web
-          image: ghcr.io/usekaneo/web:2.49.0@sha256:7a5f7d61108c859ba40035d6bdd7b89d147dbfc3b7d487a6b7bc0502d1fbef97
+          image: ghcr.io/usekaneo/web:2.50.0@sha256:72ade9f16a5fa5eeaad82e7c4634d8b3cc5effbd55202d669059b94eb54b7d22
           ports:
             - containerPort: 5173
           env:
