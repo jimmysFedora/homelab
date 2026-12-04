@@ -7,7 +7,7 @@ controllers:
           DNS_SERVER_DOMAIN: technitium.mistyfumes.dev
         image:
           repository: technitium/dns-server
-          tag: "15.6.0"
+          tag: "15.6.2"
     strategy: Recreate
 
 ingress:
