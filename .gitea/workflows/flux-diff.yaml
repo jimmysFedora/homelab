@@ -14,7 +14,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install flate
-        uses: home-operations/flate/action@v0.7.0
+        uses: home-operations/flate/action@618e44b5785f81a16f64217f0323f0934d638580 # v0.8.2
 
       - name: Test manifests
         run: flate test all --path ./clusters/production
