@@ -46,6 +46,13 @@
       ]
     },
     {
+      "description": "Jellyfin stable tags are X.Y.YYYYMMDD-HHMMSS; default docker versioning treats the time as a suffix and never upgrades. Also skips nightly and per-arch tags.",
+      "matchPackageNames": [
+        "docker.io/jellyfin/jellyfin"
+      ],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d{8})-(?<build>\\d{6})$"
+    },
+    {
       "matchPackageNames": [
         "ghcr.io/immich-app/postgres"
       ],
