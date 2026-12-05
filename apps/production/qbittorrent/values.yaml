@@ -20,7 +20,7 @@ controllers:
       main:
         image:
           repository: linuxserver/qbittorrent
-          tag: "5.3.1@sha256:bed7ec2b4268d7a904c864440a78c18ecc53e6b7e054413e9d1c99afb8c7f163"
+          tag: "20.04.1@sha256:fc98c8af048936d0070dc5e5992feab08664f8a61a860d91be02f782f8721485"
         ports:
           - name: http
             containerPort: 8045
