@@ -9,8 +9,10 @@ controllers:
           tag: "v8.8.6@sha256:9a97631866cf9afb08c041a50d9ec3b6e3fd9f369959a9f6bba3cf08931de889"
         env:
           APP_URL: https://inv.mistyfumes.dev
+          APP_TRUSTED_PROXIES: 10.42.0.0/16
           DB_CONNECTION: mariadb
           DB_HOST: snipeit-mariadb
+          DB_PORT: "3306"
           DB_DATABASE: snipeit
           DB_USERNAME: snipeit
         envFrom:
