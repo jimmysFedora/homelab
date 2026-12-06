@@ -8,6 +8,8 @@ resources:
   - intel-device-plugins-gpu
   - intel-device-plugins-operator
   - kubevirt
+  - mariadb-crd
+  - mariadb-operator
   - newt
   - plugin-barman-cloud
   - sealed-secrets
