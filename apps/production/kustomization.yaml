@@ -28,5 +28,6 @@ resources:
   - proxmox-backup-server
   - qbittorrent
   - random-video-game
+  - snipe-it
   - syncthing
   - technitium

@@ -1,0 +1,51 @@
+controllers:
+  main:
+    strategy: Recreate
+
+    containers:
+      main:
+        image:
+          repository: snipe/snipe-it
+          tag: "v8.8.6@sha256:9a97631866cf9afb08c041a50d9ec3b6e3fd9f369959a9f6bba3cf08931de889"
+        env:
+          APP_URL: https://inv.mistyfumes.dev
+          DB_CONNECTION: mariadb
+          DB_HOST: snipeit-mariadb
+          DB_DATABASE: snipeit
+          DB_USERNAME: snipeit
+        envFrom:
+          - secretRef:
+              name: snipeit-secrets
+
+service:
+  snipe-it:
+    controller: main
+    ports:
+      http:
+        port: 80
+
+ingress:
+  snipe-it:
+    className: traefik
+    hosts:
+      - host: inv.mistyfumes.dev
+        paths:
+          - path: /
+            pathType: Prefix
+            service:
+              identifier: snipe-it
+              port: http
+    tls:
+      - hosts:
+          - inv.mistyfumes.dev
+        secretName: prod-mistyfumes-tls
+
+persistence:
+  data:
+    enabled: true
+    type: persistentVolumeClaim
+    accessMode: ReadWriteOnce
+    storageClass: truenas-iscsi
+    size: 5Gi
+    globalMounts:
+      - path: /var/lib/snipeit
