@@ -28,6 +28,8 @@ resources:
   - proxmox-backup-server
   - qbittorrent
   - random-video-game
+  - seafile
+  - seafile-redis
   - snipe-it
   - syncthing
   - technitium
