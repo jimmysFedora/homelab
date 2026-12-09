@@ -1,0 +1,15 @@
+controllers:
+  main:
+    strategy: Recreate
+
+    containers:
+      main:
+        image:
+          repository: redis
+          tag: "8.8.6@sha256:4fb35a1fc33647cd0079c451d700f9207dde8c0fcad590ec40c924ecf22aaf2c"
+service:
+  main:
+    controller: main
+    ports:
+      redis:
+        port: 6379
