@@ -1,0 +1,14 @@
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: MariaDB
+metadata:
+  name: seafile-mariadb
+spec:
+  image: mariadb:12.3.4-ubi10@sha256:b9cfb4beccd5014267f611bc494d910c7bd5b75bab7d1b5ab9db9901b24ef640
+  replicas: 1
+  rootPasswordSecretKeyRef:
+    name: seafile-mariadb-root
+    key: password
+    generate: false
+  storage:
+    size: 5Gi
+    storageClassName: truenas-iscsi
