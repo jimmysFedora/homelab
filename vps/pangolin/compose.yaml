@@ -13,7 +13,7 @@ services:
       retries: 15
 
   gerbil:
-    image: ghcr.io/fosrl/gerbil:1.5.2@sha256:1f6e64eaba7997282c7067ba19922fc7e46b5f73e1a27add3dd66a591d50512f
+    image: ghcr.io/fosrl/gerbil:1.6.1@sha256:03f61662b13d711e2c5f54238deaafe898a718d72dcec38cf0041ad4b932d9d2
     container_name: gerbil
     restart: unless-stopped
     depends_on:
