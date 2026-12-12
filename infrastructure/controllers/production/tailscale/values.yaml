@@ -149,7 +149,7 @@ proxyConfig:
     repository: tailscale/tailscale
     # Digest will be prioritized over tag. If neither are set appVersion will be
     # used.
-    tag: "v1.104.4"
+    tag: "v1.106.5"
     digest: ""
   # ACL tag that operator will tag proxies with. Operator must be made owner of
   # these tags
