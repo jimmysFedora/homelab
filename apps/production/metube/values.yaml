@@ -4,7 +4,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/alexta69/metube
-          tag: "2026.10.09@sha256:df929ef2453fd75c1f1cbd8dafb309ee03ff18d8705c7c1e01642b1202d4a650"
+          tag: "2026.12.14@sha256:cc363cb533d73651ccccd03f80dda4458226ae4708eef6bb9e663cbb6c2dfe8e"
     strategy: Recreate
 
 ingress:
