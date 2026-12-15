@@ -69,3 +69,9 @@ variable "docker_prod_1_ssh_key" {
   type        = string
   sensitive   = true
 }
+
+variable "state_passphrase" {
+  description = "OpenTofu state encryption passphrase (min 16 chars)"
+  type        = string
+  sensitive   = true
+}
