@@ -98,7 +98,7 @@ resource "proxmox_vm_qemu" "photo" {
   tags               = "windows"
 
   cpu {
-    cores = 4
+    cores = 12
     type  = "x86-64-v3"
   }
 
