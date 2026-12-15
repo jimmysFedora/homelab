@@ -1,6 +1,5 @@
 locals {
   # One bucket + key per CNPG cluster, value is the bucket quota in GiB.
-  # Start with authentik only; add the others once ESO sync is verified.
   cnpg_buckets = {
     authentik = 20
   }

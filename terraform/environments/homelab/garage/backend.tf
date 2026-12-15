@@ -17,11 +17,10 @@ terraform {
   }
 
   encryption {
-    ## Step 1: Add the desired key provider:
     key_provider "pbkdf2" "main" {
       passphrase = var.state_passphrase
     }
-    ## Step 2: Set up your encryption method:
+
     method "aes_gcm" "main" {
       keys = key_provider.pbkdf2.main
     }
