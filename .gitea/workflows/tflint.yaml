@@ -1,0 +1,29 @@
+---
+name: lint-terraform
+
+on:
+  pull_request:
+    paths:
+      - 'terraform/**'
+      - '.tflint.hcl'
+      - 'mise.toml'
+      - '.gitea/workflows/tflint.yaml'
+
+jobs:
+  lint:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Install mise
+        uses: jdx/mise-action@v5.6.2
+        with:
+          install_args: tflint
+
+      - name: Lint
+        working-directory: ./terraform/environments/homelab
+        run: |
+          tflint --init --config "$GITHUB_WORKSPACE"/.tflint.hcl
+          tflint --config "$GITHUB_WORKSPACE"/.tflint.hcl --recursive
+        continue-on-error: false

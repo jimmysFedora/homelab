@@ -22,3 +22,4 @@ age = "1.4.0"
 "github:lework/skopeo-binary" = { version = "1.22.4"}
 bitwarden = "2026.11.1"
 bitwarden-secrets-manager = "2.1.0"
+tflint = "0.66.0"
