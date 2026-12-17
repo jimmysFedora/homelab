@@ -5,7 +5,7 @@ name: kustomize-validate
 
 jobs:
   validate-manifests:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout Code
         uses: actions/checkout@v6
