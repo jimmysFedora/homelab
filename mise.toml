@@ -1,6 +1,6 @@
 [tools]
 kubectl = "1.37.1"
-"aqua:kubevirt/kubevirt/virtctl" = "1.9.1"
+"aqua:kubevirt/kubevirt/virtctl" = "1.10.0"
 kustomize = "5.8.3"
 stern = "1.35.0"
 kubeseal = "0.41.1"
