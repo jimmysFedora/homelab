@@ -166,10 +166,6 @@ gitea:
         secretKeyRef:
           name: gitea-postgres-app   # auto-created by CNPG for the `gitea` owner
           key: password
-    # Crypto secrets from SealedSecret `gitea-secrets` (plaintext: gitignored secrets.env,
-    # copy kept in Bitwarden). The chart only applies these when app.ini doesn't exist yet,
-    # i.e. a fresh/lost volume — so a rebuild still decrypts the restored DB.
-    # gitea-restore.sh writes them into a restored app.ini explicitly.
     - name: GITEA__SECURITY__SECRET_KEY
       valueFrom:
         secretKeyRef:
