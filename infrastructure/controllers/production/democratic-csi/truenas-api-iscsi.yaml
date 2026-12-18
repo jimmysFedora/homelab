@@ -9,7 +9,7 @@ controller:
       - name: TRUENAS_API_KEY
         valueFrom:
           secretKeyRef:
-            name: truenas-api-key
+            name: truenas-secrets
             key: TRUENAS_API_KEY
 
 driver:
