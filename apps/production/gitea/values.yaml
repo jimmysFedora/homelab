@@ -173,22 +173,22 @@ gitea:
     - name: GITEA__SECURITY__SECRET_KEY
       valueFrom:
         secretKeyRef:
-          name: gitea-secrets
+          name: gitea-eso-secrets
           key: GITEA__SECURITY__SECRET_KEY
     - name: GITEA__SECURITY__INTERNAL_TOKEN
       valueFrom:
         secretKeyRef:
-          name: gitea-secrets
+          name: gitea-eso-secrets
           key: GITEA__SECURITY__INTERNAL_TOKEN
     - name: GITEA__OAUTH2__JWT_SECRET
       valueFrom:
         secretKeyRef:
-          name: gitea-secrets
+          name: gitea-eso-secrets
           key: GITEA__OAUTH2__JWT_SECRET
     - name: GITEA__SERVER__LFS_JWT_SECRET
       valueFrom:
         secretKeyRef:
-          name: gitea-secrets
+          name: gitea-eso-secrets
           key: GITEA__SERVER__LFS_JWT_SECRET
 
   # /api/healthz instead of the chart's tcpSocket (from forgejo manifests)
