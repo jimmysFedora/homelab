@@ -12,5 +12,4 @@ resources:
   - mariadb-operator
   - newt
   - plugin-barman-cloud
-  - sealed-secrets
   - stakater-reloader

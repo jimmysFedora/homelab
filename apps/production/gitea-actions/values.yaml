@@ -9,7 +9,7 @@ enabled: true
 giteaRootURL: http://gitea-http.default.svc.cluster.local:3000
 
 # Registration token: Site Administration -> Actions -> Runners -> Create new runner.
-# Plaintext in gitignored secrets.env, sealed into gitea-runner-token-sealed-secret.yaml.
+# Plaintext in Bitwarden Secrets Manager, derived from ../gitea/externalsecrets.yaml.
 # Only used on first registration; afterwards /data/.runner holds the runner's credentials.
 existingSecret: gitea-runner-token
 existingSecretKey: token
