@@ -9,5 +9,7 @@ resources:
   - web/ingress.yaml
   - web/service.yaml
   - cluster.yaml
+  - objectstore.yaml
+  - scheduledbackup.yaml
   - configmap.yaml
   - externalsecrets.yaml

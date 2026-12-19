@@ -9,6 +9,11 @@ metadata:
 spec:
   imageName: ghcr.io/cloudnative-pg/postgresql:18.3
   instances: 2
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: kaneo-s3-store
   storage:
     size: 5Gi
     storageClass: truenas-iscsi
