@@ -4,6 +4,8 @@ namespace: default
 resources:
   - cluster.yaml
   - externalsecrets.yaml
+  - objectstore.yaml
+  - scheduledbackup.yaml
   - ../../base/gitea
 configMapGenerator:
   - name: gitea-values
