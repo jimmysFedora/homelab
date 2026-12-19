@@ -8,7 +8,8 @@ metadata:
     helm.sh/resource-policy: keep
 spec:
   imageName: ghcr.io/tensorchord/cloudnative-vectorchord:14-0.4.3@sha256:049ca51724e1bfc1424f52331c35255f21bdc99e495c1d5f9e508a38fba711dc
-  instances: 1
+  instances: 3
+  primaryUpdateMethod: switchover
   postgresql:
     shared_preload_libraries:
       - vchord.so
