@@ -5,6 +5,8 @@ resources:
   - ../../base/linkwarden
   - externalsecrets.yaml
   - cluster.yaml
+  - objectstore.yaml
+  - scheduledbackup.yaml
 configMapGenerator:
   - name: linkwarden-values
     files:
