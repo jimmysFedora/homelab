@@ -6,6 +6,8 @@ resources:
   - externalsecrets.yaml
   - uploads-pvc.yaml
   - cluster.yaml
+  - objectstore.yaml
+  - scheduledbackup.yaml
 configMapGenerator:
   - name: immich-values
     namespace: default
