@@ -21,6 +21,7 @@ resources:
   - kaneo
   - karakeep
   - kokoro
+  - kube-prometheus-stack
   - linkwarden
   - metube
   - navidrome

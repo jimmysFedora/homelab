@@ -1,0 +1,22 @@
+---
+grafana:
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    hosts:
+      - grafana.mistyfumes.dev
+    tls:
+      - secretName: prod-mistyfumes-tls
+        hosts:
+          - grafana.mistyfumes.dev
+
+prometheus:
+  prometheusSpec:
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: truenas-iscsi
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 10Gi
