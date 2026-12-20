@@ -1,7 +1,12 @@
 locals {
   # One bucket + key per CNPG cluster, value is the bucket quota in GiB.
   cnpg_buckets = {
-    authentik = 20
+    authentik     = 20
+    gitea         = 5
+    immich        = 20
+    kaneo         = 5
+    linkwarden    = 5
+    paperless-ngx = 5
   }
 
   # Bitwarden Secrets Manager project that ESO's ClusterSecretStore reads.
