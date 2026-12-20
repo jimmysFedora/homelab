@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/velero-io/helm-chart/velero-12.2.6/values.schema.json
+image:
+  tag: v1.18.5
+  digest: sha256:cb6211a50cc2e14392399b071ff2346585edf5f93a5039b61a5f3f7f88aab71e
+
+credentials:
+  useSecret: true
+  existingSecret: velero-s3
+
+configuration:
+  backupStorageLocation:
+    - name: default
+      provider: aws
+      bucket: velero
+      config:
+        region: garage
+        s3ForcePathStyle: true
+        s3Url: http://192.168.1.130:30188
+
+initContainers:
+  - name: velero-plugin-for-aws
+    image: velero/velero-plugin-for-aws:v1.14.5@sha256:10e721576fcdad8b3cf2824015f8bab859d86282bb70f4492be80bec00ff5d84
+    imagePullPolicy: IfNotPresent
+    volumeMounts:
+      - mountPath: /target
+        name: plugins
