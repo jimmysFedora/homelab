@@ -7,6 +7,14 @@ credentials:
   useSecret: true
   existingSecret: velero-s3
 
+# Whether to create volumesnapshotlocation crd, if false => disable snapshot feature
+snapshotsEnabled: false
+
+# Whether to deploy the node-agent daemonset.
+# This is needed since TrueNAS iscsi does not have snapshots enabled
+# and local-path does not support snapshots
+deployNodeAgent: true
+
 configuration:
   backupStorageLocation:
     - name: default
