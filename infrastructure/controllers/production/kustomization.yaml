@@ -4,3 +4,4 @@ resources:
   - bitwarden-sdk
   - democratic-csi
   - tailscale
+  - velero
