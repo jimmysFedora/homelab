@@ -5,8 +5,6 @@ metadata:
   namespace: kube-system
 spec:
   valuesContent: |-
-    additionalArguments:
-      - "--entrypoints.ssh.address=:2222/tcp"
     ports:
       ssh:
         port: 2222
