@@ -7,21 +7,13 @@ controllers:
           tag: "1.6.2@sha256:85402fc5e289b698d7141b5e5c86a46fa49884fd49f4959ba1c80fc7a657771c"
     strategy: Recreate
 
-ingress:
-  main:
-    className: traefik
-    hosts:
-      - host: bytestash.mistyfumes.dev
-        paths:
-          - path: /
-            pathType: Prefix
-            service:
-              identifier: main
-              port: http
-    tls:
-      - hosts:
-          - bytestash.mistyfumes.dev
-        secretName: prod-mistyfumes-tls
+route:
+  app:
+    parentRefs:
+      - name: traefik
+        sectionName: https
+    hostnames:
+      - bytestash.mistyfumes.dev
 
 service:
   main:
