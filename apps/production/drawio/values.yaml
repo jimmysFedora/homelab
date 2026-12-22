@@ -5,7 +5,7 @@ controllers:
       main:
         image:
           repository: jgraph/drawio
-          tag: "31.4.6"
+          tag: "31.4.6@sha256:139b43305b77c46575d5af5dcc7b6c38dc7ea22f430fdfe954fb8f96926643e5"
     strategy: Recreate
 
 route:
