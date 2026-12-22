@@ -10,3 +10,6 @@ spec:
         port: 2222
         exposedPort: 2222
         protocol: TCP
+    providers:
+      kubernetesGateway:
+        enabled: true
