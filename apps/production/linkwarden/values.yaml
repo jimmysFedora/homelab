@@ -17,21 +17,13 @@ controllers:
               name: linkwarden-secrets
     strategy: Recreate
 
-ingress:
-  main:
-    className: traefik
-    hosts:
-      - host: linkwarden.mistyfumes.dev
-        paths:
-          - path: /
-            pathType: Prefix
-            service:
-              identifier: main
-              port: http
-    tls:
-      - hosts:
-          - linkwarden.mistyfumes.dev
-        secretName: prod-mistyfumes-tls
+route:
+  app:
+    parentRefs:
+      - name: traefik
+        sectionName: https
+    hostnames:
+      - linkwarden.mistyfumes.dev
 
 service:
   main:

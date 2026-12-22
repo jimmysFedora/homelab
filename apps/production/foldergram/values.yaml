@@ -7,21 +7,13 @@ controllers:
           tag: "1.2.2"
     strategy: Recreate
 
-ingress:
-  main:
-    className: traefik
-    hosts:
-      - host: foldergram.mistyfumes.dev
-        paths:
-          - path: /
-            pathType: Prefix
-            service:
-              identifier: main
-              port: http
-    tls:
-      - hosts:
-          - foldergram.mistyfumes.dev
-        secretName: prod-mistyfumes-tls
+route:
+  app:
+    parentRefs:
+      - name: traefik
+        sectionName: https
+    hostnames:
+      - foldergram.mistyfumes.dev
 
 service:
   main:

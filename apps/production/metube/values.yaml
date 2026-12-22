@@ -7,21 +7,13 @@ controllers:
           tag: "2026.12.14@sha256:cc363cb533d73651ccccd03f80dda4458226ae4708eef6bb9e663cbb6c2dfe8e"
     strategy: Recreate
 
-ingress:
-  main:
-    className: traefik
-    hosts:
-      - host: metube.mistyfumes.dev
-        paths:
-          - path: /
-            pathType: Prefix
-            service:
-              identifier: main
-              port: http
-    tls:
-      - hosts:
-          - metube.mistyfumes.dev
-        secretName: prod-mistyfumes-tls
+route:
+  app:
+    parentRefs:
+      - name: traefik
+        sectionName: https
+    hostnames:
+      - metube.mistyfumes.dev
 
 service:
   main:

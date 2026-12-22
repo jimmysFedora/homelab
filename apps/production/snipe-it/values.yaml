@@ -8,7 +8,7 @@ controllers:
           repository: snipe/snipe-it
           tag: "v8.8.6@sha256:9a97631866cf9afb08c041a50d9ec3b6e3fd9f369959a9f6bba3cf08931de889"
         env:
-          APP_URL: https://inv.mistyfumes.dev
+          APP_URL: https://inventory.mistyfumes.dev
           APP_TRUSTED_PROXIES: 10.42.0.0/16
           DB_CONNECTION: mariadb
           DB_HOST: snipeit-mariadb
@@ -26,21 +26,13 @@ service:
       http:
         port: 80
 
-ingress:
-  snipe-it:
-    className: traefik
-    hosts:
-      - host: inv.mistyfumes.dev
-        paths:
-          - path: /
-            pathType: Prefix
-            service:
-              identifier: snipe-it
-              port: http
-    tls:
-      - hosts:
-          - inv.mistyfumes.dev
-        secretName: prod-mistyfumes-tls
+route:
+  app:
+    parentRefs:
+      - name: traefik
+        sectionName: https
+    hostnames:
+      - inventory.mistyfumes.dev
 
 persistence:
   data:

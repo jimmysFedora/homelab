@@ -10,21 +10,13 @@ controllers:
           tag: "0.62.0"
     strategy: Recreate
 
-ingress:
-  main:
-    className: traefik
-    hosts:
-    - host: navidrome.mistyfumes.dev
-      paths:
-      - path: /
-        pathType: Prefix
-        service:
-          identifier: main
-          port: http
-    tls:
-    - hosts:
+route:
+  app:
+    parentRefs:
+      - name: traefik
+        sectionName: https
+    hostnames:
       - navidrome.mistyfumes.dev
-      secretName: prod-mistyfumes-tls
 
 persistence:
   data:
