@@ -3,7 +3,6 @@ kind: Kustomization
 namespace: default
 resources:
   - ../../base/kokoro
-  - middleware.yaml
 configMapGenerator:
   - name: kokoro-values
     files:
