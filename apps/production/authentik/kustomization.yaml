@@ -27,6 +27,7 @@ configMapGenerator:
       - blueprints/immich.yaml
       - blueprints/linkwarden.yaml
       - blueprints/karakeep.yaml
+      - blueprints/seafile.yaml
     options:
       disableNameSuffixHash: true
 patches:
