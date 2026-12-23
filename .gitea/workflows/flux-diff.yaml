@@ -15,7 +15,8 @@ jobs:
 
       - name: Install flate
         uses: home-operations/flate/action@v0.7.0
-
+        with:
+          cache: true
       - name: Test manifests
         run: flate test all --path ./clusters/production
 
