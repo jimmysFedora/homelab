@@ -20,4 +20,4 @@ service:
     controller: main
     ports:
       http:
-        port: 3000
+        port: 8080
