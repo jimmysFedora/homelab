@@ -8,6 +8,7 @@ resources:
   - ats-server
   - authentik
   - authentik-ldap
+  - bentopdf
   - bytestash
   - drawio
   - foldergram
