@@ -13,3 +13,4 @@ resources:
   - scheduledbackup.yaml
   - configmap.yaml
   - externalsecrets.yaml
+  - cluster-restore.yaml

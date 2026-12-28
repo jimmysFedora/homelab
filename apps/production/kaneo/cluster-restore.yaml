@@ -1,0 +1,22 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: kaneo-postgres-restore
+  namespace: default
+spec:
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.3
+  bootstrap:
+    recovery:
+      source: kaneo-backup
+  externalClusters:
+  - name: kaneo-backup
+    plugin:
+      name: barman-cloud.cloudnative-pg.io
+      parameters:
+        barmanObjectName: kaneo-s3-store
+        serverName: kaneo-postgres-v2
+  storage:
+    size: 5Gi
+    storageClass: truenas-iscsi
