@@ -2,7 +2,7 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: kaneo-postgres-restore
+  name: kaneo-postgres-restore-2
   namespace: default
 spec:
   instances: 1
@@ -10,6 +10,8 @@ spec:
   bootstrap:
     recovery:
       source: kaneo-backup
+      recoveryTarget:
+        backupID: 20261228T000001
   externalClusters:
   - name: kaneo-backup
     plugin:
