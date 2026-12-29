@@ -6,7 +6,7 @@ controllers:
       main:
         image:
           repository: sstefanov/actual-mcp
-          tag: "v1.15.1@sha256:9d6b216146fcd5f59303945d4f47ee6cbfbdc12a4f6a66f52029507e4ad0cb93"
+          tag: "v1.16.0@sha256:19788ab25f2c8944156efe41798a2f16a88770b8b363093dd6c1ff27245ed6d3"
           pullPolicy: IfNotPresent
         args: ["--sse", "--enable-write", "--enable-bearer"]
         env:
