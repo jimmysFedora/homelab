@@ -56,7 +56,7 @@ controllers:
           repository: ghcr.io/linuxserver/prowlarr
           tag: "2.3.0@sha256:e50f3b188a7d1771b61f395c4203e35476bd3047683508740305e830e15bacf7"
         env:
-          PROWLARR__SERVER__ALLOWEDHOSTS: sonarr.mistyfumes.dev,arr-stack-sonarr
+          PROWLARR__SERVER__ALLOWEDHOSTS: prowlarr.mistyfumes.dev,arr-stack-prowlarr
           PROWLARR__AUTH__METHOD: External
           PROWLARR__AUTH__REQUIRED: DisabledForLocalAddresses
         ports:
