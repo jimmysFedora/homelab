@@ -7,13 +7,13 @@ controllers:
           DATA_FOLDER: /data
         image:
           repository: deluan/navidrome
-          tag: "0.62.0"
+          tag: "0.66.0"
     strategy: Recreate
     initContainers:
       copy-data:
         image:
           repository: deluan/navidrome
-          tag: "0.62.0"
+          tag: "0.66.0"
         command: ["/bin/sh", "/scripts/copy-data.sh"]
 
 route:
