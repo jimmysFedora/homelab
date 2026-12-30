@@ -23,13 +23,6 @@
       ]
     },
     {
-      "groupName": "beszel",
-      "matchPackageNames": [
-        "henrygd/beszel",
-        "henrygd/beszel-agent"
-      ]
-    },
-    {
       "groupName": "pangolin",
       "matchPackageNames": [
         "ghcr.io/fosrl/pangolin",
