@@ -39,7 +39,7 @@
     },
     {
       "groupName": "authentik",
-      "matchManagers": ["kubernetes", "helm-releases", "helm-values", "flux"],
+      "matchManagers": ["kubernetes", "helm-values", "flux"],
       "matchPackageNames": [
         "ghcr.io/goauthentik/server",
         "authentik"
