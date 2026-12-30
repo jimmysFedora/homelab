@@ -9,6 +9,12 @@ controllers:
           repository: deluan/navidrome
           tag: "0.62.0"
     strategy: Recreate
+    initContainers:
+      copy-data:
+        image:
+          repository: deluan/navidrome
+          tag: "0.62.0"
+        command: ["/bin/sh", "/scripts/copy-data.sh"]
 
 route:
   app:
@@ -20,12 +26,30 @@ route:
 
 persistence:
   data:
-    accessMode: ReadWriteOnce
-    globalMounts:
-    - path: /data
-    size: 1Gi
     type: persistentVolumeClaim
-    retain: true
+    existingClaim: navidrome-iscsi
+    advancedMounts:
+      main:
+        copy-data:
+          - path: /new
+        main:
+          - path: /data
+  data-old:
+    type: persistentVolumeClaim
+    existingClaim: navidrome
+    advancedMounts:
+      main:
+        copy-data:
+          - path: /old
+            readOnly: true
+  copy-script:
+    type: configMap
+    name: copy-data
+    advancedMounts:
+      main:
+        copy-data:
+          - path: /scripts
+            readOnly: true
 
   octapool-music:
     enabled: true
@@ -34,7 +58,7 @@ persistence:
     advancedMounts:
       main:
         main:
-        - path: /music
+          - path: /music
 
 service:
   main:
