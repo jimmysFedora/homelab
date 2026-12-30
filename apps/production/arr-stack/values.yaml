@@ -44,6 +44,12 @@ controllers:
             containerPort: 7878
   prowlarr:
     strategy: Recreate
+    initContainers:
+      copy-data:
+        image:
+          repository: ghcr.io/linuxserver/prowlarr
+          tag: "2.3.0@sha256:e50f3b188a7d1771b61f395c4203e35476bd3047683508740305e830e15bacf7"
+        command: ["/bin/sh", "/scripts/copy-data.sh"]
     containers:
       main:
         image:
@@ -222,15 +228,31 @@ persistence:
           - path: /config
 
   prowlarr-config:
-    enabled: true
     type: persistentVolumeClaim
-    accessMode: ReadWriteOnce
-    size: 1Gi
-    retain: true
+    existingClaim: prowlarr-iscsi
     advancedMounts:
-      prowlarr:         # <-- Controller Name
-        main:      # <-- Container Name
+      prowlarr:
+        copy-data:
+          - path: /new
+        main:
           - path: /config
+
+  prowlarr-old:
+    type: persistentVolumeClaim
+    existingClaim: arr-stack-prowlarr-config
+    advancedMounts:
+      prowlarr:
+        copy-data:
+          - path: /old
+            readOnly: true
+  copy-script:
+    type: configMap
+    name: copy-data
+    advancedMounts:
+      prowlarr:
+        copy-data:
+          - path: /scripts
+            readOnly: true
 
   maintainerr-data:
     enabled: true

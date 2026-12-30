@@ -4,6 +4,7 @@ namespace: default
 resources:
   - ../../base/arr-stack
   - downloads-pvc.yaml
+  - pvc-prowlarr-iscsi.yaml
 configMapGenerator:
   - name: arr-stack-values
     files:
