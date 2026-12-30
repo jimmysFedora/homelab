@@ -25,6 +25,7 @@ persistence:
     - path: /data
     size: 1Gi
     type: persistentVolumeClaim
+    retain: true
 
   octapool-music:
     enabled: true

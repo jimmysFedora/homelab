@@ -4,6 +4,7 @@ kind: Kustomization
 namespace: default
 resources:
   - ../../base/navidrome
+  - pvc-iscsi.yaml
 configMapGenerator:
   - name: navidrome-values
     files:
