@@ -82,6 +82,13 @@
         "postgres"
       ],
       "enabled": false
+    },
+    {
+      "description": "linuxserver/qbittorrent has old 14.x and 20.04.1 tags that sort above the real 5.x releases.",
+      "matchPackageNames": [
+        "linuxserver/qbittorrent"
+      ],
+      "allowedVersions": "!/^(14|20)\\./"
     }
   ],
   "hostRules": [
