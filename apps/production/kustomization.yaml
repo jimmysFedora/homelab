@@ -27,6 +27,7 @@ resources:
   - linkwarden
   - metube
   - navidrome
+  - pairdrop
   - paperless-ngx
   - proxmox-backup-server
   - qbittorrent
