@@ -37,6 +37,7 @@
       "matchManagers": ["kubernetes", "helm-values", "flux"],
       "matchPackageNames": [
         "ghcr.io/goauthentik/server",
+        "ghcr.io/goauthentik/ldap",
         "authentik"
       ]
     },
