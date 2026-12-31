@@ -1,5 +1,7 @@
 global:
   env:
+    - name: AUTHENTIK_WEB__BASE_URL
+      value: "https://authentik.mistyfumes.dev"
     - name: AUTHENTIK_POSTGRESQL__HOST
       value: "authentik-postgres-rw"
     - name: AUTHENTIK_POSTGRESQL__USER
