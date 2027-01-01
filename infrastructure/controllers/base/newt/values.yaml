@@ -1,3 +1,8 @@
+global:
+  image:
+    repository: fosrl/newt
+    tag: "1.23@sha256:15e689ad40b9cfea2794430303805b6019ffe946e8be836945b5adb5082dbc56"
+
 newtInstances:
   - name: homelab
     enabled: true
