@@ -27,10 +27,17 @@
     {
       "groupName": "pangolin",
       "matchPackageNames": [
-        "ghcr.io/fosrl/pangolin",
+        "fosrl/pangolin",
         "ghcr.io/fosrl/gerbil",
         "ghcr.io/fosrl/newt"
       ]
+    },
+    {
+      "description": "Pangolin enterprise tags are ee-X.Y.Z; default docker versioning can't read the prefix and never upgrades. Also skips rc, per-arch and ee-postgresql tags.",
+      "matchPackageNames": [
+        "fosrl/pangolin"
+      ],
+      "versioning": "regex:^ee-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
     },
     {
       "groupName": "authentik",
