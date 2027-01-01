@@ -110,12 +110,6 @@
     },
     {
       "matchPackageNames": [
-        "getmeili/meilisearch"
-      ],
-      "enabled": false
-    },
-    {
-      "matchPackageNames": [
         "postgres"
       ],
       "enabled": false
