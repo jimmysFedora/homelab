@@ -53,14 +53,14 @@
       "matchManagers": ["kubernetes", "helm-values", "flux"],
       "matchPackageNames": [
         "intel-device-plugins-operator",
-        "intel-device-plugins-gpu",
+        "intel-device-plugins-gpu"
       ]
     },
     {
       "groupName": "flate",
       "matchPackageNames": [
         "home-operations/flate",
-        "github:home-operations/flate",
+        "github:home-operations/flate"
       ]
     },
     {
