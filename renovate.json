@@ -49,6 +49,40 @@
       ]
     },
     {
+      "groupName": "intel",
+      "matchManagers": ["kubernetes", "helm-values", "flux"],
+      "matchPackageNames": [
+        "intel-device-plugins-operator",
+        "intel-device-plugins-gpu",
+      ]
+    },
+    {
+      "groupName": "flate",
+      "matchPackageNames": [
+        "home-operations/flate",
+        "github:home-operations/flate",
+      ]
+    },
+    {
+      "groupName": "cli-tools",
+      "matchManagers": ["mise"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchDepNames": [
+        "!kubectl",
+        "!aqua:cloudnative-pg/cloudnative-pg/kubectl-cnpg",
+        "!aqua:kubevirt/kubevirt/virtctl"
+      ]
+    },
+    {
+      "groupName": "paperless",
+      "matchPackageNames": [
+        "ghcr.io/paperless-ngx/paperless-ngx",
+        "docker.io/gotenberg/gotenberg",
+        "apache/tika"
+      ],
+      "matchUpdateTypes": ["minor", "patch", "digest"]
+    },
+    {
       "description": "Jellyfin stable tags are X.Y.YYYYMMDD-HHMMSS; default docker versioning treats the time as a suffix and never upgrades. Also skips nightly and per-arch tags.",
       "matchPackageNames": [
         "docker.io/jellyfin/jellyfin"
