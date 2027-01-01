@@ -2,6 +2,9 @@ controllers:
   karakeep:
     containers:
       karakeep:
+        image:
+          repository: ghcr.io/karakeep-app/karakeep
+          tag: "0.36.0@sha256:b6edd18580d4db13093fcddc6cd1fafc9787524a265c4060352f34c91ca8c9d2"
         env:
           # Chart default is http://karakeep.domain; OAuth builds its callback from this
           NEXTAUTH_URL: https://karakeep.mistyfumes.dev
@@ -16,6 +19,11 @@ controllers:
         envFrom:
           - secretRef:
               name: karakeep-secrets
+  chrome:
+    containers:
+      chrome:
+        image:
+          tag: "159.0.8154.112-r2@sha256:5c6a96e0e37081912d11e5b1d3ba5be0b12be3e4d869604b54f0a1b24b75d91d"
 
 ingress:
   karakeep:
@@ -45,3 +53,8 @@ persistence:
       karakeep:
         karakeep:
           - path: /data
+
+meilisearch:
+  image:
+    tag: v1.60.2
+    digest: sha256:b157ba34b1b66bd0a9bfe88a67b50bcd75048a33eea23d5b3a421b42de9fcc64
