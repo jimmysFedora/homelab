@@ -71,7 +71,7 @@ persistence:
     type: persistentVolumeClaim
     accessMode: ReadWriteOnce
     storageClass: truenas-iscsi
-    size: 4Gi
+    size: 10Gi
     annotations:
       helm.sh/resource-policy: keep
     globalMounts:
