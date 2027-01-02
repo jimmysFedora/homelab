@@ -6,7 +6,7 @@ controllers:
         tty: true
         image:
           repository: lshallo/ats-convoy-server
-          tag: "v0.4.6"
+          tag: "v0.4.6@sha256:81b16dc216775b7728337dd725c9c684f777d2eda6bacd6565d67b01466c74b2"
         env:
           ETS_SERVER_UPDATE_ON_START: "true"
           ETS_SERVER_NAME: "sixseventrucking"
