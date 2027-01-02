@@ -37,7 +37,7 @@ statefulset:
         level: info
       runner:
         file: .runner
-        capacity: 1
+        capacity: 2
         timeout: 3h
         # Old docker-runner advertised ubuntu-latest/22.04/20.04; workflows use ubuntu-22.04.
         labels:
